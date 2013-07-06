@@ -1,3 +1,5 @@
 Welcome to the sequelize wiki!
 
-There's not much to see here yet, but you can have a look at our state of the union document [here](https://github.com/sequelize/sequelize/wiki/State-of-the-Union)
+## Pages:
+* [State of the Union](https://github.com/sequelize/sequelize/wiki/State-of-the-Union) (a TODO list for sequelize)
+* [A list of projects that use / add to or enhance sequelize in some way](https://github.com/sequelize/sequelize/wiki/projects)
