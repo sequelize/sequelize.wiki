@@ -37,3 +37,4 @@ Just a general todo list for [sequelizejs](https://github.com/sequelize/sequeliz
 - [x] enable ENV for spec tests
 - [ ] Add binary tests using bats or something similar.
 - [ ] Add support for handling with arrays, enums, etc. within the smartWhere Object
+- [ ] Migrate all tests to buster.js
