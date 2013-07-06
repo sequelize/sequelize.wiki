@@ -3,7 +3,7 @@ Just a general todo list for [sequelizejs](https://github.com/sequelize/sequeliz
 # Doc Changes
 
 - [x] Write about the new scope functionality
-- [ ] https://github.com/sequelize/sequelize/pull/716 - write about eagerloading/saving
+- [] https://github.com/sequelize/sequelize/pull/716 - write about eagerloading/saving
 - [ ] https://github.com/sequelize/sequelize/pull/728 - explicit migrations
 - [ ] https://github.com/sequelize/sequelize/pull/698 -M2M custom table names
 - [x] https://github.com/sequelize/sequelize/pull/743
