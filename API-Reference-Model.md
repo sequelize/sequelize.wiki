@@ -8,7 +8,9 @@
 <a name="build" />
 #### `build(values, options)` {[Instance](API-Reference-Instance)} ####
 
-Builds a new model Instance.
+Builds a new model Instance. `options` in an object with the following possible properties:
+
+- `raw`: defaults to `false`
 
 <a name="create" />
 #### `create(values, options)` {[EventEmitter](API-Reference-EventEmitter)} ####
