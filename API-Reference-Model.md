@@ -6,7 +6,7 @@
 
 ### Methods ###
 <a name="build" />
-#### `build(values, options)` {[Instance](API-Reference-Instance)} ####
+#### `build(Object values, Object options)` {[Instance](API-Reference-Instance)} ####
 
 Builds a new model instance. `values` is an object of key value pairs, must be defined but can be empty. `options` in an object with the following possible properties:
 
@@ -17,19 +17,19 @@ Builds a new model instance. `values` is an object of key value pairs, must be d
 *Used internally by `create`, `find`, `findAll` and more*
 
 <a name="create" />
-#### `create(values, options)` {[EventEmitter](API-Reference-EventEmitter)} ####
+#### `create(Object values, Object options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
 [Builds](#build) a new model instance and calls [save](API-Reference-Instance#wiki-save) on it. `values` is passed to build and `options` is passed to save. EventEmitter `success` result will be the newly created instance.
 
 <a name="find" />
-#### `find(options)` {[EventEmitter](API-Reference-EventEmitter)} ####
+#### `find(Object options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
 `options` are described in detail in [Finders](API-Reference-Finders).
 
 EventEmitter `success` result will be a single found model instance, or `null`.
 
 <a name="findAll" />
-#### `findAll(options)` {[EventEmitter](API-Reference-EventEmitter)} ####
+#### `findAll(Object options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
 `options` are described in detail in [Finders](API-Reference-Finders).
 
