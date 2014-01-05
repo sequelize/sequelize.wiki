@@ -19,3 +19,4 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [Filtering](API-Reference-Finders#wiki-filtering)
   - [Ordering/sorting](API-Reference-Finders#wiki-ordering)
   - [Prefetching](API-Reference-Finders#wiki-prefetching) *(aka eager loading, including)* 
+- [EventEmitter](API-Reference-EventEmitter)
