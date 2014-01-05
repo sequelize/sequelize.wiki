@@ -31,3 +31,9 @@ Runs the function passed to the constructor deferred.
 
 <a name="proxy" />
 #### `proxy(EventEmitter emitter[, Object options])` {this} ####
+
+Proxies events from the current emitter to the targeted emitter. Useful for nested emitters.
+`options` in an object with the following possible properties:
+
+- `events`: defaults to `['success', 'error', 'sql']` - Determines which events to proxy
+- `skipEvents`: defaults to `[]` - Determined which events not to proxy
