@@ -15,4 +15,19 @@ The EventEmitter is returned from all asynchronous Sequelize calls - So almost a
 
 <a name="run" />
 #### `run` {this} ####
-Calls the function passed to the constructor.
+Runs the function passed to the constructor deferred.
+
+<a name="success" />
+#### `success(Function onSuccess)` {this} ####
+
+<a name="error" />
+#### `error(Function onError)` {this} ####
+
+<a name="done" />
+#### `done(Function onSuccess, Function onError)` {this} ####
+
+<a name="then" />
+#### `then(Function onFulfilled, Function onRejected)` {Promise} ####
+
+<a name="proxy" />
+#### `proxy(EventEmitter emitter[, Object options])` {this} ####
