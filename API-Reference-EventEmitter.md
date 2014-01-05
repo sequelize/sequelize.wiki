@@ -15,6 +15,7 @@ The EventEmitter is returned from all asynchronous Sequelize calls - So almost a
 <a name="constructor" />
 #### `new EventEmitter([Function onRun])` {EventEmitter}
 
+### Methods ###
 <a name="run" />
 #### `run` {this} ####
 Runs the function passed to the constructor deferred.
