@@ -1,11 +1,11 @@
 The EventEmitter is returned from all asynchronous Sequelize calls - So almost all of them.
 
-- [new EventEmitter](#wiki-constructor)
-- [success](#wiki-success)
-- [error](#wiki-error)
-- [done](#wiki-done)
-- [then](#wiki-then)
-- [proxy](#wiki-proxy)
+- [new EventEmitter](API-Reference-EventEmitter#wiki-constructor)
+- [success](API-Reference-EventEmitter#wiki-success)
+- [error](API-Reference-EventEmitter#wiki-error)
+- [done](API-Reference-EventEmitter#wiki-done)
+- [then](API-Reference-EventEmitter#wiki-then)
+- [proxy](API-Reference-EventEmitter#wiki-proxy)
 
 <a name="constructor" />
 #### `new EventEmitter([Function onRun])` {EventEmitter} ####
