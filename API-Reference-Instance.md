@@ -1,1 +1,9 @@
-.
+- **Methods**
+  - [set](API-Reference-Instance#wiki-set)
+  - [get](API-Reference-Instance#wiki-get)
+  - [changed](API-Reference-Instance#wiki-changed)
+  - [previous](API-Reference-Instance#wiki-previous)
+  - [toJSON](API-Reference-Instance#wiki-toJSON)
+  - [save](API-Reference-Instance#wiki-save)
+- **Properties**
+  -  [values](API-Reference-Instance#wiki-values)
