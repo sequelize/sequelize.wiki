@@ -24,11 +24,13 @@ Builds a new model instance. `values` is an object of key value pairs, must be d
 <a name="find" />
 #### `find(options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
-`options` are described in detail in [Finders](API-Reference-Finders)
+`options` are described in detail in [Finders](API-Reference-Finders).
+
 EventEmitter `success` result will be a single found model instance, or `null`.
 
 <a name="findAll" />
 #### `findAll(options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
-`options` are described in detail in [Finders](API-Reference-Finders)
+`options` are described in detail in [Finders](API-Reference-Finders).
+
 EventEmitter `success` result will be an `array` of found model instance, or an empty `array`.
