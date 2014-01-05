@@ -13,7 +13,7 @@ Builds a new model Instance. `values` is an object of key value pairs, must be d
 - `raw`: defaults to `false` - If set to `true`, values will ignore field and virtual setters
 - `isNewRecord`: defaults to `false`
 
-*Used internally by `find`, `findAll` and more*
+*Used internally by `create`, `find`, `findAll` and more*
 
 <a name="create" />
 #### `create(values, options)` {[EventEmitter](API-Reference-EventEmitter)} ####
