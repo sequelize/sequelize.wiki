@@ -30,7 +30,7 @@ Runs the function passed to the constructor deferred.
 #### `then(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
 
 <a name="proxy" />
-#### `proxy(EventEmitter emitter[, Object options])` {this} ####
+#### `proxy(EventEmitter emitter[, Object options])` {this}
 
 Proxies events from the current emitter to the targeted emitter. Useful for nested emitters.
 `options` in an object with the following possible properties:
