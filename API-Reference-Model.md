@@ -19,7 +19,7 @@ Builds a new model instance. `values` is an object of key value pairs, must be d
 <a name="create" />
 #### `create(values, options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
-Builds(#build) a new model instance and calls [save](API-Reference-Instance#wiki-save) on it. `values` is passed to build and `options is passed to save. EventEmitter `success` result will be the newly created instance.
+Builds(#build) a new model instance and calls [save](API-Reference-Instance#wiki-save) on it. `values` is passed to build and `options` is passed to save. EventEmitter `success` result will be the newly created instance.
 
 <a name="find" />
 #### `find(options)` {[EventEmitter](API-Reference-EventEmitter)} ####
