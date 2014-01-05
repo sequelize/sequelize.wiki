@@ -1,1 +1,1 @@
-.
+The EventEmitter is returned from all asynchronous Sequelize calls - So almost all of them.
