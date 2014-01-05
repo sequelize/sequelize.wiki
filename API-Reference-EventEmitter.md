@@ -27,7 +27,7 @@ Runs the function passed to the constructor deferred.
 #### `done(Function onSuccess, Function onError)` {this} ####
 
 <a name="then" />
-#### `then(Function onFulfilled, Function onRejected)` {Promise} ####
+#### `then(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
 
 <a name="proxy" />
 #### `proxy(EventEmitter emitter[, Object options])` {this} ####
