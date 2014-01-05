@@ -4,6 +4,25 @@
   - [find](API-Reference-Model#find)
   - [findAll](API-Reference-Model#findAll)
 
+a
+
+b
+
+c
+
+d
+
+e
+
+f
+
+g
+
+
+h
+
+j
+
 ### Methods ###
 <a name="build" />
 #### `build(values, options)` {Instance} ####
