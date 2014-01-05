@@ -17,7 +17,7 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
     - [toJSON](API-Reference-Instance#wiki-toJSON)
     - [save](API-Reference-Instance#wiki-save)
   - **Properties**
-  -  [values](API-Reference-Instance#wiki-values)
+    -  [values](API-Reference-Instance#wiki-values)
 - [Finders](API-Reference-Finders)
   - [Filtering](API-Reference-Finders#wiki-filtering)
   - [Ordering/sorting](API-Reference-Finders#wiki-ordering)
