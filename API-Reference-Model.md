@@ -1,8 +1,8 @@
 - **Methods**
   - [build](#build)
-  - [create](API-Reference-Model#create)
-  - [find](API-Reference-Model#find)
-  - [findAll](API-Reference-Model#findAll)
+  - [create](#create)
+  - [find](#find)
+  - [findAll](#findAll)
 
 a
 
