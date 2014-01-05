@@ -8,17 +8,18 @@
 <a name="build" />
 #### `build(values, options)` {[Instance](API-Reference-Instance)} ####
 
-Builds a new model Instance. `values` is an object of key value pairs, must be defined but can be empty. `options` in an object with the following possible properties:
+Builds a new model instance. `values` is an object of key value pairs, must be defined but can be empty. `options` in an object with the following possible properties:
 
 - `raw`: defaults to `false` - If set to `true`, values will ignore field and virtual setters
 - `isNewRecord`: defaults to `false`
+- `include`: an array of include options - Used to build prefetched/included model instances
 
 *Used internally by `create`, `find`, `findAll` and more*
 
 <a name="create" />
 #### `create(values, options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
-Builds(#build) a new Model Instance and calls [save](API-Reference-Instance#wiki-save) on it. `values` and `options` are passed directly to build. EventEmitter `success` result will be the newly created instance.
+Builds(#build) a new model instance and calls [save](API-Reference-Instance#wiki-save) on it. `values` and `options` are passed directly to build. EventEmitter `success` result will be the newly created instance.
 
 <a name="find" />
 #### `find(options)` {[EventEmitter](API-Reference-EventEmitter)} ####
