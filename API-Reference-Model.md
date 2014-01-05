@@ -1,4 +1,4 @@
-- _Methods_
+- **Methods**
   - [build](API-Reference-Model#build)
   - [create](API-Reference-Model#create)
   - [find](API-Reference-Model#find)
