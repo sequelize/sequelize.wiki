@@ -5,3 +5,5 @@
   - [findAll](API-Reference-Model#findAll)
 
 ### Methods ###
+<a name="build" />
+#### `build(values, options)` {Instance} ####
