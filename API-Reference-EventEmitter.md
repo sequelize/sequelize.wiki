@@ -4,6 +4,8 @@ The EventEmitter is returned from all asynchronous Sequelize calls - So almost a
 
 - [new EventEmitter](API-Reference-EventEmitter#wiki-constructor)
 - **Methods**
+  - [run](API-Reference-EventEmitter#wiki-run)
+  - [emit](API-Reference-EventEmitter#wiki-emit)
   - [success](API-Reference-EventEmitter#wiki-success)
   - [error](API-Reference-EventEmitter#wiki-error)
   - [done](API-Reference-EventEmitter#wiki-done)
@@ -16,6 +18,9 @@ The EventEmitter is returned from all asynchronous Sequelize calls - So almost a
 <a name="run" />
 #### `run` {this} ####
 Runs the function passed to the constructor deferred.
+
+<a name="emit" />
+#### `emit(String event, [* value, * value, ...])` {this}
 
 <a name="success" />
 #### `success(Function onSuccess)` {this}
