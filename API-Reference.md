@@ -3,7 +3,7 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
 **Note:** This page serves as a reference. To learn step-by-step on how to use Sequelize, please refer to [Getting Started](http://sequelizejs.com/articles/getting-started).
 
 - [Model/DAOFactory](API-Reference-Model)
-  - [build](API-Reference-Model#build)
+  - [build](API-Reference-Model#wiki-build)
   - [create](API-Reference-Model#create)
   - [find](API-Reference-Model#find)
   - [findAll](API-Reference-Model#findAll)
