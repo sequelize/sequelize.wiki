@@ -10,7 +10,8 @@
 
 Builds a new model Instance. `options` in an object with the following possible properties:
 
-- `raw`: defaults to `false`
+- `raw`: defaults to `false` - If set to `true`, values will ignore field and virtual setters
+- `isNewRecord`: defaults to `false`
 
 <a name="create" />
 #### `create(values, options)` {[EventEmitter](API-Reference-EventEmitter)} ####
