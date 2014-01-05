@@ -20,3 +20,7 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [Ordering/sorting](API-Reference-Finders#wiki-ordering)
   - [Prefetching](API-Reference-Finders#wiki-prefetching) *(aka eager loading, including)* 
 - [EventEmitter](API-Reference-EventEmitter)
+  - [success](API-Reference-Finders#wiki-success)
+  - [error](API-Reference-Finders#wiki-error)
+  - [done](API-Reference-Finders#wiki-done)
+  - [then](API-Reference-Finders#wiki-then)
