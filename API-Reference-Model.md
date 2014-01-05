@@ -8,10 +8,12 @@
 <a name="build" />
 #### `build(values, options)` {[Instance](API-Reference-Instance)} ####
 
-Builds a new model Instance. `options` in an object with the following possible properties:
+Builds a new model Instance. `values` is an object of key value pairs, must be defiend but can be empty. `options` in an object with the following possible properties:
 
 - `raw`: defaults to `false` - If set to `true`, values will ignore field and virtual setters
 - `isNewRecord`: defaults to `false`
+
+*Used internally by `find`, `findAll` and more*
 
 <a name="create" />
 #### `create(values, options)` {[EventEmitter](API-Reference-EventEmitter)} ####
