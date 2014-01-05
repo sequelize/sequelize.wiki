@@ -23,8 +23,10 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [Ordering/sorting](API-Reference-Finders#wiki-ordering)
   - [Prefetching](API-Reference-Finders#wiki-prefetching) *(aka eager loading, including)* 
 - [EventEmitter](API-Reference-EventEmitter)
-  - [new EventEmitter](API-Reference-EventEmitter#wiki-constructor)
+- [new EventEmitter](API-Reference-EventEmitter#wiki-constructor)
   - **Methods**
+    - [run](API-Reference-EventEmitter#wiki-run)
+    - [emit](API-Reference-EventEmitter#wiki-emit)
     - [success](API-Reference-EventEmitter#wiki-success)
     - [error](API-Reference-EventEmitter#wiki-error)
     - [done](API-Reference-EventEmitter#wiki-done)
