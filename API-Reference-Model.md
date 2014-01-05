@@ -24,5 +24,9 @@ Builds(#build) a new model instance and calls [save](API-Reference-Instance#wiki
 <a name="find" />
 #### `find(options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
+EventEmitter `success` result will be a single found model instance, or `null`. `options` are described in detail in [Finders](API-Reference-Finders)
+
 <a name="findAll" />
 #### `findAll(options)` {[EventEmitter](API-Reference-EventEmitter)} ####
+
+EventEmitter `success` result will be an `array` of found model instance, or an empty `array`. `options` are described in detail in [Finders](API-Reference-Finders)
