@@ -7,7 +7,7 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [create](API-Reference-Model#create)
   - [find](API-Reference-Model#find)
   - [findAll](API-Reference-Model#findAll)
-- [Instance/DAO](API-Reference:-Instance)
+- [Instance/DAO](API-Reference-Instance)
   - [set](API-Reference-Instance#set)
   - [get](API-Reference-Instance#get)
   - [changed](API-Reference-Instance#changed)
