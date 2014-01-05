@@ -6,6 +6,7 @@ The EventEmitter is returned from all asynchronous Sequelize calls - So almost a
 - [done](API-Reference-EventEmitter#wiki-done)
 - [then](API-Reference-EventEmitter#wiki-then)
 - [proxy](API-Reference-EventEmitter#wiki-proxy)
+- [run](API-Reference-EventEmitter#wiki-run)
 
 <a name="constructor" />
 #### `new EventEmitter([Function onRun])` {EventEmitter} ####
