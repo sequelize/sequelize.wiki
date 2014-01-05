@@ -1,5 +1,7 @@
 The EventEmitter is returned from all asynchronous Sequelize calls - So almost all of them.
 
+`require('sequelize').Utils.CustomEventEmitter`
+
 - [new EventEmitter](API-Reference-EventEmitter#wiki-constructor)
 - [success](API-Reference-EventEmitter#wiki-success)
 - [error](API-Reference-EventEmitter#wiki-error)
