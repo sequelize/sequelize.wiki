@@ -18,4 +18,4 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
 - [Finders](API-Reference-Finders)
   - [Filtering](API-Reference-Finders#filtering)
   - [Ordering/sorting](API-Reference-Finders#ordering)
-  - [Prefetching](API-Reference-Finders) *(aka eager loading, including)
+  - [Prefetching](API-Reference-Finders) *(aka eager loading, including)* 
