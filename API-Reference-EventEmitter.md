@@ -11,20 +11,20 @@ The EventEmitter is returned from all asynchronous Sequelize calls - So almost a
   - [proxy](API-Reference-EventEmitter#wiki-proxy)
 
 <a name="constructor" />
-#### `new EventEmitter([Function onRun])` {EventEmitter} ####
+#### `new EventEmitter([Function onRun])` {EventEmitter}
 
 <a name="run" />
 #### `run` {this} ####
 Runs the function passed to the constructor deferred.
 
 <a name="success" />
-#### `success(Function onSuccess)` {this} ####
+#### `success(Function onSuccess)` {this}
 
 <a name="error" />
-#### `error(Function onError)` {this} ####
+#### `error(Function onError)` {this}
 
 <a name="done" />
-#### `done(Function onSuccess, Function onError)` {this} ####
+#### `done(Function onSuccess, Function onError)` {this}
 
 <a name="then" />
 #### `then(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
