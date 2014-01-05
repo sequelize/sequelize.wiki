@@ -4,76 +4,6 @@
   - [find](#find)
   - [findAll](#findAll)
 
-a
-
-b
-
-c
-
-d
-
-e
-
-f
-
-g
-
-
-h
-
-ja
-
-b
-
-c
-
-d
-
-e
-
-f
-
-g
-
-
-h
-
-ja
-
-b
-
-c
-
-d
-
-e
-
-f
-
-g
-
-
-h
-
-ja
-
-b
-
-c
-
-d
-
-e
-
-f
-
-g
-
-
-h
-
-j
-
 ### Methods ###
 <a name="build" />
 #### `build(values, options)` {Instance} ####
@@ -82,7 +12,7 @@ j
 #### `create(values, options)` {EventEmitter} ####
 
 <a name="find" />
-#### `find(options)` {EventEmitter} ####
+#### `find(options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
 <a name="findAll" />
 #### `findAll(options)` {EventEmitter} ####
