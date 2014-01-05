@@ -15,7 +15,7 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [values](API-Reference:-Instance#values)
   - [toJSON](API-Reference:-Instance#toJSON)
   - [save](API-Reference:-Instance#save)
-- [Finders](API-Reference-:Finders)
+- [Finders](API-Reference:-Finders)
   - [Filtering](API-Reference:-Finders#filtering)
   - [Ordering/sorting](API-Reference:-Finders#ordering)
   - [Prefetching](API-Reference:-Finders) *(aka eager loading, including)* 
