@@ -26,7 +26,7 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [new EventEmitter([Function onRun])](API-Reference-EventEmitter#wiki-constructor)
   - [.run()](API-Reference-EventEmitter#wiki-run)
   - [.emit(String event, [* value, * value, ...])](API-Reference-EventEmitter#wiki-emit)
-  - [.success.success(Function onSuccess)](API-Reference-EventEmitter#wiki-success)
+  - [.success(Function onSuccess)](API-Reference-EventEmitter#wiki-success)
   - [.error(Function onError)](API-Reference-EventEmitter#wiki-error)
   - [.done(Function onSuccess, Function onError)](API-Reference-EventEmitter#wiki-done)
   - [.then(Function onFulfilled, Function onRejected)](API-Reference-EventEmitter#wiki-then)
