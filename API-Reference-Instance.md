@@ -10,15 +10,26 @@ Model instances are the results of `build`, `create`, `find`, `findAll` calls on
 - [.save(Object options)](API-Reference-Instance#wiki-save)
 - [.values](API-Reference-Instance#wiki-values)
 
-### Methods ###
 <a name="set" />
 #### `set(Object values [, Object options])` {void} ####
 #### `set(String key, * value [, Object options])` {void} ####
 
-If `values` is an object and `raw` is true and no includes are in the Instance options, `set` will set `dataValues` to `values`, or extend it if it exists. Else `values` will be looped and a recursive `set` will be kalled with `key` and `value` from the hash.
+If `values` is an object and `raw` is `true` and no includes are in the Instance options, `set` will set `dataValues` to `values`, or extend it if it exists. Else `values` will be looped and a recursive `set` will be kalled with `key` and `value` from the hash.
 
-If `set` is called with a `key` and a `value` and the key matches an include option, it will build the child include with the value. If raw is false and a field or virtual setter is present for the `key`, it will call the setter - else it will set `dataValues[key]` to `value`.
+If `set` is called with a `key` and a `value` and the key matches an include option, it will build the child include with the value. If raw is false and a field or virtual setter is present for the `key`, it will call the setter with (`value`, `key`) - else it will set instance value for key to `value`.
 
 `options` in an object with the following possible properties:
 
 - `raw`: defaults to `false` - If set to `true`, field and virtual setters will be ignored
+
+<a name="get" />
+#### `get(String key [, Object options])` {void} ####
+#### `get([Object options])` {void} ####
+
+If no `key` is given, and `raw` is `true` it will return all values of the instance - If `raw` is false it will loop through all values on the instance and call `get(key)`
+
+If `key` is given and `raw` is false it will and a field or virtual getter is present for the key it will call the getter with `key` - else it will return the value for key.
+
+`options` in an object with the following possible properties:
+
+- `raw`: defaults to `false` - If set to `true`, field and virtual getters will be ignored
