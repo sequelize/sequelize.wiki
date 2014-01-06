@@ -1,5 +1,7 @@
 The EventEmitter is returned from all asynchronous Sequelize calls - So almost all of them.
 
+Extends from [node.js EventEmitter](http://nodejs.org/api/events.html)
+
 `require('sequelize').Utils.CustomEventEmitter`
 
 - [new EventEmitter([Function onRun])](API-Reference-EventEmitter#wiki-constructor)
@@ -20,6 +22,7 @@ Runs the function passed to the constructor deferred.
 
 <a name="emit" />
 #### `.emit(String event, [* value, * value, ...])` {this}
+
 
 <a name="success" />
 #### `.success(Function onSuccess)` {this}
