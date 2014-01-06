@@ -28,7 +28,7 @@ If `set` is called with a `key` and a `value` and the key matches an include opt
 
 If no `key` is given, and `raw` is `true` it will return all values of the instance - If `raw` is false it will loop through all values on the instance and call `get(key)`
 
-If `key` is given and `raw` is false it will and a field or virtual getter is present for the key it will call the getter with `key` - else it will return the value for key.
+If `key` is given and `raw` is false and a field or virtual getter is present for the key it will call the getter with `key` - else it will return the value for key.
 
 `options` in an object with the following possible properties:
 
