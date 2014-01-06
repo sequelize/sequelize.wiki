@@ -1,6 +1,7 @@
 Model instances are the results of `build`, `create`, `find`, `findAll` calls on [Model](API-Reference-Model)
 
-- [.set(String key, * value[, Object options]](API-Reference-Instance#wiki-set)
+- [.set(String key, * value[, Object options])](API-Reference-Instance#wiki-set)
+- [.set(Object values[, Object options])](API-Reference-Instance#wiki-set)
 - [.get](API-Reference-Instance#wiki-get)
 - [.changed](API-Reference-Instance#wiki-changed)
 - [.previous](API-Reference-Instance#wiki-previous)
