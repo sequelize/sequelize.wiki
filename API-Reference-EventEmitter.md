@@ -40,7 +40,7 @@ Calls `onDone` with error as the first argument when a `error` event is emitted,
 
 ```
 emitter.done(function (err, result) {
-...
+  //...
 });
 ```
 
