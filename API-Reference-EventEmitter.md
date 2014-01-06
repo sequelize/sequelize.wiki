@@ -2,41 +2,40 @@ The EventEmitter is returned from all asynchronous Sequelize calls - So almost a
 
 `require('sequelize').Utils.CustomEventEmitter`
 
-- [new EventEmitter](API-Reference-EventEmitter#wiki-constructor)
-- **Methods**
-  - [run](API-Reference-EventEmitter#wiki-run)
-  - [emit](API-Reference-EventEmitter#wiki-emit)
-  - [success](API-Reference-EventEmitter#wiki-success)
-  - [error](API-Reference-EventEmitter#wiki-error)
-  - [done](API-Reference-EventEmitter#wiki-done)
-  - [then](API-Reference-EventEmitter#wiki-then)
-  - [proxy](API-Reference-EventEmitter#wiki-proxy)
+- [new EventEmitter([Function onRun])](API-Reference-EventEmitter#wiki-constructor)
+- [.run()](API-Reference-EventEmitter#wiki-run)
+- [.emit.emit(String event, [* value, * value, ...])](API-Reference-EventEmitter#wiki-emit)
+- [.success.success(Function onSuccess)](API-Reference-EventEmitter#wiki-success)
+- [.error(Function onError)](API-Reference-EventEmitter#wiki-error)
+- [.done(Function onSuccess, Function onError)](API-Reference-EventEmitter#wiki-done)
+- [.then(Function onFulfilled, Function onRejected)](API-Reference-EventEmitter#wiki-then)
+- [.proxy(EventEmitter emitter[, Object options])](API-Reference-EventEmitter#wiki-proxy)
 
 <a name="constructor" />
 #### `new EventEmitter([Function onRun])` {EventEmitter}
 
 ### Methods ###
 <a name="run" />
-#### `run` {this} ####
+#### `.run` {this} ####
 Runs the function passed to the constructor deferred.
 
 <a name="emit" />
-#### `emit(String event, [* value, * value, ...])` {this}
+#### `.emit(String event, [* value, * value, ...])` {this}
 
 <a name="success" />
-#### `success(Function onSuccess)` {this}
+#### `.success(Function onSuccess)` {this}
 
 <a name="error" />
-#### `error(Function onError)` {this}
+#### `.error(Function onError)` {this}
 
 <a name="done" />
-#### `done(Function onSuccess, Function onError)` {this}
+#### `.done(Function onSuccess, Function onError)` {this}
 
 <a name="then" />
-#### `then(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
+#### `.then(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
 
 <a name="proxy" />
-#### `proxy(EventEmitter emitter[, Object options])` {this}
+#### `.proxy(EventEmitter emitter[, Object options])` {this}
 
 Proxies events from the current emitter to the targeted emitter. Useful for nested emitters.
 `options` in an object with the following possible properties:
