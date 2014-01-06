@@ -23,8 +23,8 @@ If `set` is called with a `key` and a `value` and the key matches an include opt
 - `raw`: defaults to `false` - If set to `true`, field and virtual setters will be ignored
 
 <a name="get" />
-#### `get(String key [, Object options])` {void} ####
-#### `get([Object options])` {void} ####
+#### `get(String key [, Object options])` {*} ####
+#### `get([Object options])` {*} ####
 
 If no `key` is given, and `raw` is `true` it will return all values of the instance - If `raw` is false it will loop through all values on the instance and call `get(key)`
 
