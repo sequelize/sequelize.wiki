@@ -2,13 +2,12 @@ Model instances are the results of `build`, `create`, `find`, `findAll` calls on
 
 - [.set(String key, * value[, Object options])](API-Reference-Instance#wiki-set)
 - [.set(Object values[, Object options])](API-Reference-Instance#wiki-set)
-- [.get](API-Reference-Instance#wiki-get)
-- [.changed](API-Reference-Instance#wiki-changed)
-- [.previous](API-Reference-Instance#wiki-previous)
-- [.toJSON](API-Reference-Instance#wiki-toJSON)
-- [.save](API-Reference-Instance#wiki-save)
-- **Properties**
-  -  [values](API-Reference-Instance#wiki-values)
+- [.get(String key[, Object options])](API-Reference-Instance#wiki-get)
+- [.changed(String key)](API-Reference-Instance#wiki-changed)
+- [.previous(String key)](API-Reference-Instance#wiki-previous)
+- [.toJSON()](API-Reference-Instance#wiki-toJSON)
+- [.save(Object options)](API-Reference-Instance#wiki-save)
+-  [.values](API-Reference-Instance#wiki-values)
 
 ### Methods ###
 <a name="set" />
