@@ -13,12 +13,11 @@ Model instances are the results of `build`, `create`, `find`, `findAll` calls on
 ### Methods ###
 <a name="set" />
 #### `set(Object values [, Object options])` {void} ####
+#### `set(String key, * value [, Object options])` {void} ####
 
 If `values` is an object and `raw` is true and no includes are in the Instance options, `set` will set `dataValues` to `values`, or extend it if it exists. Else `values` will be looped and a recursive `set` will be kalled with `key` and `value` from the hash.
 
-#### `set(String key, * value [, Object options])` {void} ####
-
-If `key` and `value`
+If `set` is called with a `key` and a `value` and the key matches an include option, it will build the child include with the value. If raw is false and a field or virtual setter is present for the `key`, it will call the setter - else it will set `dataValues[key]` to `value`.
 
 `options` in an object with the following possible properties:
 
