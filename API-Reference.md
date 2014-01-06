@@ -23,7 +23,7 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [Ordering/sorting](API-Reference-Finders#wiki-ordering)
   - [Prefetching](API-Reference-Finders#wiki-prefetching) *(aka eager loading, including)* 
 - [EventEmitter](API-Reference-EventEmitter)
-- [new EventEmitter([Function onRun])](API-Reference-EventEmitter#wiki-constructor)
+  - [new EventEmitter([Function onRun])](API-Reference-EventEmitter#wiki-constructor)
   - [.run()](API-Reference-EventEmitter#wiki-run)
   - [.emit.emit(String event, [* value, * value, ...])](API-Reference-EventEmitter#wiki-emit)
   - [.success.success(Function onSuccess)](API-Reference-EventEmitter#wiki-success)
