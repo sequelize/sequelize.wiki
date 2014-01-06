@@ -26,17 +26,28 @@ Runs the function passed to the constructor deferred.
 <a name="success" />
 #### `.success(Function onSuccess)` {this}
 
-Calls `onSuccess` with the result when a `success` event is emitted. Can be called more than once.
+Calls `onSuccess` with the result when a `success` event is emitted. Should not, but can be called more than once.
+
+```
+emitter.success(function (result) {
+  //...
+});
+```
 
 <a name="error" />
 #### `.error(Function onError)` {this}
 
-Calls `onError` with an error when a `error` event is emitted. Can be called more than once.
+Calls `onError` with an error when a `error` event is emitted. Should not, but can be called more than once.
 
+```
+emitter.error(function (err) {
+  //...
+});
+```
 <a name="done" />
 #### `.done(Function onDone)` {this}
 
-Calls `onDone` with error as the first argument when a `error` event is emitted, or a result as the second argument when a `success` event is emitted. Can be called more than once.
+Calls `onDone` with error as the first argument when a `error` event is emitted, or a result as the second argument when a `success` event is emitted. Should not, but can be called more than once.
 
 ```
 emitter.done(function (err, result) {
