@@ -14,6 +14,7 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [.get(String key[, Object options])](API-Reference-Instance#wiki-get)
   - [.get([Object options])](API-Reference-Instance#wiki-get)
   - [.changed(String key)](API-Reference-Instance#wiki-changed)
+  - [.changed()](API-Reference-Instance#wiki-changed)
   - [.previous(String key)](API-Reference-Instance#wiki-previous)
   - [.toJSON()](API-Reference-Instance#wiki-toJSON)
   - [.save(Object options)](API-Reference-Instance#wiki-save)
