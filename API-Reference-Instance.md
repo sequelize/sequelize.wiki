@@ -5,6 +5,7 @@ Model instances are the results of `build`, `create`, `find`, `findAll` calls on
 - [.get(String key[, Object options])](API-Reference-Instance#wiki-get)
 - [.get([Object options])](API-Reference-Instance#wiki-get)
 - [.changed(String key)](API-Reference-Instance#wiki-changed)
+- [.changed()](API-Reference-Instance#wiki-changed)
 - [.previous(String key)](API-Reference-Instance#wiki-previous)
 - [.toJSON()](API-Reference-Instance#wiki-toJSON)
 - [.save(Object options)](API-Reference-Instance#wiki-save)
@@ -34,6 +35,14 @@ If `key` is given and `raw` is false and a field or virtual getter is present fo
 `options` in an object with the following possible properties:
 
 - `raw`: defaults to `false` - If set to `true`, field and virtual getters will be ignored
+
+<a name="changed" />
+#### `.changed(String)` {*} ####
+#### `.changed()` {Array} ####
+
+If `changed` is called with a `string` it will return `true`|`false` depending on if the value in `dataValues` is different from the values in `_previousDataValues`.
+
+If `changed is called without an argument, it will return an array of keys that have changed.
 
 <a name="toJSON" />
 #### `.toJSON()` {*} ####
