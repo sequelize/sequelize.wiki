@@ -37,12 +37,17 @@ If `key` is given and `raw` is false and a field or virtual getter is present fo
 - `raw`: defaults to `false` - If set to `true`, field and virtual getters will be ignored
 
 <a name="changed" />
-#### `.changed(String)` {*} ####
+#### `.changed(String key)` {Boolean} ####
 #### `.changed()` {Array} ####
 
 If `changed` is called with a `string` it will return `true`|`false` depending on if the value in `dataValues` is different from the values in `_previousDataValues`.
 
 If `changed is called without an argument, it will return an array of keys that have changed.
+
+<a name="previous" />
+#### `.previous(String key)` {Boolean} ####
+
+Returns the previous value for `key` from  `_previousDataValues`.
 
 <a name="toJSON" />
 #### `.toJSON()` {*} ####
