@@ -9,6 +9,7 @@ Model instances are the results of `build`, `create`, `find`, `findAll` calls on
 - [.toJSON()](API-Reference-Instance#wiki-toJSON)
 - [.save(Object options)](API-Reference-Instance#wiki-save)
 - [.values](API-Reference-Instance#wiki-values)
+- [.Model](API-Reference-Instance#wiki-model)
 
 <a name="set" />
 #### `set(Object values [, Object options])` {void} ####
