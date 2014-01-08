@@ -12,8 +12,8 @@ Model instances are the results of `build`, `create`, `find`, `findAll` calls on
 - [.Model](API-Reference-Instance#wiki-model)
 
 <a name="set" />
-#### `set(Object values [, Object options])` {void} ####
-#### `set(String key, * value [, Object options])` {void} ####
+#### `.set(Object values [, Object options])` {void} ####
+#### `.set(String key, * value [, Object options])` {void} ####
 
 If `values` is an object and `raw` is `true` and no includes are in the Instance options, `set` will set `dataValues` to `values`, or extend it if it exists. Else `values` will be looped and a recursive `set` will be kalled with `key` and `value` from the hash.
 
@@ -24,8 +24,8 @@ If `set` is called with a `key` and a `value` and the key matches an include opt
 - `raw`: defaults to `false` - If set to `true`, field and virtual setters will be ignored
 
 <a name="get" />
-#### `get(String key [, Object options])` {*} ####
-#### `get([Object options])` {*} ####
+#### `.get(String key [, Object options])` {*} ####
+#### `.get([Object options])` {*} ####
 
 If no `key` is given, and `raw` is `true` it will return all values of the instance - If `raw` is false it will loop through all values on the instance and call `get(key)`
 
