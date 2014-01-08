@@ -34,3 +34,8 @@ If `key` is given and `raw` is false and a field or virtual getter is present fo
 `options` in an object with the following possible properties:
 
 - `raw`: defaults to `false` - If set to `true`, field and virtual getters will be ignored
+
+<a name="model" />
+#### `.Model` {[Model](API-Reference-Model)} ####
+
+Returns the Model the instance was created from.
