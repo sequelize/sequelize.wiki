@@ -35,7 +35,7 @@ If `key` is given and `raw` is false and a field or virtual getter is present fo
 
 - `raw`: defaults to `false` - If set to `true`, field and virtual getters will be ignored
 
-<a name="toJSON()" />
+<a name="toJSON" />
 #### `.toJSON()` {*} ####
 
 Returns `this.get()`
