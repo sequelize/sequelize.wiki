@@ -2,15 +2,18 @@ Finders (`findAll`, `find`, `count`) take a multitude of options:
 
 ```
 Model.findOne({
+  attributes: [
+    // ...
+  ],
   where: { 
     // ...
   },
   include: [
-    // ..
+    // ...
   ],
-  limit: //..
-  offset: //..
-  order: //..
+  limit: // ...
+  offset: // ...
+  order: // ...
 })
 ```
 
