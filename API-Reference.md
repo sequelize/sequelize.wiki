@@ -30,7 +30,7 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [order](API-Reference-Finders#wiki-order)
   - [limit](API-Reference-Finders#wiki-limit)
   - [offset](API-Reference-Finders#wiki-offset)
-  - [include](API-Reference-Finders#wiki-include) *Eager loading / prefetching */
+  - [include](API-Reference-Finders#wiki-include) *Eager loading / prefetching*
 - [EventEmitter](API-Reference-EventEmitter)
   - [new EventEmitter([Function onRun])](API-Reference-EventEmitter#wiki-constructor)
   - [.run()](API-Reference-EventEmitter#wiki-run)
