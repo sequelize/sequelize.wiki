@@ -23,8 +23,8 @@ Not that all options might not work with all finders. I.e. `attributes` does not
 - [where](API-Reference-Finders#wiki-where)
 - [order](API-Reference-Finders#wiki-order)
 - [limit](API-Reference-Finders#wiki-limit)
-- [ofsset](API-Reference-Finders#wiki-ofsset)
-- [include](API-Reference-Finders#wiki-include)
+- [offset](API-Reference-Finders#wiki-offset)
+- [include](API-Reference-Finders#wiki-include) *Eager loading / prefetching*
 
 <a name="include" />
 #### `include` ####
