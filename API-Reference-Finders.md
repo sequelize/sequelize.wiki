@@ -17,6 +17,8 @@ Model.findOne({
 });
 ```
 
+Not that all options might not work with all finders. I.e. `attributes` does not work with `count`.
+
 - [attributes](API-Reference-Finders#wiki-attributes)
 - [where](API-Reference-Finders#wiki-where)
 - [order](API-Reference-Finders#wiki-order)
