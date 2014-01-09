@@ -25,9 +25,12 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [.values](API-Reference-Instance#wiki-values)
   - [.Model](API-Reference-Instance#wiki-model)
 - [Finders](API-Reference-Finders)
-  - [Filtering](API-Reference-Finders#wiki-filtering)
-  - [Ordering/sorting](API-Reference-Finders#wiki-ordering)
-  - [Prefetching](API-Reference-Finders#wiki-prefetching) *(aka eager loading, including)* 
+  - [attributes](API-Reference-Finders#wiki-attributes)
+  - [where](API-Reference-Finders#wiki-where)
+  - [order](API-Reference-Finders#wiki-order)
+  - [limit](API-Reference-Finders#wiki-limit)
+  - [offset](API-Reference-Finders#wiki-offset)
+  - [include](API-Reference-Finders#wiki-include) *Eager loading / prefetching */
 - [EventEmitter](API-Reference-EventEmitter)
   - [new EventEmitter([Function onRun])](API-Reference-EventEmitter#wiki-constructor)
   - [.run()](API-Reference-EventEmitter#wiki-run)
