@@ -1,8 +1,7 @@
-- **Methods**
-  - [build](#build)
-  - [create](#create)
-  - [find](#find)
-  - [findAll](#findAll)
+- [build(Object values[, Object options])](API-Reference-Model#wiki-build)
+- [create(Object values[, Object options])](API-Reference-Model#wiki-create)
+- [find(Object options[, Object queryOptions])](API-Reference-Model#wiki-find)
+- [findAll(Object options[, Object queryOptions]](API-Reference-Model#wiki-findAll)
 
 ### Methods ###
 <a name="build" />
