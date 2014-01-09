@@ -35,3 +35,13 @@ The `include` option takes an array of `include` objects. A `include` object can
 - `required`: `true` by default if `where` is provided, else `false` - Will create a `INNER JOIN` instead of `LEFT JOIN` if `true`
 
 The association to include is based on the `model` and `as` option provided. Make sure they match your defined associations.
+
+```
+include: [
+  {model: Post, include: [
+    {model: Comment, where: {
+      date: {gt: new Date(2012, 01, 01)}
+    }}
+  ]}
+]
+```
