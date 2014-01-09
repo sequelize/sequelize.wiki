@@ -1,6 +1,6 @@
 - [build(Object values[, Object options])](API-Reference-Model#wiki-build)
 - [create(Object values[, Object options])](API-Reference-Model#wiki-create)
-- [find(Object options[, Object queryOptions])](API-Reference-Model#wiki-find)
+- [findOne(Object options[, Object queryOptions])](API-Reference-Model#wiki-findOne)
 - [findAll(Object options[, Object queryOptions]](API-Reference-Model#wiki-findAll)
 
 ### Methods ###
@@ -20,8 +20,8 @@ Builds a new model instance. `values` is an object of key value pairs, must be d
 
 [Builds](#build) a new model instance and calls [save](API-Reference-Instance#wiki-save) on it. `values` is passed to build and `options` is passed to save. EventEmitter `success` result will be the newly created instance.
 
-<a name="find" />
-#### `find(Object options)` {[EventEmitter](API-Reference-EventEmitter)} ####
+<a name="findOne" />
+#### `findOne(Object options)` {[EventEmitter](API-Reference-EventEmitter)} ####
 
 `options` are described in detail in [Finders](API-Reference-Finders).
 
