@@ -3,7 +3,6 @@
 - [findOne(Object options[, Object queryOptions])](API-Reference-Model#wiki-findOne)
 - [findAll(Object options[, Object queryOptions]](API-Reference-Model#wiki-findAll)
 
-### Methods ###
 <a name="build" />
 #### `build(Object values[, Object options])` {[Instance](API-Reference-Instance)} ####
 
