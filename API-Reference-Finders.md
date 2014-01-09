@@ -17,6 +17,11 @@ Model.findOne({
 });
 ```
 
+- [attributes](API-Reference-Finders#wiki-attributes)
+- [where](API-Reference-Finders#wiki-where)
+- [order](API-Reference-Finders#wiki-order)
+- [limit](API-Reference-Finders#wiki-limit)
+- [ofsset](API-Reference-Finders#wiki-ofsset)
 - [include](API-Reference-Finders#wiki-include)
 
 <a name="include" />
@@ -24,6 +29,8 @@ Model.findOne({
 
 The `include` option takes an array of `include` objects. A `include` object can consist of:
 
-- `model`: Indicated what model to include *Required* 
+- `model`: Indicated what model to include *Required*
+- `include`: An array of nested `include` objects.
+- `where`: An object of [`where`](API-Reference-Finders#wiki-where) conditions
 
 The association to include is based on the `model` and `as` option provided. Make sure they match your defined associations.
