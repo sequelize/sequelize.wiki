@@ -34,7 +34,7 @@ The `include` option takes an array of `include` objects. A `include` object can
 - `model`: Indicated what model to include *Required*
 - `include`: An array of nested `include` objects.
 - `where`: An object of [`where`](API-Reference-Finders#wiki-where) conditions - Will be added to the ON clause of the join
-- `required`: `true` by default if `where` is provided, else `false` - Will create a `INNER JOIN` instead of `LEFT JOIN` if `true`
+- `required`: `true` by default if `where` is provided, else `false` - Will create a `INNER JOIN` instead of a `LEFT JOIN` if `true`
 
 The association to include is based on the `model` and `as` option provided. Make sure they match your defined associations.
 
