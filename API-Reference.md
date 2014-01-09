@@ -3,11 +3,10 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
 **Note:** This page serves as a reference. To learn step-by-step on how to use Sequelize, please refer to [Getting Started](http://sequelizejs.com/articles/getting-started).
 
 - [Model/DAOFactory](API-Reference-Model)
-  - **Methods**
-    - [build](API-Reference-Model#wiki-build)
-    - [create](API-Reference-Model#wiki-create)
-    - [find](API-Reference-Model#wiki-find)
-    - [findAll](API-Reference-Model#wiki-findAll)
+  - [build(Object values[, Object options])](API-Reference-Model#wiki-build)
+  - [create(Object values[, Object options])](API-Reference-Model#wiki-create)
+  - [find(Object options[, Object queryOptions])](API-Reference-Model#wiki-find)
+  - [findAll(Object options[, Object queryOptions]](API-Reference-Model#wiki-findAll)
 - [Instance/DAO](API-Reference-Instance)
   - [.set(String key, * value[, Object options])](API-Reference-Instance#wiki-set)
   - [.set(Object values[, Object options])](API-Reference-Instance#wiki-set)
