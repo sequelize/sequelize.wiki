@@ -24,4 +24,6 @@ Model.findOne({
 
 The `include` option takes an array of `include` objects. A `include` object can consist of:
 
-- `model`: 
+- `model`: Indicated what model to include *Required* 
+
+The association to include is based on the `model` and `as` option provided. Make sure they match your defined associations.
