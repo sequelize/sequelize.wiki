@@ -24,7 +24,7 @@ $ npm install
 
 First class citizen of Sequelize was MySQL. Over time, Sequelize began to
 become compatible to SQLite and PostgreSQL. In order to provide a fully
-featured pull request, you would most likely want to install of them. Give
+featured pull request, you would most likely want to install all of them. Give
 it a try, it's not that hard.
 
 If you are too lazy or just don't know how to get this work,
@@ -41,6 +41,14 @@ $ echo "CREATE DATABASE sequelize_test;" | mysql -uroot
   without password. If you want to customize that just hack in the
   tests, but make sure to don't commit your credentials, we don't want
   to expose your personal data in sequelize codebase ;)
+
+For Postgres, creating the database and (optionally) adding the test user this would look like:
+
+```console
+$ psql
+# create database sequelize_test;
+# create user postgres with superuser;
+```
 
 **AND ONE LAST THING:** Once `npm install` worked for you (see below), you'll
 get SQLite tests for free :)
