@@ -121,7 +121,7 @@ Authorization.create({source : acme, target : securityGuard, accessLevel : 101})
 })
 
 // You can reach him at this extension number
-ExtensionLocator.create({locatedPhone : phone, extension : '911'}).complete(function(err, anExtension){
+ExtensionLocator.create({located : securityGuard, locatedPhone : phone, extension : '911'}).complete(function(err, anExtension){
   extension = anExtension 
 })
 
