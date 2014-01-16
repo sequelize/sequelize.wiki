@@ -162,7 +162,7 @@ Person.create({firstName : 'Hellen', lastName: 'Altfest'}).complete(function(err
 sister = person;
 })
 
-// Her sister
+// His sister
 var family // (family relationship)
 Family.create({source : john, target: sister}).complete(function(err, relation){
  family = relation 
