@@ -63,9 +63,13 @@ var Responsibility = sequelize.define('Responsibility', {})
 // Authorization relationship
 var Authorization = sequelize.define('Authorization', {accessLevel : sequelize.INTEGER})
 
+// Family relationship
+var Family = sequelize.define('Family', {accessLevel : sequelize.INTEGER})
+
 // Responsibility and Authorization are relationships
 Responsibility.extends(Relation)
 Authorization.extends(Relation)
+Family.extends(Relation)
 
 // A relation identifies a source party with a target party
 Relation.hasOne(Party, {as : 'Source'})
@@ -150,6 +154,30 @@ Person.quits = function(instance){
 // John doesn't like his job
 john.quits();
 
+// Finds another one...
+var anotherJob = ...
+
+// This is helen
+Person.create({firstName : 'Hellen', lastName: 'Altfest'}).complete(function(err, person){
+sister = person;
+})
+
+// Her sister
+var family // (family relationship)
+Family.create({source : john, target: sister}).complete(function(err, relation){
+ family = relation 
+})
+
+// Let's see john's relations
+Relation.findAll(where : {source : john}).complete(function(err, relations){
+   console.log(relations)
+   // Outputs a hash with type as key
+   // Responsibilities : 
+   //     [0] job
+   //     [1] anotherJob
+   // Family
+   //     [0] sister
+})
 
 
 // Easy validation of subtypes
@@ -172,5 +200,4 @@ var Responsibility = sequelize.define('Responsibility', {
 ```
 
 And more to come
-
 
