@@ -7,7 +7,8 @@ Those would be the main API add ons `extends` `virtual` and `super`
 - `AModel.superclasses(AnotherModel)` to test if a model is a parent of another model
 - `virtual` would just be a parameter indicating that this model cannot be instantiate
 - `super` would be called from a class method or instance method and access the superclass overridden method(?)
-- `includeDescendants` and `serial || hierarchical || hash` would be options in findAll
+- `model` and `includeDescendants` would be options for find and findAll
+- `serial || hierarchical || hash` would be options in findAll
 
 
 ```
