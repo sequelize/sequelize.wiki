@@ -111,7 +111,7 @@ TelephoneLocator.create({located : acme, number : '872-394-1834'}).complete(func
 }
 
 // It hires a security guard
-Position.create({description : 'Security Guard'}).complete(function(err, position){
+Position.create({parent : acme, description : 'Security Guard'}).complete(function(err, position){
   securityGuard = position
 })
 
