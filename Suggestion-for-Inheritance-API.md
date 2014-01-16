@@ -82,9 +82,11 @@ Locator.hasOne(Party, { as : 'Located'})
 
 //Plain telephone number
 var TelephoneLocator = sequelize.define('TelephoneLocator', { number : sequelize.STRING }) 
+TelephoneLocator.extends(Locator)
 
 //The extension of a telephone number. E.g. office / post number
 var ExtensionLocator = sequelize.define('ExtensionLocator', { extension : sequelize.INTEGER })
+ExtensionLocator.extends(Locator)
 
 //An ExtensionLocator identifies a Party, but is dependent on a base telephone number. 
 // Does not subclass it but instead is linked to it
