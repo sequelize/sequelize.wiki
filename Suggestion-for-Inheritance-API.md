@@ -4,7 +4,7 @@ Those would be the main API add ons `extends` `virtual` `type`
 And be able to validate types
 
 ```
-var Feline = sequelize.define('Feline, {}, {virtual : true})
+var Feline = sequelize.define('Feline', {}, {virtual : true})
 var Cat= sequelize.define('Cat', {})
 var Lion = sequelize.define('Lion', {})
 
