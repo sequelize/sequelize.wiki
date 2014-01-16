@@ -1,6 +1,6 @@
 So here's the deal. I'd like to implement the inheritance functionality to sequelize models.
 
-Those would be the main API add ons `extends` `virtual` and `super`
+Those would be the main API add ons :
 
 - `AModel.extends(AnotherModel)` would serve as indicating which type is the model's "supermodel"
 - `AModel.extends(AnotherModel)` also to test if AModel is child of AnotherModel
