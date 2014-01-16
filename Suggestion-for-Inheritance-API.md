@@ -1,7 +1,6 @@
 So here's the deal. I'd like to implement the inheritance functionality to sequelize models.
 
 Those would be the main API add ons `extends` `virtual` and `super`
-And be able to validate types with `type=AModel` (Maybe create new Sequelize.DataType when defining this)
 
 `extends` would serve as indicating which type is the model's "supermodel"
 `virtual` would just be a parameter indicating that this model cannot be instantiate
