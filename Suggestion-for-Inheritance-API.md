@@ -8,8 +8,8 @@ Those would be the main API add ons `extends` `virtual` and `super`
 - `AModel.superclasses(AnotherModel)` to test if AModel superclasses AnotherModel
 - `ADao.superClasses(AnotherDao)` to test if ADao is parent of AnotherDao
 - `virtual` would just be a parameter indicating that this model cannot be instantiate
-- `super` would be called from a class method, instance method and validator methods. It would access the superclass overridden method(?)
-- `AModel.super(Model)` would call the overridden method in the parent Model
+- `AModel.super()` would be called from a class method, instance method and validator methods. It would access the superclass overridden method(?)
+- `AModel.super(AnotherModel)` would call the overridden method in the parent Model
 - `model` and `includeDescendants` would be options for find and findAll `where` clause. Model would be the sought Model, and includeDescendants would allow all Model descendent Models
 - `serial || hierarchical || hash` would be options in findAll. Would represent output type
 
