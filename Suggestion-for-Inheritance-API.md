@@ -209,7 +209,12 @@ Person.quits = function(instance){
 john.quits();
 
 // Finds another one...
-var anotherJob = ...
+var anotherJob
+Responsibility.create({source: john, target : anotherJob}).complete(function(err, resp){
+  anotherJob = resp
+})
+
+
 
 // This is helen
 Person.create({firstName : 'Hellen', lastName: 'Altfest'}).complete(function(err, person){
@@ -232,6 +237,46 @@ Relation.findAll(where : {source : john}).complete(function(err, relations){
    // Family
    //     [0] sister
 })
+
+// Helen's relations
+   // Outputs a hash with type as key
+   // Family
+   //     [0] sister
+
+Let's define a BigResponsibility
+BigResponsibility = sequelize.define('BigResponsibility', {})
+BigResponsibility.extends(Responsibility)
+
+var bigResponsibility
+BigResponsibility.create({source : john, target : acme}).complete(function(err, bigResp){
+  bigResponsibility = bigResp;
+})
+
+// Johns relations
+   // Outputs a hash with type as key
+   // Responsibilities : 
+   //     [0] job
+   //     [1] anotherJob
+   // BigResponsibilities
+   //     [0] bigResponsibility
+   // Family
+   //     [0] sister
+
+Person.findAll({where : {name : 'john'}, {hierarchical : true}})
+// Option to have hierarchical structure
+// Johns relations
+   // Outputs a hash with type as key
+   // Relations : 
+   //   Responsibilities :
+   //     Child : 
+   //         BigResponsibilities : 
+   //             [0] : bigResponsibility
+   //     Data :  
+   //        [0] job
+   //        [1] anotherJob
+   //   Family
+   //     Data : 
+   //       [0] sister
 
 
 // Easy validation of subtypes
