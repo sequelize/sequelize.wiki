@@ -23,9 +23,10 @@ var LionFood = sequelize.define('LionFood')
 var GarfieldFood = sequelize.define('CatFood', {
   for : { //Possible to redefine a field's validation properties without creating a new column
     validate : function(instance){
+      super()
       if (instance.name !== 'Garfield') { //Can access instance attributes
         raise ("This ain't for Garfield") 
-        super()
+
 } } } }
 ```
 
