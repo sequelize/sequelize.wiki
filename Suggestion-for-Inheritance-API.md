@@ -376,7 +376,7 @@ var Responsibility = sequelize.define('Responsibility', {
 ```
 
 ### Redefinition of Association Rules
-Would also be nice to be able to redefine association rules, like 
+Would also be nice to be able to redefine association rules, like : (But could also be done with validation methods)
 ```
 Animal = sequelize.define('Animal', {})
 Cat = sequelize.define('Cat', {})
