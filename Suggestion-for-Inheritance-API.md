@@ -267,16 +267,17 @@ Person.findAll({where : {name : 'john'}, {hierarchical : true}})
 // Johns relations
    // Outputs a hash with type as key
    // Relations : 
-   //   Responsibilities :
-   //     Child : 
+   //   Children : 
+   //     Responsibilities :
+   //       Children : 
    //         BigResponsibilities : 
-   //             [0] : bigResponsibility
-   //     Data :  
-   //        [0] job
-   //        [1] anotherJob
-   //   Family
-   //     Data : 
-   //       [0] sister
+   //           [0] : bigResponsibility
+   //       Data :  
+   //         [0] job
+   //         [1] anotherJob
+   //     Family
+   //       Data : 
+   //         [0] sister
 
 
 // Easy validation of subtypes
