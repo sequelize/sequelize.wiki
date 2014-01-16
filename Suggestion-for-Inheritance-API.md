@@ -3,9 +3,10 @@ So here's the deal. I'd like to implement the inheritance functionality to seque
 Those would be the main API add ons `extends` `virtual` and `super`
 
 - `AModel.extends(AnotherModel)` would serve as indicating which type is the model's "supermodel"
-- `AModel.extends(AnotherModel)` also to test if a model is a child of another model //Used to define/test inheritance
-- `AModel.superclasses(AnotherModel)` to test if a model is a parent of another model
-- `ADao.superClasses(AnotherDao)` to test if an instance is parent of another instance
+- `AModel.extends(AnotherModel)` also to test if AModel is child of AnotherModel
+- `ADao.extends(AnotherDao)` to test if ADao is child of AnotherDao
+- `AModel.superclasses(AnotherModel)` to test if AModel superclasses AnotherModel
+- `ADao.superClasses(AnotherDao)` to test if ADao is parent of AnotherDao
 - `virtual` would just be a parameter indicating that this model cannot be instantiate
 - `super` would be called from a class method or instance method and access the superclass overridden method(?)
 - `model` and `includeDescendants` would be options for find and findAll
