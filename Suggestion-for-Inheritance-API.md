@@ -88,7 +88,7 @@ var ExtensionLocator = sequelize.define('ExtensionLocator', { extension : sequel
 
 //An ExtensionLocator identifies a Party, but is dependent on a base telephone number. 
 // Does not subclass it but instead is linked to it
-Locator.hasOne(ExtensionLocator, {as : 'LocatedPhone'}) 
+ExtensionLocator.hasOne(TelephoneLocator, {as : 'LocatedPhone'}) 
 
 
 
