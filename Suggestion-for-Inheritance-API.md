@@ -6,31 +6,7 @@ And be able to validate types with `type=AModel` (Maybe create new Sequelize.Dat
 `extends` would serve as indicating which type is the model's "supermodel"
 `virtual` would just be a parameter indicating that this model cannot be instantiate
 `super` would be called from a class method or instance method and access the superclass overridden method(?)
-
-Would also be nice to be able to redefine association rules, like 
-```
-Animal = sequelize.define('Animal', {})
-Cat = sequelize.define('Cat', {})
-Dog = sequelize.define('Dog', {})
-
-Cat.extends(Animal)
-Dog.extends(Animal)
-
-Person = sequelize.define('Person',{})
-GrandMa = sequelize.define('GrandMa', {})
-GrandMa.extends(Person)
-
-Person.hasMany(Animals, {as : 'pets'}) //Person type can have any type of animal as pets
-Grandma.hasMany(Cats, {as : 'pets'}) //GrandMa type can only haz cats as pets
-
-GrandMa.getPets() //Would return all GrandMa's pets
-Dog.create().complete(function(err, dog){
-  GrandMa.addPet(dog).complete(function(err){ //Throws an error. Grandma can only have cats!
-  })
-})
-
-
-```
+`includeDescendants` and `serial || hierarchical || hash` would be options in findAll
 
 
 ```
@@ -80,7 +56,7 @@ var animal = Animal.create({ paws : 3 })
 
 Basically, this feature would mimic the class-based inheritance hierarchy. I think it would be useful to create complex data structures.
 
-
+### Bigger Example
 Let's take another more complex example
 ```
 // Parties models
@@ -104,9 +80,14 @@ Position.extends(Party)
 
 // Organizations can be hierarchical
 Party.hasOne(Party, {as : 'Parent'})
+```
 
 
-
+In this example, the `Relation` model is used to link two Parties, regardless of their type.
+A `Responsibility` relation is a subtype of Relation. Represents a Responsibility towards another Party type
+An `Authorization` relation is a subtype of Relation. Represents an Authorization towards another Party type
+A `Family` relation is a subtype of Relation. Represents a familial link between two parties. It is restricted between two instances of `Party` of type `Person`.
+```
 // Relationship Models
 // Relationships
 var Relation = sequelize.define('Relation' { begin : sequelize.DATE, end : sequelize.DATE }, {virtual : true})
@@ -128,9 +109,13 @@ Family.extends(Relation)
 // A relation identifies a source party with a target party
 Relation.hasOne(Party, {as : 'Source'})
 Relation.hasOne(Party, {as : 'Target})
+```
 
-
-
+The `Locator` type is used to represent an address, a telephone number or something used to communicate with a specified party, be it an `Organization`, a `Person` or a `Position`. It has a property `Located` which represents the `Party` being located by this `Locator`
+The `Locator` model is the base type for locators
+The `TelephoneLocator` model extends `Locator`. Used to represent a phone number
+The `ExtensionLocator` model extends `Locator`. Used to represent an extension number. Is linked to another `TelephoneLocator`. If the linked `TelephoneLocator` number changes, the `ExtensionLocator` still has the reference to that number.
+```
 //Locator Models
 //Locators is used to represent an address, phone number, etc. identifying a person's mean of communication
 var Locator = sequelize.define('Locator', { })
@@ -149,54 +134,80 @@ ExtensionLocator.extends(Locator)
 //An ExtensionLocator identifies a Party, but is dependent on a base telephone number. 
 // Does not subclass it but instead is linked to it
 ExtensionLocator.hasOne(TelephoneLocator, {as : 'LocatedPhone'}) 
+```
 
 
+### Practical Example
+Let's dive into a practical example.
 
-
-var john, acme, securityGuard, job, phone, extension, auth, cellNumber;
-
+John is a man.
+```
+var john;
 // John is a nice man
 Person.create({firstName : 'John', lastName : 'Doe'}).complete(function(err, person){
    john = person
 })
+```
 
-// Acme is a company in his town
+Acme is a company in his town
+```
+var acme;
 Organization.create({name : 'Acme'}).complete(function(err, organization){
    acme = organization
 })
+```
 
-//This is their phone number
+This is their phone number
+```
+var phone
 TelephoneLocator.create({located : acme, number : '872-394-1834'}).complete(function(err, telLocator)){
   phone = telLocator;
 }
+```
 
-// It hires a security guard
+They hire a security guard
+```
+var securityGuard
 Position.create({parent : acme, description : 'Security Guard'}).complete(function(err, position){
   securityGuard = position
 })
+```
 
-// That can open funky doors
+He has special authorizations
+```
+var auth
 Authorization.create({source : acme, target : securityGuard, accessLevel : 101}).complete(function(err, anAuth){
   auth = anAuth;
 })
+```
 
-// You can reach him at this extension number
+This is his extension number
+```
+var extension
 ExtensionLocator.create({located : securityGuard, locatedPhone : phone, extension : '911'}).complete(function(err, anExtension){
   extension = anExtension 
 })
+```
 
-// John works as a security guard 
+John works as a security guard 
+```
+var job
 Responsibility.create({source : john, target : securityGuard, begin : now(), end : null})
 .complete(function(err, responsibility){
   job = responsibility
 })
+```
 
-//Also has a cellphone for lonely nights
+Also has a cellphone for lonely nights
+```
+var cellNumber
 TelephoneLocator.create({located : john, number : '222-143-1234'}).complete(function(err, cellNumber)){
   cellNumber = telLocator;
 }
+```
 
-// (Let's say this method is in the instance methods)
+(Let's say this method is in the instance methods)
+```
 Person.quits = function(instance){
    Responsibility.find(where : {source : instance}).complete(err, responsibility){
      responsibility.setEndDate(now()).complete(function(err){
@@ -204,30 +215,40 @@ Person.quits = function(instance){
      })
    })
 }
+```
 
-// John doesn't like his job
+John doesn't like his job
+```
 john.quits();
+```
 
-// Finds another one...
+Finds another job
+```
 var anotherJob
 Responsibility.create({source: john, target : anotherJob}).complete(function(err, resp){
   anotherJob = resp
 })
+```
 
-
-
-// This is helen
+This is helen
+```
+var helen
 Person.create({firstName : 'Hellen', lastName: 'Altfest'}).complete(function(err, person){
-sister = person;
+  helen = person;
 })
+```
 
-// His sister
+His sister
+```
 var family // (family relationship)
-Family.create({source : john, target: sister}).complete(function(err, relation){
- family = relation 
+Family.create({source : john, target: helen}).complete(function(err, sister){
+ sister = relation 
 })
+```
 
-// Let's see john's relations
+### FindAll return types
+Let's see john's relations
+```
 Relation.findAll(where : {source : john}).complete(function(err, relations){
    console.log(relations)
    // Outputs a hash with type as key
@@ -235,15 +256,17 @@ Relation.findAll(where : {source : john}).complete(function(err, relations){
    //     [0] job
    //     [1] anotherJob
    // Family
-   //     [0] sister
+   //     [0] helen
 })
 
-// Helen's relations
+// And Helen's relations
    // Outputs a hash with type as key
    // Family
-   //     [0] sister
+   //     [0] john
+```
 
 Let's define a BigResponsibility
+```
 BigResponsibility = sequelize.define('BigResponsibility', {})
 BigResponsibility.extends(Responsibility)
 
@@ -252,7 +275,7 @@ BigResponsibility.create({source : john, target : acme}).complete(function(err, 
   bigResponsibility = bigResp;
 })
 
-// Johns relations
+// Johns relations are now : 
    // Outputs a hash with type as key
    // Responsibilities : 
    //     [0] job
@@ -260,8 +283,12 @@ BigResponsibility.create({source : john, target : acme}).complete(function(err, 
    // BigResponsibilities
    //     [0] bigResponsibility
    // Family
-   //     [0] sister
+   //     [0] helen
+```
 
+#### Hierarchical Form
+Let's get this data in hierarchical form
+```
 Person.findAll({where : {name : 'john'}, {hierarchical : true}})
 // Option to have hierarchical structure
 // Johns relations
@@ -277,16 +304,24 @@ Person.findAll({where : {name : 'john'}, {hierarchical : true}})
    //         [1] anotherJob
    //     Family
    //       Data : 
-   //         [0] sister
+   //         [0] helen
+```
 
+#### Serial Form
+And in serial form
+```
 Person.findAll({where : {name : 'john'}, {serial : true}})
 // Option to have hierarchical structure
 // Johns relations
    // [0] job
-   // [1] sister
+   // [1] helen
    // [2] anotherJob
    // [3] bigResponsibility
+```
 
+#### `model` and `includeDescendants`
+The `model` and `includeDescendants` option
+```
 Person.find({where : {name : 'john', type : {model : responsibility, includeDescendants : true }}} //Default
 // Johns relations
    // Outputs a hash with type as key
@@ -295,30 +330,67 @@ Person.find({where : {name : 'john', type : {model : responsibility, includeDesc
    //     [1] anotherJob
    // BigResponsibilities
    //     [0] bigResponsibility
+```
 
+If it is set to `false`
+```
 Person.find({where : {name : 'john', type : {model : Responsibility, includeDescendants : false }}}
 // Johns relations
    // Outputs a hash with type as key
    // Responsibilities : 
    //     [0] job
    //     [1] anotherJob
+```
 
-// Easy validation of subtypes
+### Validation
+```
 var Responsibility = sequelize.define('Responsibility', { 
 
-   // do not add another field as 'source' exists already a parent class
+   // Sequelize does not add another 'source' field as 'source' exists already a parent class
    source : {
       validate : {
-         type : Person
+         type : function(instance){
+           super() //Calls the parent type validator method
+           if (instance.Model !== 'Person') {raise...}} // It just validates the type
       }
    }
-   // same here, do not add another field as it already exists.
+   // same here, do not add another 'target' field as it already exists.
    target : {
       type : sequelize.INTEGER // error when trying to redefine overridden field type
       validate : {
-         type : [Organization, Position]
+         type : function(instance){
+           super()
+           if ((instance.Model !== Organization) || (instance.Model !== isPosition))
+             raise...
+           if (!instance.Model.inheritsFrom(Party))
+             raise
+         }
       }
    } 
+})
+```
+
+### Redefinition of Association Rules
+Would also be nice to be able to redefine association rules, like 
+```
+Animal = sequelize.define('Animal', {})
+Cat = sequelize.define('Cat', {})
+Dog = sequelize.define('Dog', {})
+
+Cat.extends(Animal)
+Dog.extends(Animal)
+
+Person = sequelize.define('Person',{})
+GrandMa = sequelize.define('GrandMa', {})
+GrandMa.extends(Person)
+
+Person.hasMany(Animals, {as : 'pets'}) //Person type can have any type of animal as pets
+Grandma.hasMany(Cats, {as : 'pets'}) //GrandMa type can only haz cats as pets
+
+GrandMa.getPets() //Would return all GrandMa's pets
+Dog.create().complete(function(err, dog){
+  GrandMa.addPet(dog).complete(function(err){ //Throws an error. Grandma can only have cats!
+  })
 })
 ```
 
