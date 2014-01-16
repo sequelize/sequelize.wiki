@@ -125,16 +125,16 @@ ExtensionLocator.create({located : securityGuard, locatedPhone : phone, extensio
   extension = anExtension 
 })
 
-//Also has a cellphone
-TelephoneLocator.create({located : john, number : '222-143-1234'}).complete(function(err, cellNumber)){
-  cellNumber = telLocator;
-}
-
 // John works as a security guard 
 Responsibility.create({source : john, target : securityGuard, begin : now(), end : null})
 .complete(function(err, responsibility){
   job = responsibility
 })
+
+//Also has a cellphone for lonely nights
+TelephoneLocator.create({located : john, number : '222-143-1234'}).complete(function(err, cellNumber)){
+  cellNumber = telLocator;
+}
 
 // (Let's say this method is in the instance methods)
 Person.quits = function(instance){
@@ -170,6 +170,5 @@ var Responsibility = sequelize.define('Responsibility', {
 ```
 
 And more to come
-
 
 
