@@ -1,7 +1,7 @@
 So here's the deal. I'd like to implement the inheritance functionality to sequelize models.
 
-Those would be the main API add ons `extends` `virtual` `type`
-And be able to validate types
+Those would be the main API add ons `extends` `virtual` `type` and `super`
+And be able to validate types with `type=AModel` (Maybe create new Sequelize.DataType when defining this)
 
 ```
 var Feline = sequelize.define('Feline', {}, {virtual : true})
@@ -12,8 +12,17 @@ Cat.extends(Feline)
 Lion.extends(Cat)
 
 var FelineFood = sequelize.define('AnimalFood', {for : Feline},{virtual : true})
-var CatFood = sequelize.define('CatFood', {for : Cat})
+var CatFood = sequelize.define('CatFood', {name : sequelize.STRING, for : Cat})
 var LionFood = sequelize.define('LionFood')
+
+var GarfieldFood = sequelize.define('CatFood', {
+  for : { //Possible to redefine a field's validation properties without creating a new column
+    type : Cat, //validates type = Cat. Ok because Cat inherits from Feline.
+    validate : function(instance){
+      if (instance.name !== 'Garfield') { //Can access instance attributes
+        raise ("This ain't for Garfield") 
+        super()
+} } } }
 ```
 
 Let's take a use case : 
