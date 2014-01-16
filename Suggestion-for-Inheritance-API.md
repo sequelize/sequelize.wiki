@@ -360,7 +360,7 @@ var Responsibility = sequelize.define('Responsibility', {
       validate : {
          type : function(instance){
            super()
-           if ((instance.Model !== Organization) || (instance.Model !== isPosition))
+           if ((instance.Model !== Organization) || (instance.Model !== Position))
              raise...
            if (!instance.Model.inheritsFrom(Party))
              raise
