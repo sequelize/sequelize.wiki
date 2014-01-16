@@ -1,7 +1,37 @@
 So here's the deal. I'd like to implement the inheritance functionality to sequelize models.
 
-Those would be the main API add ons `extends` `virtual` `type` and `super`
+Those would be the main API add ons `extends` `virtual` and `super`
 And be able to validate types with `type=AModel` (Maybe create new Sequelize.DataType when defining this)
+
+`extends` would serve as indicating which type is the model's "supermodel"
+`virtual` would just be a parameter indicating that this model cannot be instantiate
+`super` would be called from a class method or instance method and access the superclass overridden method(?)
+
+Would also be nice to be able to redefine association rules, like 
+```
+Animal = sequelize.define('Animal', {})
+Cat = sequelize.define('Cat', {})
+Dog = sequelize.define('Dog', {})
+
+Cat.extends(Animal)
+Dog.extends(Animal)
+
+Person = sequelize.define('Person',{})
+GrandMa = sequelize.define('GrandMa', {})
+GrandMa.extends(Person)
+
+Person.hasMany(Animals, {as : 'pets'}) //Person type can have any type of animal as pets
+Grandma.hasMany(Cats, {as : 'pets'}) //GrandMa type can only haz cats as pets
+
+GrandMa.getPets() //Would return all GrandMa's pets
+Dog.create().complete(function(err, dog){
+  GrandMa.addPet(dog).complete(function(err){ //Throws an error. Grandma can only have cats!
+  })
+})
+
+
+```
+
 
 ```
 var Feline = sequelize.define('Feline', {}, {virtual : true})
@@ -17,7 +47,6 @@ var LionFood = sequelize.define('LionFood')
 
 var GarfieldFood = sequelize.define('CatFood', {
   for : { //Possible to redefine a field's validation properties without creating a new column
-    type : Cat, //validates type = Cat. Ok because Cat inherits from Feline.
     validate : function(instance){
       if (instance.name !== 'Garfield') { //Can access instance attributes
         raise ("This ain't for Garfield") 
