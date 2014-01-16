@@ -1,5 +1,21 @@
 So here's the deal. I'd like to implement the inheritance functionality to sequelize models.
 
+Those would be the main API add ons `extends` `virtual` `type`
+And be able to validate types
+
+```
+var Feline = sequelize.define('Feline, {}, {virtual : true})
+var Cat= sequelize.define('Cat', {})
+var Lion = sequelize.define('Lion', {})
+
+Cat.extends(Feline)
+Lion.extends(Cat)
+
+var FelineFood = sequelize.define('AnimalFood', {for : Feline},{virtual : true})
+var CatFood = sequelize.define('CatFood', {for : Cat})
+var LionFood = sequelize.define('LionFood')
+```
+
 Let's take a use case : 
 
 ```
@@ -200,4 +216,3 @@ var Responsibility = sequelize.define('Responsibility', {
 ```
 
 And more to come
-
