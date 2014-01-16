@@ -55,10 +55,10 @@ Party.hasOne(Party, {as : 'Parent'})
 
 // Relationship Models
 // Relationships
-var Relation = sequelize.define('Relation' { begin : sequelize.DATE, end : sequelize.DATE })
+var Relation = sequelize.define('Relation' { begin : sequelize.DATE, end : sequelize.DATE }, {virtual : true})
 
 // Responsibility relationship
-var Responsibility = sequelize.define('Responsibility', {}, {virtual : true})
+var Responsibility = sequelize.define('Responsibility', {})
 
 // Authorization relationship
 var Authorization = sequelize.define('Authorization', {accessLevel : sequelize.INTEGER})
@@ -170,7 +170,6 @@ var Responsibility = sequelize.define('Responsibility', {
 ```
 
 And more to come
-
 
 
 
