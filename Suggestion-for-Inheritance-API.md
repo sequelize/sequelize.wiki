@@ -279,6 +279,29 @@ Person.findAll({where : {name : 'john'}, {hierarchical : true}})
    //       Data : 
    //         [0] sister
 
+Person.findAll({where : {name : 'john'}, {serial : true}})
+// Option to have hierarchical structure
+// Johns relations
+   // [0] job
+   // [1] sister
+   // [2] anotherJob
+   // [3] bigResponsibility
+
+Person.find({where : {name : 'john', type : {model : responsibility, includeDescendants : true }}} //Default
+// Johns relations
+   // Outputs a hash with type as key
+   // Responsibilities : 
+   //     [0] job
+   //     [1] anotherJob
+   // BigResponsibilities
+   //     [0] bigResponsibility
+
+Person.find({where : {name : 'john', type : {model : Responsibility, includeDescendants : false }}}
+// Johns relations
+   // Outputs a hash with type as key
+   // Responsibilities : 
+   //     [0] job
+   //     [1] anotherJob
 
 // Easy validation of subtypes
 var Responsibility = sequelize.define('Responsibility', { 
