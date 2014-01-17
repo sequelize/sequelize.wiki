@@ -52,15 +52,18 @@ User.find({
       name: 'John Doe',
       size: 180
     },
+    ["created_at < ?", new Date()],
     Sequelize.or({
       age: 18,
       hair_color: 'blue'
-    })
+    }, [
+      "updated_at < ?", new Date()
+    ])
   ]
 })
 ```
 Generates the following (MySQL) query:
 
 ```sql
-SELECT * FROM Users WHERE (name='John Doe' AND size=180 AND (age=18 OR hair_color='blue')) LIMIT 1
+SELECT * FROM Users WHERE (name='John Doe' AND size=180 AND created_at < "2014-01-17" AND (age=18 OR hair_color='blue' OR updated_at < "2014-01-17")) LIMIT 1
 ```
