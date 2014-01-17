@@ -1,4 +1,4 @@
-## Basic version of OR queries:
+### Basic version of OR queries:
 
 ```js
 User.find({
@@ -18,7 +18,7 @@ Generates the following (MySQL) query:
 SELECT * FROM Users WHERE ((name='John Doe' AND size=180) OR (name='Jane Doe' AND size=170)) LIMIT 1
 ```
 
-## Nested OR query
+### Nested OR query
 
 ```js
 User.find({
