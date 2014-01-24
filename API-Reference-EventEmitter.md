@@ -11,6 +11,7 @@ Extends from [node.js EventEmitter](http://nodejs.org/api/events.html)
 - [.error(Function onError)](API-Reference-EventEmitter#wiki-error)
 - [.done(Function onSuccess, Function onError)](API-Reference-EventEmitter#wiki-done)
 - [.then(Function onFulfilled, Function onRejected)](API-Reference-EventEmitter#wiki-then)
+- [.spread(Function onFulfilled, Function onRejected)](API-Reference-EventEmitter#wiki-spread)
 - [.proxy(EventEmitter emitter[, Object options])](API-Reference-EventEmitter#wiki-proxy)
 
 <a name="constructor" />
@@ -57,6 +58,11 @@ emitter.done(function (err, result) {
 
 <a name="then" />
 #### `.then(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
+
+<a name="spread" />
+#### `.spread(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
+
+As opposed to then, spread the onFulfilled function of spread can accept multiple arguments. This is useful for things like findOrCreate, which returns both the entity, and a boolean indicating whether it was found or created.
 
 <a name="proxy" />
 #### `.proxy(EventEmitter emitter[, Object options])` {this}
