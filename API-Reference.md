@@ -39,5 +39,5 @@ _**This is a living document. As the codebase is updated, we hope to keep this d
   - [.error(Function onError)](API-Reference-EventEmitter#wiki-error)
   - [.done(Function onSuccess, Function onError)](API-Reference-EventEmitter#wiki-done)
   - [.then(Function onFulfilled, Function onRejected)](API-Reference-EventEmitter#wiki-then)
-  - [.then(Function onFulfilled, Function onRejected)](API-Reference-EventEmitter#wiki-spread)
+  - [.spread(Function onFulfilled, Function onRejected)](API-Reference-EventEmitter#wiki-spread)
   - [.proxy(EventEmitter emitter[, Object options])](API-Reference-EventEmitter#wiki-proxy)
