@@ -32,6 +32,7 @@ Not that all options might not work with all finders. I.e. `attributes` does not
 The `include` option takes an array of `include` objects. A `include` object can consist of:
 
 - `model`: Indicated what model to include *Required*
+- `as`: Indicates what alias to use, required if association was created with an alias.
 - `include`: An array of nested `include` objects.
 - `where`: An object of [`where`](API-Reference-Finders#wiki-where) conditions - Will be added to the ON clause of the join
 - `required`: `true` by default if `where` is provided, else `false` - Will create a `INNER JOIN` instead of a `LEFT JOIN` if `true`
