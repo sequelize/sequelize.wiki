@@ -62,7 +62,7 @@ emitter.done(function (err, result) {
 <a name="spread" />
 #### `.spread(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
 
-As opposed to then, spread the onFulfilled function of spread can accept multiple arguments. This is useful for things like findOrCreate, which returns both the entity, and a boolean indicating whether it was found or created.
+As opposed to then, the onFulfilled function of spread can accept multiple arguments. This is useful for things like findOrCreate, which returns both the entity, and a boolean indicating whether it was found or created.
 
 <a name="proxy" />
 #### `.proxy(EventEmitter emitter[, Object options])` {this}
