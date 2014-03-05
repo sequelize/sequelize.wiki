@@ -13,18 +13,14 @@ A very basic roadmap. Chances aren't too bad, that not mentioned things are impl
 - ~~Support for foreign keys~~ Implemented in [#595](https://github.com/sequelize/sequelize/pull/595), thanks to @optilude
 - ~~Support for socket paths. [#982](https://github.com/sequelize/sequelize/issues/982)~~
 
-### 1.7.x
-- Associations of not yet saved objects: [#864](https://github.com/sequelize/sequelize/issues/864)
-- Support for update of tables without primary key
-- Complete support for non-id primary keys
-
-### 1.8.0
+### 2.0.0
 - API sugar (like Model.select().where().group().include().all())
 - Schema dumping
 - ~~enum support~~
 - attributes / values of a dao instance should be scoped
-
-### 2.0.0
+- Associations of not yet saved objects: [#864](https://github.com/sequelize/sequelize/issues/864)
+- Support for update of tables without primary key
+- Complete support for non-id primary keys
 - Use logger and/or add `sequelize.log`
 - ~~save datetimes in UTC~~
 - encapsulate attributes if a dao inside the attributes property
