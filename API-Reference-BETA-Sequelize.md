@@ -1,0 +1,608 @@
+
+
+<a name="Sequelize" />
+
+### Class Sequelize
+
+This is the main class, the entry point to sequelize. To use it, you just need to import sequelize:
+
+```js
+var Sequelize = require('sequelize');
+```
+
+In addition to sequelize, the connection library for the dialect you want to use should also be installed in your project. You don't need to import it however, as sequelize will take care of that.
+
+### Members:
+* [Sequelize](#Sequelize)
+* [Sequelize(uri, [options={}])](#Sequelize)
+* [Utils](#Utils)
+* [DAOValidator](#DAOValidator)
+* [Transaction](#Transaction)
+* [Error](#Error)
+* [ValidationError](#ValidationError)
+* [getDialect()](#getDialect)
+* [getQueryInterface()](#getQueryInterface)
+* [getMigrator([options={}], [force=false])](#getMigrator)
+* [define(daoName, attributes, [options])](#define)
+* [model(daoName)](#model)
+* [isDefined(daoName)](#isDefined)
+* [import(path)](#import)
+* [query(sql, [callee], [options={}], [replacements])](#query)
+* [createSchema(schema)](#createSchema)
+* [showAllSchemas()](#showAllSchemas)
+* [dropSchema(schema)](#dropSchema)
+* [dropAllSchemas()](#dropAllSchemas)
+* [sync([options={}])](#sync)
+* [drop(options)](#drop)
+* [authenticate()](#authenticate)
+* [fn(fn, args)](#fn)
+* [col(col)](#col)
+* [cast(val, type)](#cast)
+* [literal(val)](#literal)
+* [and(args)](#and)
+* [or(args)](#or)
+* [where(attr, condition)](#where)
+* [transaction([options={}], callback)](#transaction)
+
+======
+
+<a name="Sequelize" />
+
+### `new Sequelize`
+
+Instantiate sequelize with name of database, username and password
+
+#### Example usage
+
+ ```javascript
+// without password and options
+var sequelize = new Sequelize('database', 'username')
+
+// without options
+var sequelize = new Sequelize('database', 'username', 'password')
+
+// without password / with blank password
+var sequelize = new Sequelize('database', 'username', null, {})
+
+// with password and options
+var sequelize = new Sequelize('my_database', 'john', 'doe', {})
+
+// with uri (see below)
+var sequelize = new Sequelize('mysql://localhost:3306/database', {})
+```
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| database | String | The name of the database |
+| [username=null] | String | The username which is used to authenticate against the database. |
+| [password=null] | String | The password which is used to authenticate against the database. |
+| [options={}] | Object | An object with options. |
+| [options.dialect='mysql'] | String | The dialect you of the database you are connecting to. One of mysql, postgres, sqlite and mariadb |
+| [options.dialectModulePath=null] | String | If specified, load the dialect library from this path. For example, if you want to use pg.js instead of pg when connecting to a pg database, you should specify 'pg.js' here |
+| [options.host='localhost'] | String | The host of the relational database. |
+| [options.port=] | Integer | The port of the relational database. |
+| [options.protocol='tcp'] | String | The protocol of the relational database. |
+| [options.define={}] | Object | Default options for model definitions. See sequelize.define for options |
+| [options.query={}] | Object | Default options for sequelize.query |
+| [options.sync={}] | Object | Default options for sequelize.sync |
+| [options.logging=console.log] | Function | A function that gets executed everytime Sequelize would log something. |
+| [options.omitNull=false] | Boolean | A flag that defines if null values should be passed to SQL queries or not. |
+| [options.queue=true] | Boolean | Queue queries, so that only maxConcurrentQueries number of queries are executing at once. If false, all queries will be executed immediately. |
+| [options.maxConcurrentQueries=50] | int | The maximum number of queries that should be executed at once if queue is true. |
+| [options.native=false] | Boolean | A flag that defines if native library shall be used or not. Currently only has an effect for postgres |
+| [options.replication=false] | Boolean | Use read / write replication. To enable replication, pass an object, with two properties, read and write. Write should be an object (a single server for handling writes), and read an array of object (several servers to handle reads). Each read/write server can have the following properties: `host`, `port`, `username`, `password`, `database` |
+| [options.pool={}] | Object | Should sequelize use a connection pool. Default is true |
+| [options.pool.maxConnections] | int |  |
+| [options.pool.minConnections] | int |  |
+| [options.pool.maxIdleTime] | int | The maximum time, in milliseconds, that a connection can be idle before being released |
+| [options.pool.validateConnection] | function | A function that validates a connection. Called with client. The default function checks that client is an object, and that its state is not disconnected |
+| [options.quoteIdentifiers=true] | Boolean | Set to `false` to make table names and attributes case-insensitive on Postgres and skip double quoting of them. |
+
+======
+
+<a name="Sequelize" />
+
+### `new Sequelize(uri, [options={}])`
+
+Instantiate sequlize with an URI
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| uri | String | A full database URI  |
+| [options={}] | object | See above for possible options |
+
+======
+
+<a name="Utils" />
+
+#### `Utils` 
+
+A reference to sequelize utilities. Most users will not need to use these utils directly. However, you might want to use `Sequelize.Utils._`, which is a reference to the lodash library, if you don't already have it imported in your project.
+
+See:
+* [Utils](API-Reference-BETA-Utils)
+
+======
+
+<a name="DAOValidator" />
+
+#### `DAOValidator` 
+
+The class used to validate attributes of an instance before saving. Validations are carried out using validator.js, and you can use `Sequelize.DAOValidator.Validator` to access the validator.js object and extend it with custom validation functions.
+
+See:
+* [https://github.com/chriso/validator.js](https://github.com/chriso/validator.js)
+
+======
+
+<a name="Transaction" />
+
+#### `Transaction` 
+
+A reference to the sequelize transaction class. Use this to access isolationLevels when creating a transaction
+
+See:
+* [Transaction](API-Reference-BETA-Transaction)
+* [Sequelize#transaction](API-Reference-BETA-Sequelize#transaction)
+
+======
+
+<a name="Error" />
+
+#### `Error` 
+
+A general error class
+
+======
+
+<a name="ValidationError" />
+
+#### `ValidationError` 
+
+Emitted when a validation fails
+
+======
+
+<a name="getDialect" />
+
+#### `getDialect()`  -> `String` 
+
+Returns the specified dialect.
+
+__Returns:__ The specified dialect.
+
+======
+
+<a name="getQueryInterface" />
+
+#### `getQueryInterface()`  -> `QueryInterface` 
+
+Returns an instance of QueryInterface.
+
+See:
+* [QueryInterface](API-Reference-BETA-QueryInterface)
+
+__Returns:__ An instance (singleton) of QueryInterface.
+
+======
+
+<a name="getMigrator" />
+
+#### `getMigrator([options={}], [force=false])`  -> `Migrator` 
+
+Returns an instance (singleton) of Migrator.
+
+See:
+* [Migrator](API-Reference-BETA-Migrator)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [options={}] | Object | See Migrator for options |
+| [force=false] | Boolean | A flag that defines if the migrator should get instantiated or not. |
+
+__Returns:__ An instance of Migrator.
+
+======
+
+<a name="define" />
+
+#### `define(daoName, attributes, [options])`  -> `DaoFactory` 
+
+Define a new model, representing a table in the DB.
+
+The table columns are define by the hash that is given as the second argument. Each attribute of the hash represents a column. A short table definition might look like this:
+
+```js
+sequelize.define(..., {
+    columnA: {
+        type: Sequelize.BOOLEAN,
+        validate: {
+          is: ["[a-z]",'i'],        // will only allow letters
+          max: 23,                  // only allow values <= 23
+          isIn: {
+            args: [['en', 'zh']],
+            msg: "Must be English or Chinese"
+          }
+        },
+        // Other attributes here
+    },
+    columnB: Sequelize.STRING,
+    columnC: 'MY VERY OWN COLUMN TYPE'
+})
+``` 
+
+As shown above, column definitions can be either strings, a reference to one of the datatypes that are predefined on the Sequelize constructor, or an object that allows you to specify both the type of the column, and other attributes such as default values, foreign key constraints and custom setters and getters.
+
+For a list of possible data types, see http://sequelizejs.com/docs/latest/models#data-types
+
+For more about getters and setters, see http://sequelizejs.com/docs/latest/models#getters---setters
+
+For more about instance and class methods, see http://sequelizejs.com/docs/latest/models#expansion-of-models
+
+For more about validation, see http://sequelizejs.com/docs/latest/models#validations
+
+See:
+* [DataTypes](API-Reference-BETA-DataTypes)
+* [Hooks](API-Reference-BETA-Hooks)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| daoName | String |  |
+| attributes | Object | An object, where each attribute is a column of the table. Each column can be either a DataType, a string or a type-description object, with the properties described below: |
+| attributes.column | String&#124;DataType&#124;Object | The description of a database column |
+| attributes.column.type | String&#124;DataType | A string or a data type |
+| [attributes.column.allowNull=true] | Boolean | If false, the column will have a NOT NULL constraint, and a not null validation will be run before an instance is saved. |
+| [attributes.column.defaultValue=null] | Any | A literal default value, a javascript function, or an SQL function (see `sequelize.fn`) |
+| [attributes.column.unique=false] | String&#124;Boolean | If true, the column will get a unique constraint. If a string is provided, the column will be part of a composite unique index. If multiple columns have the same string, they will be part of the same unique index |
+| [attributes.column.primaryKey=false] | Boolean |  |
+| [attributes.column.autoIncrement=false] | Boolean |  |
+| [attributes.column.comment=null] | String |  |
+| [attributes.column.references] | String&#124;DAOFactory | If this column references another table, provide it here as a DAOFactory, or a string |
+| [attributes.column.referencesKey='id'] | String | The column of the foreign table that this column references |
+| [attributes.column.onUpdate] | String | What should happen when the referenced key is updated. One of CASCADE, RESTRICT, SET DEFAULT, SET NULL or NO ACTION |
+| [attributes.column.onDelete] | String | What should happen when the referenced key is deleted. One of CASCADE, RESTRICT, SET DEFAULT, SET NULL or NO ACTION |
+| [attributes.column.get] | Function | Provide a custom getter for this column. Use `this.getDataValue(String)` to manipulate the underlying values. |
+| [attributes.column.set] | Function | Provide a custom setter for this column. Use `this.setDataValue(String, Value)` to manipulate the underlying values. |
+| [attributes.validate] | Object | An object of validations to execute for this column every time the model is saved. Can be either the name of a validation provided by validator.js, a validation function provided by extending validator.js (see the `DAOValidator` property for more details), or a custom validation function. Custom validation functions are called with the value of the field, and can possibly take a second callback argument, to signal that they are asynchronous. If the validator is sync, it should throw in the case of a failed validation, it it is async, the callback should be called with the error text. |
+| [options] | Object | These options are merged with the default define options provided to the Sequelize constructor |
+| [options.defaultScope] | Object | Define the default search scope to use for this model. Scopes have the same form as the options passed to find / findAll |
+| [options.scopes] | Object | More scopes, defined in the same way as defaultScope above. See `DAOFactory.scope` for more information about how scopes are defined, and what you can do with them |
+| [options.omitNull] | Boolean | Don't persits null values. This means that all columns with null values will not be saved |
+| [options.timestamps=true] | Boolean | Adds createdAt and updatedAt timestamps to the model. |
+| [options.paranoid=false] | Boolean | Calling `destroy` will not delete the model, but instead set a `deletedAt` timestamp if this is true. Needs `timestamps=true` to work |
+| [options.underscored=false] | Boolean | Converts all camelCased columns to underscored if true |
+| [options.freezeTableName=false] | Boolean | If freezeTableName is true, sequelize will not try to alter the DAO name to get the table name. Otherwise, the dao name will be pluralized |
+| [options.createdAt] | String&#124;Boolean | Override the name of the createdAt column if a string is provided, or disable it if false. Timestamps must be true |
+| [options.updatedAt] | String&#124;Boolean | Override the name of the updatedAt column if a string is provided, or disable it if false. Timestamps must be true |
+| [options.deletedAt] | String&#124;Boolean | Override the name of the deletedAt column if a string is provided, or disable it if false. Timestamps must be true |
+| [options.tableName] | String | Defaults to pluralized DAO name, unless freezeTableName is true, in which case it uses DAO name verbatim |
+| [options.getterMethods] | Object | Provide getter functions that work like those defined per column. If you provide a getter method with the same name as a column, it will be used to access the value of that column. If you provide a name that does not match a column, this function will act as a virtual getter, that can fetch multiple other values |
+| [options.setterMethods] | Object | Provide setter functions that work like those defined per column. If you provide a setter method with the same name as a column, it will be used to update the value of that column. If you provide a name that does not match a column, this function will act as a virtual setter, that can act on and set other values, but will not be persisted |
+| [options.instanceMethods] | Object | Provide functions that are added to each instance (DAO) |
+| [options.classMethods] | Object | Provide functions that are added to the model (DAOFactory) |
+| [options.schema='public'] | String |  |
+| [options.engine] | String |  |
+| [options.charset] | String |  |
+| [options.comment] | String |  |
+| [options.collate] | String |  |
+| [options.hooks] | Object | An object of hook function that are called before and after certain lifecycle events. The possible hooks are: beforeValidate, afterValidate, beforeBulkCreate, beforeBulkDestroy, beforeBulkUpdate, beforeCreate, beforeDestroy, beforeUpdate, afterCreate, afterDestroy, afterUpdate, afterBulkCreate, afterBulkDestory and afterBulkUpdate. See Hooks for more information about hook functions and their signatures. Each property can either be a function, or an array of functions. |
+| [options.validate] | Object | An object of model wide validations. Validations have access to all model values via `this`. If the validator function takes an argument, it is asumed to be async, and is called with a callback that accepts an optional error. |
+
+======
+
+<a name="model" />
+
+#### `model(daoName)`  -> `DAOFactory` 
+
+Fetch a DAO factory which is already defined
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| daoName | String | The name of a model defined with Sequelize.define |
+
+======
+
+<a name="isDefined" />
+
+#### `isDefined(daoName)`  -> `Boolean` 
+
+Checks whether a model with the given name is defined
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| daoName | String | The name of a model defined with Sequelize.define |
+
+======
+
+<a name="import" />
+
+#### `import(path)`  -> `DAOFactory` 
+
+Imports a model defined in another file 
+
+Imported models are cached, so multiple calls to import with the same path will not load the file multiple times
+
+See https://github.com/sequelize/sequelize/blob/master/examples/using-multiple-model-files/Task.js for a short example of how to define your models in separate files so that they can be imported by sequelize.import
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| path | String | The path to the file that holds the model you want to import. If the part is relative, it will be resolved relatively to the calling file |
+
+======
+
+<a name="query" />
+
+#### `query(sql, [callee], [options={}], [replacements])`  -> `EventEmitter` 
+
+Execute a query on the DB, with the posibility to bypass all the sequelize goodness. 
+
+If you do not provide other arguments than the SQL, raw will be assumed to the true, and sequelize will not try to do any formatting to the results of the query.
+
+See:
+* [DAOFactory#build for more information about callee.](API-Reference-BETA-DAOFactory#build)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| sql | String |  |
+| [callee] | DAOFactory | If callee is provided, the selected data will be used to build an instance of the DAO represented by the factory. Equivalent to calling DAOFactory.build with the values provided by the query. |
+| [options={}] | Object | Query options. |
+| [options.raw] | Boolean | If true, sequelize will not try to format the results of the query, or build an instance of a model from the result |
+| [options.transaction=null] | Transaction | The transaction that the query should be executed under |
+| [options.type='SELECT'] | [String] | The type of query you are executing. The query type affects how results are formatted before they are passed back. If no type is provided sequelize will try to guess the right type based on the sql, and fall back to SELECT. The type is a string, but `Sequelize.QueryTypes` is provided is convenience shortcuts. Current options are SELECT, BULKUPDATE and BULKDELETE |
+| [replacements] | Object&#124;Array | Either an object of named parameter replacements in the format `:param` or an array of unnamed replacements to replace `?` in your SQL. |
+
+======
+
+<a name="createSchema" />
+
+#### `createSchema(schema)`  -> `EventEmitter` 
+
+Create a new database schema
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| schema | String | Name of the schema |
+
+======
+
+<a name="showAllSchemas" />
+
+#### `showAllSchemas()`  -> `EventEmitter` 
+
+Show all defined schemas
+
+======
+
+<a name="dropSchema" />
+
+#### `dropSchema(schema)`  -> `EventEmitter` 
+
+Drop a single schema
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| schema | String | Name of the schema |
+
+======
+
+<a name="dropAllSchemas" />
+
+#### `dropAllSchemas()`  -> `EventEmitter` 
+
+Drop all schemas
+
+======
+
+<a name="sync" />
+
+#### `sync([options={}])`  -> `EventEmitter` 
+
+Sync all defined DAOs to the DB. 
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [options={}] | Object |  |
+| [options.force=false] | Boolean | If force is true, each DAO will do DROP TABLE IF EXISTS ..., before it tries to create its own table |
+| [options.logging=console.log] | Boolean&#124;function | A function that logs sql queries, or false for no logging |
+| [options.schema='public'] | String | The schema that the tables should be created in. This can be overriden for each table in sequelize.define |
+
+======
+
+<a name="drop" />
+
+#### `drop(options)`  -> `EventEmitter` 
+
+Drop all tables defined through this sequelize instance. This is done by calling Model.drop on each model
+
+See:
+* [DAO#drop for options](API-Reference-BETA-DAO#drop)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| options | object | The options passed to each call to Model.drop |
+
+======
+
+<a name="authenticate" />
+
+#### `authenticate()`  -> `EventEmitter` 
+
+Test the connetion by trying to authenticate
+
+__Aliases:__ *validate*
+
+======
+
+<a name="fn" />
+
+#### `fn(fn, args)`  -> `Sequelize.fn` 
+
+Creates a object representing a database function. This can be used in search queries, both in where and order parts, and as default values in column definitions.
+If you want to refer to columns in your function, you should use `sequelize.col`, so that the columns are properly interpreted as columns and not a strings.
+
+Convert a user's username to upper case
+```js
+instance.updateAttributes({
+  username: self.sequelize.fn('upper', self.sequelize.col('username'))
+})
+```
+
+See:
+* [DAOFactory#find](API-Reference-BETA-DAOFactory#find)
+* [DAOFactory#findAll](API-Reference-BETA-DAOFactory#findAll)
+* [DAOFactory#define](API-Reference-BETA-DAOFactory#define)
+* [Sequelize#col](API-Reference-BETA-Sequelize#col)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| fn | String | The function you want to call |
+| args | any | All further arguments will be passed as arguments to the function |
+
+======
+
+<a name="col" />
+
+#### `col(col)`  -> `Sequelize.col` 
+
+Creates a object representing a column in the DB. This is often useful in conjunction with `sequelize.fn`, since raw string arguments to fn will be escaped.
+
+See:
+* [Sequelize#fn](API-Reference-BETA-Sequelize#fn)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| col | String | The name of the column |
+
+======
+
+<a name="cast" />
+
+#### `cast(val, type)`  -> `Sequelize.cast` 
+
+Creates a object representing a call to the cast function. 
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| val | any | The value to cast |
+| type | String | The type to cast it to |
+
+======
+
+<a name="literal" />
+
+#### `literal(val)`  -> `Sequelize.literal` 
+
+Creates a object representing a literal, i.e. something that will not be escaped.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| val | any |  |
+
+__Aliases:__ *asIs*
+
+======
+
+<a name="and" />
+
+#### `and(args)`  -> `Sequelize.and` 
+
+An AND query 
+
+See:
+* [DAOFactory#find](API-Reference-BETA-DAOFactory#find)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| args | String&#124;Object | Each argument will be joined by AND |
+
+======
+
+<a name="or" />
+
+#### `or(args)`  -> `Sequelize.or` 
+
+An OR query 
+
+See:
+* [DAOFactory#find](API-Reference-BETA-DAOFactory#find)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| args | String&#124;Object | Each argument will be joined by OR |
+
+======
+
+<a name="where" />
+
+#### `where(attr, condition)`  -> `Sequelize.where` 
+
+A way of specifying attr = condition. Mostly used internally
+
+See:
+* [DAOFactory#find](API-Reference-BETA-DAOFactory#find)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| attr | string | The attribute |
+| condition | String&#124;Object | The condition. Can be both a simply type, or a further condition (`.or`, `.and`, `.literal` etc.) |
+
+__Aliases:__ *condition*
+
+======
+
+<a name="transaction" />
+
+#### `transaction([options={}], callback)`  -> `Transaction` 
+
+Start a transaction. When using transactions, you should pass the transaction in the options argument in order for the query to happen under that transaction
+
+```js
+sequelize.transaction(function(t) {
+  User.find(..., { transaction: t}).success(function (user) {
+    user.updateAttributes(..., { transaction: t}).success(function () {
+      t.commit()
+    })
+  })
+  
+  // the commit / rollback will emit events which can be observed via:
+  t.done(function() { 
+  })
+})
+```
+
+See:
+* [Transaction ](API-Reference-BETA-Transaction)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [options={}] | Object |  |
+| [options.autocommit=true] | Boolean |  |
+| [options.isolationLevel='REPEATABLE | String | READ'] See `Sequelize.Transaction.ISOLATION_LEVELS` for possible options |
+| callback | Function | Called when the transaction has been set up and is ready for use. If the callback takes two arguments it will be called with err, transaction, otherwise it will be called with transaction. |
+
+======
+
+_This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
+
+_This documentation was automagically created on Fri Apr 04 2014 20:29:45 GMT+0200 (CEST)_
+

@@ -1,0 +1,509 @@
+
+
+<a name="DAOFactory" />
+
+### Class DAOFactory
+
+A DAOFactory represents a table in the database. Sometimes you might also see it refererred to as model, or simply as factory. This class should _not_ be instantiated directly, it is created using `sequelize.define`, and already created models can be loaded using `sequelize.import`
+
+### Mixes:
+* [Hooks](#API-Reference-BETA-Hooks)
+* [Associations](#API-Reference-BETA-Associations)
+
+### Members:
+* [attributes](#attributes)
+* [sequelize](#sequelize)
+* [sync()](#sync)
+* [drop([options])](#drop)
+* [schema(schema, [options])](#schema)
+* [getTableName()](#getTableName)
+* [scope(options*)](#scope)
+* [findAll([options], [queryOptions])](#findAll)
+* [find([options], [queryOptions])](#find)
+* [aggregate(field, aggregateFunction, [options])](#aggregate)
+* [findAndCountAll([findOptions], [queryOptions])](#findAndCountAll)
+* [max(field, [options])](#max)
+* [min(field, [options])](#min)
+* [sum(field, [options])](#sum)
+* [build(values, [options])](#build)
+* [create(values, [options])](#create)
+* [findOrInitialize](#findOrInitialize)
+* [findOrCreate(where, [defaults], [options])](#findOrCreate)
+* [bulkCreate(records, [options])](#bulkCreate)
+* [destroy([where], [options])](#destroy)
+* [update(attrValueHash, where, [options])](#update)
+* [describe()](#describe)
+* [dataset()](#dataset)
+
+======
+
+<a name="attributes" />
+
+#### `attributes`  -> `Object` 
+
+Return a hash of the columns defined for this table. Keys are attributes, values are the SQL representation of their type
+
+======
+
+<a name="sequelize" />
+
+#### `sequelize`  -> `Sequelize` 
+
+A reference to the sequelize instance
+
+======
+
+<a name="sync" />
+
+#### `sync()`  -> `EventEmitter` 
+
+Sync this DAOFactory to the DB, that is create the table. Upon success, the callback will be called with the model instance (this)
+
+See:
+* [Sequelize#sync for options](API-Reference-BETA-Sequelize#sync)
+
+======
+
+<a name="drop" />
+
+#### `drop([options])`  -> `EventEmitter` 
+
+Drop the table represented by this Model
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [options] | Object |  |
+| [options.cascade=false] | Boolean | Also drop all objects depending on this table, such as views. Only works in postgres |
+
+======
+
+<a name="schema" />
+
+#### `schema(schema, [options])`  -> `this` 
+
+Apply a schema to this model. For postgres, this will actually place the schema in front of the table name - `"schema"."tableName"`, 
+while the schema will be prepended to the table name for mysql and sqlite - `'schema.tablename'`.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| schema | String | The name of the schema |
+| [options] | Object |  |
+| [options.schemaDelimiter='.'] | String | The character(s) that separates the schema name from the table name |
+
+======
+
+<a name="getTableName" />
+
+#### `getTableName()`  -> `String|Object` 
+
+Get the tablename of the model, taking schema into account. The method will return The name as a string if the model has no schema, 
+or an object with `tableName`, `schema` and `delimiter` properties.
+
+======
+
+<a name="scope" />
+
+#### `scope(options*)`  -> `DAOFactory` 
+
+Apply a scope created in `define` to the model. First let's look at how to create scopes:
+```js
+var Model = sequelize.define('model', attributes, {
+  defaultScope: {
+    where: {
+      username: 'dan'
+    },
+    limit: 12
+  },
+  scopes: {
+    isALie: {
+      where: {
+        stuff: 'cake'
+      }
+    },
+    complexFunction: function(email, accessLevel) {
+      return {
+        where: ['email like ? AND access_level >= ?', email + '%', accessLevel]
+      }
+    },
+  }
+})
+```
+Now, since you defined a default scope, every time you do Model.find, the default scope is appended to your query. Here's a couple of examples:
+```js
+Model.findAll() // WHERE username = 'dan'
+Model.findAll({ where: { age: { gt: 12 } } }) // WHERE age > 12 AND username = 'dan'
+``` 
+
+To invoke scope functions you can do:
+```js
+Model.scope({ method: ['complexFunction' 'dan@sequelize.com', 42]}).findAll() 
+// WHERE email like 'dan@sequelize.com%' AND access_level >= 42
+```
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| options* | Array&#124;Object&#124;String&#124;null | The scope(s) to apply. Scopes can either be passed as consecutive arguments, or as an array of arguments. To apply simple scopes, pass them as strings. For scope function, pass an object, with a `method` property. The value can either be a string, if the method does not take any arguments, or an array, where the first element is the name of the method, and consecutive elements are arguments to that method. Pass null to remove all scopes, including the default.  |
+
+__Returns:__ A reference to the model, with the scope(s) applied. Calling scope again on the returned model will clear the previous scope.
+
+======
+
+<a name="findAll" />
+
+#### `findAll([options], [queryOptions])`  -> `EventEmitter` 
+
+Search for multiple instances.
+
+__Simple search using AND and =__
+```js
+Model.find({
+  where: {
+    attr1: 42,
+    attr2: 'cake'
+  }
+})
+```
+```sql
+WHERE attr1 = 42 AND attr2 = 'cake'
+```
+
+__Using greater than, less than etc.__
+```js
+
+Model.find({
+  where: {
+    attr1: {
+      gt: 50
+    },
+    attr2: {
+      lte: 45
+    },
+    attr3: {
+      in: [1,2,3]
+    },
+    attr4: {
+      ne: 5
+    }
+  }
+}) 
+```
+```sql
+WHERE attr1 > 50 AND attr2 <= 45 AND attr3 IN (1,2,3) AND attr4 != 5
+```
+Possible options are: `gt, gte, lt, lte, ne, between/.., nbetween/notbetween/!.., in, not, like, nlike/notlike` 
+
+__Queries using OR__
+```js
+Model.find({
+  where: Sequelize.and(
+    { name: 'a project' },
+    Sequelize.or(
+      { id: [1,2,3] },
+      { id: { gt: 10 } }
+    )
+  )
+})
+``` 
+```sql
+WHERE name = 'a project' AND (id` IN (1,2,3) OR id > 10)
+```
+
+The success listener is called with an array of instances if the query succeeds.
+
+See:
+* [Sequelize#query](API-Reference-BETA-Sequelize#query)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [options] | Object | A hash of options to describe the scope of the search |
+| [options.where] | Object | A hash of attributes to describe your search. See above for examples. |
+| [options.attributes] | Array<String> | A list of the attributes that you want to select |
+| [options.include] | Array<Object&#124;DAOFactory> | A list of associations to eagerly load. Supported is either { include: [ DaoFactory1, DaoFactory2, ...] } or { include: [ { model: DaoFactory1, as: 'Alias' } ] }. If your association are set up with an `as` (eg. `X.hasMany(Y, { as: 'Z }`, you need to specify Z in the as attribute when eager loading Y). When using the object form, you can also specify `attributes` to specify what columns to load, `where` to limit the relations, and `include` to load further nested relations |
+| [options.order] | String&#124;Array&#124;Sequelize.fn | Specifies an ordering. If a string is provided, it will be esacped. Using an array, you can provide several columns / functions to order by. Each element can be further wrapped in a two-element array. The first element is the column / function to order by, the second is the direction. For example: `order: [['name', 'DESC']]`. In this way the column will be escaped, but the direction will not. |
+| [options.limit] | Number |  |
+| [options.offset] | Number |  |
+| [queryOptions] | Object | Set the query options, e.g. raw, specifying that you want raw data instead of built DAOs. See sequelize.query for options |
+| [queryOptions.transaction] | Transaction |  |
+
+__Aliases:__ *all*
+
+======
+
+<a name="find" />
+
+#### `find([options], [queryOptions])`  -> `EventEmitter` 
+
+Search for a single instance. This applies LIMIT 1, so the listener will always be called with a single instance.
+
+See:
+* [DAOFactory#findAll for an explanation of options and queryOptions](API-Reference-BETA-DAOFactory#findAll)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [options] | Object&#124;Number | A hash of options to describe the scope of the search, or a number to search by id. |
+| [queryOptions] | Object |  |
+
+======
+
+<a name="aggregate" />
+
+#### `aggregate(field, aggregateFunction, [options])`  -> `EventEmitter` 
+
+Run an aggregation method on the specified field
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| field | String | The field to aggregate over. Can be a field name or * |
+| aggregateFunction | String | The function to use for aggregation, e.g. sum, max etc. |
+| [options] | Object | Query options. See sequelize.query for full options |
+| [options.dataType] | DataType&#124;String | The type of the result. If field is a field in the DAO, the default will be the type of that field, otherwise defaults to float. |
+
+======
+
+<a name="findAndCountAll" />
+
+#### `findAndCountAll([findOptions], [queryOptions])`  -> `EventEmitter` 
+
+Find all the rows matching your query, within a specified offset / limit, and get the total number of rows matching your query. This is very usefull for paging
+
+```js
+Model.findAndCountAll({
+  where: ...,
+  limit: 12,
+  offset: 12
+}).success(function (result) {
+})
+```
+In the above example, `result.rows` will contain rows 13 through 24, while `result.count` will return the total number of rows that matched your query.
+
+See:
+* [DAOFactory#findAll for a specification of find and query options ](API-Reference-BETA-DAOFactory#findAll)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [findOptions] | Object | See findAll |
+| [queryOptions] | Object | See Sequelize.query |
+
+======
+
+<a name="max" />
+
+#### `max(field, [options])`  -> `EventEmitter` 
+
+Find the maximum value of field
+
+See:
+* [DAOFactory#aggregate for options](API-Reference-BETA-DAOFactory#aggregate)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| field | String |  |
+| [options] | Object | See aggregate |
+
+======
+
+<a name="min" />
+
+#### `min(field, [options])`  -> `EventEmitter` 
+
+Find the minimum value of field
+
+See:
+* [DAOFactory#aggregate for options](API-Reference-BETA-DAOFactory#aggregate)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| field | String |  |
+| [options] | Object | See aggregate |
+
+======
+
+<a name="sum" />
+
+#### `sum(field, [options])`  -> `EventEmitter` 
+
+Find the sum of field
+
+See:
+* [DAOFactory#aggregate for options](API-Reference-BETA-DAOFactory#aggregate)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| field | String |  |
+| [options] | Object | See aggregate |
+
+======
+
+<a name="build" />
+
+#### `build(values, [options])`  -> `DAO` 
+
+Builds a new model instance. Values is an object of key value pairs, must be defined but can be empty.
+    
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| values | Object |  |
+| [options] | Object |  |
+| [options.raw=false] | Boolean | If set to true, values will ignore field and virtual setters. |
+| [options.isNewRecord=true] | Boolean |  |
+| [options.isDirty=true] | Boolean |  |
+| [options.include] | Array | an array of include options - Used to build prefetched/included model instances. See `set` |
+
+======
+
+<a name="create" />
+
+#### `create(values, [options])`  -> `EventEmitter` 
+
+Builds a new model instance and calls save on it.
+    
+
+See:
+* [DAO#build](API-Reference-BETA-DAO#build)
+* [DAO#save](API-Reference-BETA-DAO#save)
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| values | Object |  |
+| [options] | Object |  |
+| [options.raw=false] | Boolean | If set to true, values will ignore field and virtual setters. |
+| [options.isNewRecord=true] | Boolean |  |
+| [options.isDirty=true] | Boolean |  |
+| [options.fields] | Array | If set, only columns matching those in fields will be saved |
+| [options.include] | Array | an array of include options - Used to build prefetched/included model instances |
+| [options.transaction] | Transaction |  |
+
+======
+
+<a name="findOrInitialize" />
+
+#### `findOrInitialize`  -> `EventEmitter` 
+
+Find a row that matches the query, or build (but don't save) the row if none is found.
+
+**Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| where | Object | A hash of search attributes. Note that this method differs from finders, in that the syntax is `{ attr1: 42 }` and NOT `{ where: { attr1: 42}}`. This may be subject to change in 2.0 |
+| [defaults] | Object | Default values to use if building a new instance |
+| [options] | Object | Options passed to the find call |
+
+__Aliases:__ *findOrBuild*
+
+======
+
+<a name="findOrCreate" />
+
+#### `findOrCreate(where, [defaults], [options])`  -> `EventEmitter` 
+
+Find a row that matches the query, or build and save the row if none is found
+
+**Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| where | Object | A hash of search attributes. Note that this method differs from finders, in that the syntax is `{ attr1: 42 }` and NOT `{ where: { attr1: 42}}`. This is subject to change in 2.0 |
+| [defaults] | Object | Default values to use if creating a new instance |
+| [options] | Object | Options passed to the find and create calls |
+
+======
+
+<a name="bulkCreate" />
+
+#### `bulkCreate(records, [options])`  -> `EventEmitter` 
+
+Create and insert multiple instances in bulk.
+
+The success handler is not passed any arguments. To obtain DAOs for the newly created values, you will need to query for them again. 
+This is because MySQL and SQLite do not make it easy to obtain back automatically generated IDs and other default values in a way that can be mapped to multiple records.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| records | Array | List of objects (key/value pairs) to create instances from |
+| [options] | Object |  |
+| [options.fields] | Array | Fields to insert (defaults to all fields) |
+| [options.validate=false] | Boolean | Should each row be subject to validation before it is inserted. The whole insert will fail if one row fails validation |
+| [options.hooks=false] | Boolean | Run before / after bulkCreate hooks? |
+| [options.ignoreDuplicates=false] | Boolean | Ignore duplicate values for primary keys? (not supported by postgres) |
+
+======
+
+<a name="destroy" />
+
+#### `destroy([where], [options])`  -> `EventEmitter` 
+
+Delete multiple instances
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [where] | Object | Options to describe the scope of the search. |
+| [options] | Object |  |
+| [options.hooks] | Boolean | If set to true, destroy will find all records within the where parameter and will execute before-/ after bulkDestroy hooks on each row |
+| [options.limit] | Number | How many rows to delete |
+| [options.truncate] | Boolean | If set to true, dialects that support it will use TRUNCATE instead of DELETE FROM. If a table is truncated the where and limit options are ignored |
+
+======
+
+<a name="update" />
+
+#### `update(attrValueHash, where, [options])`  -> `EventEmitter` 
+
+Update multiple instances that match the where options.
+
+**Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| attrValueHash | Object | A hash of fields to change and their new values |
+| where | Object | Options to describe the scope of the search. Note that these options are not wrapped in a { where: ... } is in find / findAll calls etc. This is probably due to change in 2.0 |
+| [options] | Object |  |
+| [options.validate=true] | Boolean | Should each row be subject to validation before it is inserted. The whole insert will fail if one row fails validation |
+| [options.hooks=false] | Boolean | Run before / after bulkUpdate hooks? |
+
+======
+
+<a name="describe" />
+
+#### `describe()`  -> `EventEmitter` 
+
+Run a describe query on the table. The result will be return to the listener as a hash of attributes and their types.
+
+======
+
+<a name="dataset" />
+
+#### `dataset()`  -> `node-sql` 
+
+A proxy to the node-sql query builder, which allows you to build your query through a chain of method calls. 
+The returned instance already has all the fields property populated with the field of the model.
+
+See:
+* [https://github.com/brianc/node-sql](https://github.com/brianc/node-sql)
+
+__Returns:__ A node-sql instance
+
+======
+
+_This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
+
+_This documentation was automagically created on Fri Apr 04 2014 20:29:45 GMT+0200 (CEST)_
+
