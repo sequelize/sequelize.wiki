@@ -1,5 +1,4 @@
 
-
 <a name="DAOFactory" />
 
 ### Class DAOFactory
@@ -7,8 +6,8 @@
 A DAOFactory represents a table in the database. Sometimes you might also see it refererred to as model, or simply as factory. This class should _not_ be instantiated directly, it is created using `sequelize.define`, and already created models can be loaded using `sequelize.import`
 
 ### Mixes:
-* [Hooks](#API-Reference-BETA-Hooks)
-* [Associations](#API-Reference-BETA-Associations)
+* [Hooks](API-Reference-BETA-Hooks)
+* [Associations](API-Reference-BETA-Associations)
 
 ### Members:
 * [attributes](#attributes)
