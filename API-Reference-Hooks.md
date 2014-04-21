@@ -32,7 +32,7 @@ Model.afterBulkUpdate(function () {})
 ```
 
 See:
-* [Sequelize#define](API-Reference-BETA-Sequelize#define)
+* [Sequelize#define](API-Reference-Sequelize#define)
 
 ======
 
@@ -255,5 +255,5 @@ A hook that is run after updating instances in bulk
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri Apr 04 2014 20:29:45 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon Apr 21 2014 16:51:38 GMT+0200 (CEST)_
 

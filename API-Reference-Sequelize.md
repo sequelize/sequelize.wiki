@@ -54,7 +54,7 @@ Instantiate sequelize with name of database, username and password
 
 #### Example usage
 
- ```javascript
+```javascript
 // without password and options
 var sequelize = new Sequelize('database', 'username')
 
@@ -122,7 +122,7 @@ Instantiate sequlize with an URI
 A reference to sequelize utilities. Most users will not need to use these utils directly. However, you might want to use `Sequelize.Utils._`, which is a reference to the lodash library, if you don't already have it imported in your project.
 
 See:
-* [Utils](API-Reference-BETA-Utils)
+* [Utils](API-Reference-Utils)
 
 ======
 
@@ -144,8 +144,8 @@ See:
 A reference to the sequelize transaction class. Use this to access isolationLevels when creating a transaction
 
 See:
-* [Transaction](API-Reference-BETA-Transaction)
-* [Sequelize#transaction](API-Reference-BETA-Sequelize#transaction)
+* [Transaction](API-Reference-Transaction)
+* [Sequelize#transaction](API-Reference-Sequelize#transaction)
 
 ======
 
@@ -182,7 +182,7 @@ __Returns:__ The specified dialect.
 Returns an instance of QueryInterface.
 
 See:
-* [QueryInterface](API-Reference-BETA-QueryInterface)
+* [QueryInterface](API-Reference-QueryInterface)
 
 __Returns:__ An instance (singleton) of QueryInterface.
 
@@ -195,7 +195,7 @@ __Returns:__ An instance (singleton) of QueryInterface.
 Returns an instance (singleton) of Migrator.
 
 See:
-* [Migrator](API-Reference-BETA-Migrator)
+* [Migrator](API-Reference-Migrator)
 
 ##### Params: 
 | Name | Type | Description |
@@ -245,8 +245,8 @@ For more about instance and class methods, see http://sequelizejs.com/docs/lates
 For more about validation, see http://sequelizejs.com/docs/latest/models#validations
 
 See:
-* [DataTypes](API-Reference-BETA-DataTypes)
-* [Hooks](API-Reference-BETA-Hooks)
+* [DataTypes](API-Reference-DataTypes)
+* [Hooks](API-Reference-Hooks)
 
 ##### Params: 
 | Name | Type | Description |
@@ -346,7 +346,7 @@ Execute a query on the DB, with the posibility to bypass all the sequelize goodn
 If you do not provide other arguments than the SQL, raw will be assumed to the true, and sequelize will not try to do any formatting to the results of the query.
 
 See:
-* [DAOFactory#build for more information about callee.](API-Reference-BETA-DAOFactory#build)
+* [DAOFactory#build for more information about callee.](API-Reference-DAOFactory#build)
 
 ##### Params: 
 | Name | Type | Description |
@@ -426,7 +426,7 @@ Sync all defined DAOs to the DB.
 Drop all tables defined through this sequelize instance. This is done by calling Model.drop on each model
 
 See:
-* [DAO#drop for options](API-Reference-BETA-DAO#drop)
+* [DAO#drop for options](API-Reference-DAO#drop)
 
 ##### Params: 
 | Name | Type | Description |
@@ -439,7 +439,7 @@ See:
 
 #### `authenticate()`  -> `EventEmitter` 
 
-Test the connetion by trying to authenticate
+Test the connection by trying to authenticate
 
 __Aliases:__ *validate*
 
@@ -460,16 +460,18 @@ instance.updateAttributes({
 ```
 
 See:
-* [DAOFactory#find](API-Reference-BETA-DAOFactory#find)
-* [DAOFactory#findAll](API-Reference-BETA-DAOFactory#findAll)
-* [DAOFactory#define](API-Reference-BETA-DAOFactory#define)
-* [Sequelize#col](API-Reference-BETA-Sequelize#col)
+* [DAOFactory#find](API-Reference-DAOFactory#find)
+* [DAOFactory#findAll](API-Reference-DAOFactory#findAll)
+* [DAOFactory#define](API-Reference-DAOFactory#define)
+* [Sequelize#col](API-Reference-Sequelize#col)
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | fn | String | The function you want to call |
 | args | any | All further arguments will be passed as arguments to the function |
+
+__Since:__ *v2.0.0-dev3*
 
 ======
 
@@ -480,12 +482,14 @@ See:
 Creates a object representing a column in the DB. This is often useful in conjunction with `sequelize.fn`, since raw string arguments to fn will be escaped.
 
 See:
-* [Sequelize#fn](API-Reference-BETA-Sequelize#fn)
+* [Sequelize#fn](API-Reference-Sequelize#fn)
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | col | String | The name of the column |
+
+__Since:__ *v2.0.0-dev3*
 
 ======
 
@@ -500,6 +504,8 @@ Creates a object representing a call to the cast function.
 | ---- | ---- | ----------- |
 | val | any | The value to cast |
 | type | String | The type to cast it to |
+
+__Since:__ *v2.0.0-dev3*
 
 ======
 
@@ -516,6 +522,8 @@ Creates a object representing a literal, i.e. something that will not be escaped
 
 __Aliases:__ *asIs*
 
+__Since:__ *v2.0.0-dev3*
+
 ======
 
 <a name="and" />
@@ -525,12 +533,14 @@ __Aliases:__ *asIs*
 An AND query 
 
 See:
-* [DAOFactory#find](API-Reference-BETA-DAOFactory#find)
+* [DAOFactory#find](API-Reference-DAOFactory#find)
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | args | String&#124;Object | Each argument will be joined by AND |
+
+__Since:__ *v2.0.0-dev3*
 
 ======
 
@@ -541,12 +551,14 @@ See:
 An OR query 
 
 See:
-* [DAOFactory#find](API-Reference-BETA-DAOFactory#find)
+* [DAOFactory#find](API-Reference-DAOFactory#find)
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | args | String&#124;Object | Each argument will be joined by OR |
+
+__Since:__ *v2.0.0-dev3*
 
 ======
 
@@ -557,7 +569,7 @@ See:
 A way of specifying attr = condition. Mostly used internally
 
 See:
-* [DAOFactory#find](API-Reference-BETA-DAOFactory#find)
+* [DAOFactory#find](API-Reference-DAOFactory#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -566,6 +578,8 @@ See:
 | condition | String&#124;Object | The condition. Can be both a simply type, or a further condition (`.or`, `.and`, `.literal` etc.) |
 
 __Aliases:__ *condition*
+
+__Since:__ *v2.0.0-dev3*
 
 ======
 
@@ -590,7 +604,7 @@ sequelize.transaction(function(t) {
 ```
 
 See:
-* [Transaction ](API-Reference-BETA-Transaction)
+* [Transaction ](API-Reference-Transaction)
 
 ##### Params: 
 | Name | Type | Description |
@@ -604,5 +618,5 @@ See:
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri Apr 04 2014 20:29:45 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon Apr 21 2014 16:51:38 GMT+0200 (CEST)_
 

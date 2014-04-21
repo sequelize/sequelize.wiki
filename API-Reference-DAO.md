@@ -45,7 +45,7 @@ Accessing properties directly or using `get` is preferred for regular use, `getD
 * [toJSON()](#toJSON)
 
 See:
-* [Sequelize#define for more information about getters and setters](API-Reference-BETA-Sequelize#define)
+* [Sequelize#define for more information about getters and setters](API-Reference-Sequelize#define)
 
 ======
 
@@ -64,7 +64,7 @@ Returns true if this instance has not yet been persisted to the database
 Returns the Model the instance was created from.
 
 See:
-* [DAOFactory](API-Reference-BETA-DAOFactory)
+* [DAOFactory](API-Reference-DAOFactory)
 
 ======
 
@@ -75,7 +75,7 @@ See:
 A reference to the sequelize instance
 
 See:
-* [Sequelize](API-Reference-BETA-Sequelize)
+* [Sequelize](API-Reference-Sequelize)
 
 ======
 
@@ -94,7 +94,7 @@ If timestamps and paranoid are enabled, returns whether the deletedAt timestamp 
 Get the values of this DAO. Proxies to `this.get`
 
 See:
-* [DAO#get](API-Reference-BETA-DAO#get)
+* [DAO#get](API-Reference-DAO#get)
 
 ======
 
@@ -105,7 +105,7 @@ See:
 A getter for `this.changed()`. Returns true if any keys have changed.
 
 See:
-* [DAO#changed](API-Reference-BETA-DAO#changed)
+* [DAO#changed](API-Reference-DAO#changed)
 
 ======
 
@@ -175,7 +175,7 @@ When set is called, the previous value of the field is stored, so that you can l
 Set can also be used to build instances for associations, if you have values for those. TODO - mick should probably write something here about how includes in set works - perhaps also even some tests?
 
 See:
-* [DAOFactory#find for more information about includes](API-Reference-BETA-DAOFactory#find)
+* [DAOFactory#find for more information about includes](API-Reference-DAOFactory#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -223,15 +223,15 @@ Returns the previous value for key from `_previousDataValues`.
 
 #### `save([fields], [options])`  -> `EventEmitter` 
 
-Persist this instance to the database.
+Validate this instance, and if the validation passes, persist it to the database.
 
-On success, the callback will be called with this instance. On validation error, the callback will be called with an Error instance. 
+On success, the callback will be called with this instance. On validation error, the callback will be called with an instance of `Sequelize.ValidationError`. 
 This error will have a property for each of the fields for which validation failed, with the error message for that field.
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| [fields] | Array | An optional array of strings, representing database columns. If fields is provided, only those columns will be saved. |
+| [fields] | Array | An optional array of strings, representing database columns. If fields is provided, only those columns will be validation and saved. |
 | [options] | Object |  |
 | [options.fields] | Object | An alternative way of setting which fields should be persisted |
 | [options.transaction] | Transaction |  |
@@ -247,7 +247,7 @@ This is different from doing a `find(DAO.id)`, because that would create and ret
 all references to the DAO are updated with the new data and no new objects are created.
 
 See:
-* [DAOFactory#find](API-Reference-BETA-DAOFactory#find)
+* [DAOFactory#find](API-Reference-DAOFactory#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -265,7 +265,7 @@ Validate the attribute of this instance according to validation rules set in the
 Emits null if and only if validation successful; otherwise an Error instance containing { field name : [error msgs] } entries.
 
 See:
-* [DAOValidator](API-Reference-BETA-DAOValidator)
+* [DAOValidator](API-Reference-DAOValidator)
 
 ##### Params: 
 | Name | Type | Description |
@@ -282,8 +282,8 @@ See:
 This is the same as calling `setAttributes`, then calling `save`.
 
 See:
-* [DAO#setAttributes](API-Reference-BETA-DAO#setAttributes)
-* [DAO#save](API-Reference-BETA-DAO#save)
+* [DAO#setAttributes](API-Reference-DAO#setAttributes)
+* [DAO#save](API-Reference-DAO#save)
 
 ##### Params: 
 | Name | Type | Description |
@@ -325,7 +325,7 @@ instance.increment({ answer: 42, tries: 1}, { by: 2 }) // increment answer by 42
 ``` 
 
 See:
-* [DAO#reload](API-Reference-BETA-DAO#reload)
+* [DAO#reload](API-Reference-DAO#reload)
 
 ##### Params: 
 | Name | Type | Description |
@@ -355,7 +355,7 @@ instance.decrement({ answer: 42, tries: 1}, { by: 2 }) // decrement answer by 42
 ``` 
 
 See:
-* [DAO#reload](API-Reference-BETA-DAO#reload)
+* [DAO#reload](API-Reference-DAO#reload)
 
 ##### Params: 
 | Name | Type | Description |
@@ -400,11 +400,11 @@ Check if this is eqaul to one of `others` by calling equals
 Convert the instance to a JSON representation. Proxies to calling `get` with no keys. This means get all values gotten from the DB, and apply all custom getters.
 
 See:
-* [DAO#get](API-Reference-BETA-DAO#get)
+* [DAO#get](API-Reference-DAO#get)
 
 ======
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri Apr 04 2014 20:29:45 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon Apr 21 2014 16:51:38 GMT+0200 (CEST)_
 

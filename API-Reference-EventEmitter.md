@@ -1,74 +1,201 @@
+
+
+<a name="EventEmitter" />
+
+### Class EventEmitter
+
 The EventEmitter is returned from all asynchronous Sequelize calls - So almost all of them.
+The emitter provides a lovely mix of native node.js `EventEmitter` and promise methods.
 
-Extends from [node.js EventEmitter](http://nodejs.org/api/events.html)
+There are several different syntaxes for attaching listeners to the emitter:
 
-`require('sequelize').Utils.CustomEventEmitter`
+```js
+Model.find(...).on('success', function (dao) {
+  // Using it as a regular node emitter
+})
 
-- [new EventEmitter([Function onRun])](API-Reference-EventEmitter#wiki-constructor)
-- [.run()](API-Reference-EventEmitter#wiki-run)
-- [.emit(String event[, * value, * value, ...])](API-Reference-EventEmitter#wiki-emit)
-- [.success.success(Function onSuccess)](API-Reference-EventEmitter#wiki-success)
-- [.error(Function onError)](API-Reference-EventEmitter#wiki-error)
-- [.done(Function onSuccess, Function onError)](API-Reference-EventEmitter#wiki-done)
-- [.then(Function onFulfilled, Function onRejected)](API-Reference-EventEmitter#wiki-then)
-- [.spread(Function onFulfilled, Function onRejected)](API-Reference-EventEmitter#wiki-spread)
-- [.proxy(EventEmitter emitter[, Object options])](API-Reference-EventEmitter#wiki-proxy)
+Model.find(...).success(function (dao) {
+  // Using the shortcut methods
+})
 
-<a name="constructor" />
-#### `new EventEmitter([Function onRun])` {EventEmitter}
+Model.find(...).done(function (err, dao) {
+  // Using the done method, which is called both if the operation succeeds, 
+  // and if it fails. On success, the err argument will be null
+})
+
+Model.find(...).then(function (dao) {
+  // Using the emitter as a promise. The first function is the success handler, 
+  // and the second is the error handler. 
+}, function (err) {
+
+})
+```
+
+### Mixes:
+* [http://nodejs.org/api/events.html#events_class_events_eventemitter](http://nodejs.org/api/events.html#events_class_events_eventemitter)
+
+### Members:
+* [CustomEventEmitter(fct)](#CustomEventEmitter)
+* [run()](#run)
+* [emit(type, value(s)*)](#emit)
+* [success(onSuccess)](#success)
+* [](#)
+* [done(onDone)](#done)
+* [sql(onSQL)](#sql)
+* [proxy(emitter, [options])](#proxy)
+* [then(onFulfilled, onRejected)](#then)
+* [spread(onFulfilled, onRejected)](#spread)
+* [catch(onRejected)](#catch)
+
+======
+
+<a name="CustomEventEmitter" />
+
+### `new CustomEventEmitter(fct)`
+
+Create a new emitter instance.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| fct | function | A function that this emitter should run. The function is called with the emitter as first argument and as context |
+
+======
 
 <a name="run" />
-#### `.run` {this} ####
-Runs the function passed to the constructor deferred.
+
+#### `run()`  -> `this` 
+
+Run the function that was passed when the emitter was instantiated.
+
+======
 
 <a name="emit" />
-#### `.emit(String event, [* value, * value, ...])` {this}
+
+#### `emit(type, value(s)*)` 
+
+Emit an event from the emitter
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| type | string | The type of event |
+| value(s)* | any | All other arguments will be passed to the event listeners |
+
+======
 
 <a name="success" />
-#### `.success(Function onSuccess)` {this}
 
-Calls `onSuccess` with the result when a `success` event is emitted. Should not, but can be called more than once.
+#### `success(onSuccess)`  -> `this` 
 
-```
+Listen for success events.
+
+```js
 emitter.success(function (result) {
-  //...
+ //...
 });
 ```
 
-<a name="error" />
-#### `.error(Function onError)` {this}
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| onSuccess | function |  |
 
-Calls `onError` with an error when a `error` event is emitted. Should not, but can be called more than once.
+__Aliases:__ *ok*
 
-```
-emitter.error(function (err) {
-  //...
-});
-```
+======
+
 <a name="done" />
-#### `.done(Function onDone)` {this}
 
-Calls `onDone` with error as the first argument when a `error` event is emitted, or a result as the second argument when a `success` event is emitted. Should not, but can be called more than once.
+#### `done(onDone)`  -> `this` 
 
-```
+Listen for both success and error events.
+
+```js
 emitter.done(function (err, result) {
-  //...
+ //...
 });
 ```
 
-<a name="then" />
-#### `.then(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| onDone | function |  |
 
-<a name="spread" />
-#### `.spread(Function onFulfilled, Function onRejected)` {[Promise](https://github.com/petkaantonov/bluebird)} ####
+__Aliases:__ *complete*
 
-As opposed to then, the onFulfilled function of spread can accept multiple arguments. This is useful for things like findOrCreate, which returns both the entity, and a boolean indicating whether it was found or created.
+======
+
+<a name="sql" />
+
+#### `sql(onSQL)`  -> `this` 
+
+Attach a function that is called every time the function that created this emitter executes a query.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| onSQL | function |  |
+
+======
 
 <a name="proxy" />
-#### `.proxy(EventEmitter emitter[, Object options])` {this}
 
-Proxies events from the current emitter to the targeted emitter. Useful for nested emitters.
-`options` in an object with the following possible properties:
+#### `proxy(emitter, [options])`  -> `this` 
 
-- `events`: defaults to `['success', 'error', 'sql']` - Determines which events to proxy
-- `skipEvents`: defaults to `[]` - Determines which events not to proxy
+Proxy every event of this event emitter to another one.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| emitter | EventEmitter | The event emitter that should receive the events. |
+| [options] | Object |  |
+| [options.events] | Array | An array of the events to proxy. Defaults to sql, error and success |
+
+======
+
+<a name="then" />
+
+#### `then(onFulfilled, onRejected)`  -> `Bluebird.Promise` 
+
+Attach listeners to the emitter, promise style.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| onFulfilled | Function | The function to call if the promise is fulfilled (if the emitter emits success). Note that this function will always only be called with one argument, as per the promises/A spec. For functions that emit multiple arguments (e.g. findOrCreate) see `spread` |
+| onRejected | Function |  |
+
+======
+
+<a name="spread" />
+
+#### `spread(onFulfilled, onRejected)`  -> `Bluebird.Promise` 
+
+Attach listeners to the emitter, promise style. This listener will recieve all arguments emitted by the emitter, as opposed to `then` which will only recieve the first argument.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| onFulfilled | Function | The function to call if the promise is fulfilled (if the emitter emits success). |
+| onRejected | Function |  |
+
+======
+
+<a name="catch" />
+
+#### `catch(onRejected)`  -> `Bluebird.Promise` 
+
+Shorthand for `then(null, onRejected)`
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| onRejected | Function |  |
+
+======
+
+_This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
+
+_This documentation was automagically created on Mon Apr 21 2014 16:51:38 GMT+0200 (CEST)_
+

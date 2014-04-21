@@ -7,8 +7,8 @@
 A DAOFactory represents a table in the database. Sometimes you might also see it refererred to as model, or simply as factory. This class should _not_ be instantiated directly, it is created using `sequelize.define`, and already created models can be loaded using `sequelize.import`
 
 ### Mixes:
-* [Hooks](#API-Reference-BETA-Hooks)
-* [Associations](#API-Reference-BETA-Associations)
+* [Hooks](API-Reference-Hooks)
+* [Associations](API-Reference-Associations)
 
 ### Members:
 * [attributes](#attributes)
@@ -60,7 +60,7 @@ A reference to the sequelize instance
 Sync this DAOFactory to the DB, that is create the table. Upon success, the callback will be called with the model instance (this)
 
 See:
-* [Sequelize#sync for options](API-Reference-BETA-Sequelize#sync)
+* [Sequelize#sync for options](API-Reference-Sequelize#sync)
 
 ======
 
@@ -214,7 +214,7 @@ WHERE name = 'a project' AND (id` IN (1,2,3) OR id > 10)
 The success listener is called with an array of instances if the query succeeds.
 
 See:
-* [Sequelize#query](API-Reference-BETA-Sequelize#query)
+* [Sequelize#query](API-Reference-Sequelize#query)
 
 ##### Params: 
 | Name | Type | Description |
@@ -240,7 +240,7 @@ __Aliases:__ *all*
 Search for a single instance. This applies LIMIT 1, so the listener will always be called with a single instance.
 
 See:
-* [DAOFactory#findAll for an explanation of options and queryOptions](API-Reference-BETA-DAOFactory#findAll)
+* [DAOFactory#findAll for an explanation of options and queryOptions](API-Reference-DAOFactory#findAll)
 
 ##### Params: 
 | Name | Type | Description |
@@ -283,7 +283,7 @@ Model.findAndCountAll({
 In the above example, `result.rows` will contain rows 13 through 24, while `result.count` will return the total number of rows that matched your query.
 
 See:
-* [DAOFactory#findAll for a specification of find and query options ](API-Reference-BETA-DAOFactory#findAll)
+* [DAOFactory#findAll for a specification of find and query options ](API-Reference-DAOFactory#findAll)
 
 ##### Params: 
 | Name | Type | Description |
@@ -300,7 +300,7 @@ See:
 Find the maximum value of field
 
 See:
-* [DAOFactory#aggregate for options](API-Reference-BETA-DAOFactory#aggregate)
+* [DAOFactory#aggregate for options](API-Reference-DAOFactory#aggregate)
 
 ##### Params: 
 | Name | Type | Description |
@@ -317,7 +317,7 @@ See:
 Find the minimum value of field
 
 See:
-* [DAOFactory#aggregate for options](API-Reference-BETA-DAOFactory#aggregate)
+* [DAOFactory#aggregate for options](API-Reference-DAOFactory#aggregate)
 
 ##### Params: 
 | Name | Type | Description |
@@ -334,7 +334,7 @@ See:
 Find the sum of field
 
 See:
-* [DAOFactory#aggregate for options](API-Reference-BETA-DAOFactory#aggregate)
+* [DAOFactory#aggregate for options](API-Reference-DAOFactory#aggregate)
 
 ##### Params: 
 | Name | Type | Description |
@@ -371,8 +371,8 @@ Builds a new model instance and calls save on it.
     
 
 See:
-* [DAO#build](API-Reference-BETA-DAO#build)
-* [DAO#save](API-Reference-BETA-DAO#save)
+* [DAO#build](API-Reference-DAO#build)
+* [DAO#save](API-Reference-DAO#save)
 
 ##### Params: 
 | Name | Type | Description |
@@ -505,5 +505,5 @@ __Returns:__ A node-sql instance
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri Apr 04 2014 20:29:45 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon Apr 21 2014 16:51:38 GMT+0200 (CEST)_
 
