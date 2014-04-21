@@ -86,7 +86,6 @@ _--This is a living document. As the codebase is updated, we hope to keep this d
   - [run()](API-Reference-EventEmitter#run)
   - [emit(type, value(s)-)](API-Reference-EventEmitter#emit)
   - [success(onSuccess)](API-Reference-EventEmitter#success)
-  - [](API-Reference-EventEmitter#)
   - [done(onDone)](API-Reference-EventEmitter#done)
   - [sql(onSQL)](API-Reference-EventEmitter#sql)
   - [proxy(emitter, [options])](API-Reference-EventEmitter#proxy)
