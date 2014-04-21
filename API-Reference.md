@@ -50,7 +50,7 @@ __Note:__ This page serves as a reference. To learn step-by-step on how to use S
   - [sum(field, [options])](API-Reference-DAOFactory#sum)
   - [build(values, [options])](API-Reference-DAOFactory#build)
   - [create(values, [options])](API-Reference-DAOFactory#create)
-  - [findOrInitialize](API-Reference-DAOFactory#findOrInitialize)
+  - [findOrInitialize(where, [defaults], [options])](API-Reference-DAOFactory#findOrInitialize)
   - [findOrCreate(where, [defaults], [options])](API-Reference-DAOFactory#findOrCreate)
   - [bulkCreate(records, [options])](API-Reference-DAOFactory#bulkCreate)
   - [destroy([where], [options])](API-Reference-DAOFactory#destroy)
