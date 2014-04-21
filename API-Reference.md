@@ -1,4 +1,4 @@
-__This is a living document. As the codebase is updated, we hope to keep this document updated as well. Unless otherwise stated, this document currently applies to the latest Sequelize release__
+**This is a living document. As the codebase is updated, we hope to keep this document updated as well. Unless otherwise stated, this document currently applies to the latest Sequelize release**
 
 __Note:__ This page serves as a reference. To learn step-by-step on how to use Sequelize, please refer to [Getting Started](http://sequelizejs.com/articles/getting-started).
 
@@ -84,7 +84,7 @@ __Note:__ This page serves as a reference. To learn step-by-step on how to use S
 - [EventEmitter](API-Reference-EventEmitter)
   - [CustomEventEmitter(fct)](API-Reference-EventEmitter#CustomEventEmitter)
   - [run()](API-Reference-EventEmitter#run)
-  - [emit(type, value(s)-)](API-Reference-EventEmitter#emit)
+  - [emit(type, value(s)*)](API-Reference-EventEmitter#emit)
   - [success(onSuccess)](API-Reference-EventEmitter#success)
   - [done(onDone)](API-Reference-EventEmitter#done)
   - [sql(onSQL)](API-Reference-EventEmitter#sql)
