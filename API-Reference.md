@@ -40,7 +40,7 @@ __Note:__ This page serves as a reference. To learn step-by-step on how to use S
   - [drop([options])](API-Reference-DAOFactory#drop)
   - [schema(schema, [options])](API-Reference-DAOFactory#schema)
   - [getTableName()](API-Reference-DAOFactory#getTableName)
-  - [scope(options-)](API-Reference-DAOFactory#scope)
+  - [scope(options*)](API-Reference-DAOFactory#scope)
   - [findAll([options], [queryOptions])](API-Reference-DAOFactory#findAll)
   - [find([options], [queryOptions])](API-Reference-DAOFactory#find)
   - [aggregate(field, aggregateFunction, [options])](API-Reference-DAOFactory#aggregate)
