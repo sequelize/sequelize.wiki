@@ -27,7 +27,7 @@ A DAOFactory represents a table in the database. Sometimes you might also see it
 * [sum(field, [options])](#sum)
 * [build(values, [options])](#build)
 * [create(values, [options])](#create)
-* [findOrInitialize](#findOrInitialize)
+* [findOrInitialize(where, [defaults], [options])](#findOrInitialize)
 * [findOrCreate(where, [defaults], [options])](#findOrCreate)
 * [bulkCreate(records, [options])](#bulkCreate)
 * [destroy([where], [options])](#destroy)
@@ -390,7 +390,7 @@ See:
 
 <a name="findOrInitialize" />
 
-#### `findOrInitialize`  -> `EventEmitter` 
+#### `findOrInitialize(where, [defaults], [options])`  -> `EventEmitter` 
 
 Find a row that matches the query, or build (but don't save) the row if none is found.
 
@@ -505,5 +505,5 @@ __Returns:__ A node-sql instance
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon Apr 21 2014 16:51:38 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon Apr 21 2014 17:09:02 GMT+0200 (CEST)_
 
