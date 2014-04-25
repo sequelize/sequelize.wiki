@@ -17,4 +17,4 @@ The upcoming CLI schema:
 - `sequelize -m/--migrate` => `sequelize migrate`
 - `sequelize -m -u` => `sequelize migrate:undo`
 - `sequelize -e / --env <env>` => `NODE_ENV=<env> sequelize`
-- `sequelize -c / --create-migration <name>` => `sequelize g(enerate) m(igration) <name>`
+- `sequelize -c / --create-migration <name>` => `sequelize g(enerate) m(igration) <name>` or `sequelize generate:migration <name>`
