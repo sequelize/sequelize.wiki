@@ -16,7 +16,8 @@ In addition to sequelize, the connection library for the dialect you want to use
 * [Sequelize](#Sequelize)
 * [Sequelize(uri, [options={}])](#Sequelize)
 * [Utils](#Utils)
-* [DAOValidator](#DAOValidator)
+* [Promise](#Promise)
+* [Validator](#Validator)
 * [Transaction](#Transaction)
 * [Error](#Error)
 * [ValidationError](#ValidationError)
@@ -126,11 +127,22 @@ See:
 
 ======
 
-<a name="DAOValidator" />
+<a name="Promise" />
 
-#### `DAOValidator` 
+#### `Promise` 
 
-The class used to validate attributes of an instance before saving. Validations are carried out using validator.js, and you can use `Sequelize.DAOValidator.Validator` to access the validator.js object and extend it with custom validation functions.
+A modified version of bluebird promises, that allows listening for sql events
+
+See:
+* [Promise](API-Reference-Promise)
+
+======
+
+<a name="Validator" />
+
+#### `Validator` 
+
+Exposes the validator.js object, so you can extend it with custom validation functions. The validator is exposed both on the instance, and on the constructor.
 
 See:
 * [https://github.com/chriso/validator.js](https://github.com/chriso/validator.js)
@@ -618,5 +630,5 @@ See:
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon Apr 21 2014 16:51:38 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon May 05 2014 10:40:51 GMT+0200 (CEST)_
 

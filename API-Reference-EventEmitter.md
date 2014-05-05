@@ -39,7 +39,7 @@ Model.find(...).then(function (dao) {
 * [run()](#run)
 * [emit(type, value(s)*)](#emit)
 * [success(onSuccess)](#success)
-* [](#)
+* [error(onError)](#error)
 * [done(onDone)](#done)
 * [sql(onSQL)](#sql)
 * [proxy(emitter, [options])](#proxy)
@@ -102,6 +102,27 @@ emitter.success(function (result) {
 | onSuccess | function |  |
 
 __Aliases:__ *ok*
+
+======
+
+<a name="error" />
+
+#### `error(onError)`  -> `this` 
+
+Listen for error events
+
+```js
+emitter.error(function (err) {
+ //...
+});
+```
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| onError | function |  |
+
+__Aliases:__ *fail, failure*
 
 ======
 
@@ -197,5 +218,5 @@ Shorthand for `then(null, onRejected)`
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon Apr 21 2014 16:51:38 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon May 05 2014 10:40:51 GMT+0200 (CEST)_
 

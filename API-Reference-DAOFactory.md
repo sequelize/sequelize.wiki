@@ -21,6 +21,7 @@ A DAOFactory represents a table in the database. Sometimes you might also see it
 * [findAll([options], [queryOptions])](#findAll)
 * [find([options], [queryOptions])](#find)
 * [aggregate(field, aggregateFunction, [options])](#aggregate)
+* [count([options])](#count)
 * [findAndCountAll([findOptions], [queryOptions])](#findAndCountAll)
 * [max(field, [options])](#max)
 * [min(field, [options])](#min)
@@ -55,7 +56,7 @@ A reference to the sequelize instance
 
 <a name="sync" />
 
-#### `sync()`  -> `EventEmitter` 
+#### `sync()`  -> `Promise` 
 
 Sync this DAOFactory to the DB, that is create the table. Upon success, the callback will be called with the model instance (this)
 
@@ -66,7 +67,7 @@ See:
 
 <a name="drop" />
 
-#### `drop([options])`  -> `EventEmitter` 
+#### `drop([options])`  -> `Promise` 
 
 Drop the table represented by this Model
 
@@ -153,7 +154,7 @@ __Returns:__ A reference to the model, with the scope(s) applied. Calling scope 
 
 <a name="findAll" />
 
-#### `findAll([options], [queryOptions])`  -> `EventEmitter` 
+#### `findAll([options], [queryOptions])`  -> `Promise` 
 
 Search for multiple instances.
 
@@ -235,7 +236,7 @@ __Aliases:__ *all*
 
 <a name="find" />
 
-#### `find([options], [queryOptions])`  -> `EventEmitter` 
+#### `find([options], [queryOptions])`  -> `Promise` 
 
 Search for a single instance. This applies LIMIT 1, so the listener will always be called with a single instance.
 
@@ -252,7 +253,7 @@ See:
 
 <a name="aggregate" />
 
-#### `aggregate(field, aggregateFunction, [options])`  -> `EventEmitter` 
+#### `aggregate(field, aggregateFunction, [options])`  -> `Promise` 
 
 Run an aggregation method on the specified field
 
@@ -266,9 +267,25 @@ Run an aggregation method on the specified field
 
 ======
 
+<a name="count" />
+
+#### `count([options])`  -> `Promise` 
+
+Count the number of records matching the provided where clause.
+
+If you provide an `include` option, the number of matching associations will be counted instead.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| [options] | Object |  |
+| [options.include] | Object | Include options. See `find` for details |
+
+======
+
 <a name="findAndCountAll" />
 
-#### `findAndCountAll([findOptions], [queryOptions])`  -> `EventEmitter` 
+#### `findAndCountAll([findOptions], [queryOptions])`  -> `Promise` 
 
 Find all the rows matching your query, within a specified offset / limit, and get the total number of rows matching your query. This is very usefull for paging
 
@@ -295,7 +312,7 @@ See:
 
 <a name="max" />
 
-#### `max(field, [options])`  -> `EventEmitter` 
+#### `max(field, [options])`  -> `Promise` 
 
 Find the maximum value of field
 
@@ -312,7 +329,7 @@ See:
 
 <a name="min" />
 
-#### `min(field, [options])`  -> `EventEmitter` 
+#### `min(field, [options])`  -> `Promise` 
 
 Find the minimum value of field
 
@@ -329,7 +346,7 @@ See:
 
 <a name="sum" />
 
-#### `sum(field, [options])`  -> `EventEmitter` 
+#### `sum(field, [options])`  -> `Promise` 
 
 Find the sum of field
 
@@ -365,7 +382,7 @@ Builds a new model instance. Values is an object of key value pairs, must be def
 
 <a name="create" />
 
-#### `create(values, [options])`  -> `EventEmitter` 
+#### `create(values, [options])`  -> `Promise` 
 
 Builds a new model instance and calls save on it.
     
@@ -390,9 +407,10 @@ See:
 
 <a name="findOrInitialize" />
 
-#### `findOrInitialize(where, [defaults], [options])`  -> `EventEmitter` 
+#### `findOrInitialize(where, [defaults], [options])`  -> `Promise` 
 
 Find a row that matches the query, or build (but don't save) the row if none is found.
+The successfull result of the promise will be (instance, initialized) - Make sure to use .spread()
 
 **Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API
 
@@ -409,9 +427,10 @@ __Aliases:__ *findOrBuild*
 
 <a name="findOrCreate" />
 
-#### `findOrCreate(where, [defaults], [options])`  -> `EventEmitter` 
+#### `findOrCreate(where, [defaults], [options])`  -> `Promise` 
 
 Find a row that matches the query, or build and save the row if none is found
+The successfull result of the promise will be (instance, created) - Make sure to use .spread()
 
 **Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API
 
@@ -426,7 +445,7 @@ Find a row that matches the query, or build and save the row if none is found
 
 <a name="bulkCreate" />
 
-#### `bulkCreate(records, [options])`  -> `EventEmitter` 
+#### `bulkCreate(records, [options])`  -> `Promise` 
 
 Create and insert multiple instances in bulk.
 
@@ -447,7 +466,7 @@ This is because MySQL and SQLite do not make it easy to obtain back automaticall
 
 <a name="destroy" />
 
-#### `destroy([where], [options])`  -> `EventEmitter` 
+#### `destroy([where], [options])`  -> `Promise` 
 
 Delete multiple instances
 
@@ -478,6 +497,7 @@ Update multiple instances that match the where options.
 | [options] | Object |  |
 | [options.validate=true] | Boolean | Should each row be subject to validation before it is inserted. The whole insert will fail if one row fails validation |
 | [options.hooks=false] | Boolean | Run before / after bulkUpdate hooks? |
+| [options.limit] | Number | How many rows to update (only for mysql and mariadb) |
 
 ======
 
@@ -505,5 +525,5 @@ __Returns:__ A node-sql instance
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon Apr 21 2014 17:09:02 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon May 05 2014 10:40:51 GMT+0200 (CEST)_
 

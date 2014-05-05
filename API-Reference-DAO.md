@@ -221,7 +221,7 @@ Returns the previous value for key from `_previousDataValues`.
 
 <a name="save" />
 
-#### `save([fields], [options])`  -> `EventEmitter` 
+#### `save([fields], [options])`  -> `Promise` 
 
 Validate this instance, and if the validation passes, persist it to the database.
 
@@ -234,13 +234,14 @@ This error will have a property for each of the fields for which validation fail
 | [fields] | Array | An optional array of strings, representing database columns. If fields is provided, only those columns will be validation and saved. |
 | [options] | Object |  |
 | [options.fields] | Object | An alternative way of setting which fields should be persisted |
+| [options.silent=false] | Boolean | If true, the updatedAt timestamp will not be updated.  |
 | [options.transaction] | Transaction |  |
 
 ======
 
 <a name="reload" />
 
-#### `reload([options])`  -> `EventEmitter` 
+#### `reload([options])`  -> `Promise` 
 
 Refresh the current instance in-place, i.e. update the object with current data from the DB and return the same object.
 This is different from doing a `find(DAO.id)`, because that would create and return a new instance. With this method,
@@ -258,7 +259,7 @@ See:
 
 <a name="validate" />
 
-#### `validate([options])`  -> `EventEmitter` 
+#### `validate([options])`  -> `Promise` 
 
 Validate the attribute of this instance according to validation rules set in the model definition.
 
@@ -277,7 +278,7 @@ See:
 
 <a name="updateAttributes" />
 
-#### `updateAttributes(updates, options)`  -> `EventEmitter` 
+#### `updateAttributes(updates, options)`  -> `Promise` 
 
 This is the same as calling `setAttributes`, then calling `save`.
 
@@ -295,7 +296,7 @@ See:
 
 <a name="destroy" />
 
-#### `destroy([options={}])`  -> `EventEmitter` 
+#### `destroy([options={}])`  -> `Promise` 
 
 Destroy the row corresponding to this instance. Depending on your setting for paranoid, the row will either be completely deleted, or have its deletedAt timestamp set to the current time. 
 
@@ -309,7 +310,7 @@ Destroy the row corresponding to this instance. Depending on your setting for pa
 
 <a name="increment" />
 
-#### `increment(fields, [options])`  -> `EventEmitter` 
+#### `increment(fields, [options])`  -> `Promise` 
 
 Increment the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the DAO. The increment is done using a 
 ```sql 
@@ -339,7 +340,7 @@ See:
 
 <a name="decrement" />
 
-#### `decrement(fields, [options])`  -> `EventEmitter` 
+#### `decrement(fields, [options])`  -> `Promise` 
 
 Decrement the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the DAO. The decrement is done using a 
 ```sql 
@@ -406,5 +407,5 @@ See:
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon Apr 21 2014 16:51:38 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon May 05 2014 10:40:51 GMT+0200 (CEST)_
 
