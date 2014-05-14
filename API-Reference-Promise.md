@@ -1,4 +1,3 @@
-
 <a name="Promise" />
 
 ### Class Promise
@@ -14,9 +13,10 @@ The main difference is that sequelize promises allows you to attach a listener t
 Sequelize.Utils.Promise
 
 ### New Promise
-new Sequelize.Utils.Promise(Function<Function resolve, Function reject> resolver)
+``new Sequelize.Utils.Promise(Function<Function resolve, Function reject> resolver)``
 
 ### Example
+```javascript
 function FindOne (uid){
   return User.find(uid).then(function(user){
       new Sequelize.Utils.Promise(function(resolve,reject){
@@ -28,6 +28,7 @@ function FindOne (uid){
       })
   });
 }
+```
 
 ### Members:
 * [on(evt, fct)](#on)
