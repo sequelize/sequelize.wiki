@@ -23,7 +23,7 @@ function FindOne (uid){
            if (user === null){
                reject(new Error("UID is not extsis"));
            }else{
-                resolve user
+                resolve(user);
            }
       })
   });
