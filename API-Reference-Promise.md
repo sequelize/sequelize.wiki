@@ -9,26 +9,6 @@ The main difference is that sequelize promises allows you to attach a listener t
 ### Mixes:
 * [https://github.com/petkaantonov/bluebird/blob/master/API.md](https://github.com/petkaantonov/bluebird/blob/master/API.md)
 
-### NameScope
-Sequelize.Utils.Promise
-
-### New Promise
-``new Sequelize.Utils.Promise(Function<Function resolve, Function reject> resolver)``
-
-### Example
-```javascript
-function FindOne (uid){
-  return User.find(uid).then(function(user){
-      return new Sequelize.Utils.Promise(function(resolve,reject){
-           if (user === null){
-               reject(new Error("UID is not extsis"));
-           }else{
-                resolve(user);
-           }
-      })
-  });
-}
-```
 
 ### Members:
 * [on(evt, fct)](#on)
