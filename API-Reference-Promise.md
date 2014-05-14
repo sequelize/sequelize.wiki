@@ -1,5 +1,4 @@
 
-
 <a name="Promise" />
 
 ### Class Promise
@@ -10,6 +9,25 @@ The main difference is that sequelize promises allows you to attach a listener t
 
 ### Mixes:
 * [https://github.com/petkaantonov/bluebird/blob/master/API.md](https://github.com/petkaantonov/bluebird/blob/master/API.md)
+
+### NameScope
+Sequelize.Utils.Promise
+
+### New Promise
+new Sequelize.Utils.Promise(Function<Function resolve, Function reject> resolver)
+
+### Example
+function FindOne (uid){
+  return User.find(uid).then(function(user){
+      new Sequelize.Utils.Promise(function(resolve,reject){
+           if (user === null){
+               reject(new Error("UID is not extsis"));
+           }else{
+                resolve user
+           }
+      })
+  });
+}
 
 ### Members:
 * [on(evt, fct)](#on)
@@ -144,4 +162,3 @@ Proxy every event of this promise to another one.
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
 _This documentation was automagically created on Mon May 05 2014 10:40:51 GMT+0200 (CEST)_
-
