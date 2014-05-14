@@ -19,7 +19,7 @@ Sequelize.Utils.Promise
 ```javascript
 function FindOne (uid){
   return User.find(uid).then(function(user){
-      new Sequelize.Utils.Promise(function(resolve,reject){
+      return new Sequelize.Utils.Promise(function(resolve,reject){
            if (user === null){
                reject(new Error("UID is not extsis"));
            }else{
