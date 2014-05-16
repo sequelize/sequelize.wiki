@@ -10,11 +10,11 @@ Plan:
 The upcoming CLI schema:
 
 - The new default will be `sequelize help`. Currently its just crap.
-- `sequelize -h/--help` => `sequelize h(elp)`
+- `sequelize -h/--help` => `sequelize (h(elp))`
 - `sequelize -V/--version` => `sequelize v(ersion)`
 - `sequelize -i/--init` => `sequelize init`
-- `sequelize -i -f` => `sequelize init:force`
-- `sequelize -m/--migrate` => `sequelize migrate`
-- `sequelize -m -u` => `sequelize migrate:undo`
-- `sequelize -e / --env <env>` => `NODE_ENV=<env> sequelize`
-- `sequelize -c / --create-migration <name>` => `sequelize g(enerate) m(igration) <name>` or `sequelize generate:migration <name>`
+- `sequelize -i -f` => `sequelize init --force`
+- `sequelize -m/--migrate` => `sequelize db:migrate`
+- `sequelize -m -u` => `sequelize db:migrate:undo`
+- `sequelize -e / --env <env>` => `(NODE_ENV=<env>) sequelize (--env=<env>)`
+- `sequelize -c / --create-migration <name>` => `sequelize migration:generate --name=<name>`
