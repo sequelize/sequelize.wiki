@@ -1,14 +1,14 @@
 
 
-<a name="DAO" />
+<a name="Instance" />
 
-### Class DAO
+### Class Instance
 
-This class represents an single instance, a database row. You might see it referred to as both DAO and instance. You should not
-instantiate the DAO class directly, instead you access it using the finder and creation methods on the model.
+This class represents an single instance, a database row. You might see it referred to as both Instance and instance. You should not
+instantiate the Instance class directly, instead you access it using the finder and creation methods on the model.
 
-DAO instances operate with the concept of a `dataValues` property, which stores the actual values represented by the instance. 
-By default, the values from dataValues can also be accessed directly from the DAO, that is:
+Instance instances operate with the concept of a `dataValues` property, which stores the actual values represented by the instance. 
+By default, the values from dataValues can also be accessed directly from the Instance, that is:
 ```js
 instance.field
 // is the same as
@@ -59,12 +59,12 @@ Returns true if this instance has not yet been persisted to the database
 
 <a name="Model" />
 
-#### `Model`  -> `DAOFactory` 
+#### `Model`  -> `Model` 
 
 Returns the Model the instance was created from.
 
 See:
-* [DAOFactory](API-Reference-DAOFactory)
+* [Model](API-Reference-Model)
 
 ======
 
@@ -91,10 +91,10 @@ If timestamps and paranoid are enabled, returns whether the deletedAt timestamp 
 
 #### `values`  -> `Object` 
 
-Get the values of this DAO. Proxies to `this.get`
+Get the values of this Instance. Proxies to `this.get`
 
 See:
-* [DAO#get](API-Reference-DAO#get)
+* [Instance#get](API-Reference-Instance#get)
 
 ======
 
@@ -105,7 +105,7 @@ See:
 A getter for `this.changed()`. Returns true if any keys have changed.
 
 See:
-* [DAO#changed](API-Reference-DAO#changed)
+* [Instance#changed](API-Reference-Instance#changed)
 
 ======
 
@@ -175,7 +175,7 @@ When set is called, the previous value of the field is stored, so that you can l
 Set can also be used to build instances for associations, if you have values for those. TODO - mick should probably write something here about how includes in set works - perhaps also even some tests?
 
 See:
-* [DAOFactory#find for more information about includes](API-Reference-DAOFactory#find)
+* [Model#find for more information about includes](API-Reference-Model#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -221,7 +221,7 @@ Returns the previous value for key from `_previousDataValues`.
 
 <a name="save" />
 
-#### `save([fields], [options])`  -> `Promise` 
+#### `save([fields], [options])`  -> `Promise<this>` 
 
 Validate this instance, and if the validation passes, persist it to the database.
 
@@ -241,32 +241,32 @@ This error will have a property for each of the fields for which validation fail
 
 <a name="reload" />
 
-#### `reload([options])`  -> `Promise` 
+#### `reload([options])`  -> `Promise<this>` 
 
 Refresh the current instance in-place, i.e. update the object with current data from the DB and return the same object.
-This is different from doing a `find(DAO.id)`, because that would create and return a new instance. With this method,
-all references to the DAO are updated with the new data and no new objects are created.
+This is different from doing a `find(Instance.id)`, because that would create and return a new instance. With this method,
+all references to the Instance are updated with the new data and no new objects are created.
 
 See:
-* [DAOFactory#find](API-Reference-DAOFactory#find)
+* [Model#find](API-Reference-Model#find)
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| [options] | Object | Options that are passed on to `DAOFactory.find` |
+| [options] | Object | Options that are passed on to `Model.find` |
 
 ======
 
 <a name="validate" />
 
-#### `validate([options])`  -> `Promise` 
+#### `validate([options])`  -> `Promise<undefined|Error` 
 
 Validate the attribute of this instance according to validation rules set in the model definition.
 
 Emits null if and only if validation successful; otherwise an Error instance containing { field name : [error msgs] } entries.
 
 See:
-* [DAOValidator](API-Reference-DAOValidator)
+* [InstanceValidator](API-Reference-InstanceValidator)
 
 ##### Params: 
 | Name | Type | Description |
@@ -278,13 +278,13 @@ See:
 
 <a name="updateAttributes" />
 
-#### `updateAttributes(updates, options)`  -> `Promise` 
+#### `updateAttributes(updates, options)`  -> `Promise<this>` 
 
 This is the same as calling `setAttributes`, then calling `save`.
 
 See:
-* [DAO#setAttributes](API-Reference-DAO#setAttributes)
-* [DAO#save](API-Reference-DAO#save)
+* [Instance#setAttributes](API-Reference-Instance#setAttributes)
+* [Instance#save](API-Reference-Instance#save)
 
 ##### Params: 
 | Name | Type | Description |
@@ -296,7 +296,7 @@ See:
 
 <a name="destroy" />
 
-#### `destroy([options={}])`  -> `Promise` 
+#### `destroy([options={}])`  -> `Promise<undefined>` 
 
 Destroy the row corresponding to this instance. Depending on your setting for paranoid, the row will either be completely deleted, or have its deletedAt timestamp set to the current time. 
 
@@ -312,11 +312,11 @@ Destroy the row corresponding to this instance. Depending on your setting for pa
 
 #### `increment(fields, [options])`  -> `Promise` 
 
-Increment the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the DAO. The increment is done using a 
+Increment the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the Instance. The increment is done using a 
 ```sql 
 SET column = column + X
 ```
-query. To get the correct value after an increment into the DAO you should do a reload.
+query. To get the correct value after an increment into the Instance you should do a reload.
 
 ```js
 instance.increment('number') // increment number by 1
@@ -326,7 +326,7 @@ instance.increment({ answer: 42, tries: 1}, { by: 2 }) // increment answer by 42
 ``` 
 
 See:
-* [DAO#reload](API-Reference-DAO#reload)
+* [Instance#reload](API-Reference-Instance#reload)
 
 ##### Params: 
 | Name | Type | Description |
@@ -342,11 +342,11 @@ See:
 
 #### `decrement(fields, [options])`  -> `Promise` 
 
-Decrement the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the DAO. The decrement is done using a 
+Decrement the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the Instance. The decrement is done using a 
 ```sql 
 SET column = column - X
 ```
-query. To get the correct value after an decrement into the DAO you should do a reload.
+query. To get the correct value after an decrement into the Instance you should do a reload.
 
 ```js
 instance.decrement('number') // decrement number by 1
@@ -356,7 +356,7 @@ instance.decrement({ answer: 42, tries: 1}, { by: 2 }) // decrement answer by 42
 ``` 
 
 See:
-* [DAO#reload](API-Reference-DAO#reload)
+* [Instance#reload](API-Reference-Instance#reload)
 
 ##### Params: 
 | Name | Type | Description |
@@ -372,12 +372,12 @@ See:
 
 #### `equals(other)`  -> `Boolean` 
 
-Check whether all values of this and `other` DAO are the same
+Check whether all values of this and `other` Instance are the same
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| other | DAO |  |
+| other | Instance |  |
 
 ======
 
@@ -401,11 +401,11 @@ Check if this is eqaul to one of `others` by calling equals
 Convert the instance to a JSON representation. Proxies to calling `get` with no keys. This means get all values gotten from the DB, and apply all custom getters.
 
 See:
-* [DAO#get](API-Reference-DAO#get)
+* [Instance#get](API-Reference-Instance#get)
 
 ======
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon May 05 2014 10:40:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
 

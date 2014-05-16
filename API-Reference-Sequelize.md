@@ -15,6 +15,7 @@ In addition to sequelize, the connection library for the dialect you want to use
 ### Members:
 * [Sequelize](#Sequelize)
 * [Sequelize(uri, [options={}])](#Sequelize)
+* [models](#models)
 * [Utils](#Utils)
 * [Promise](#Promise)
 * [Validator](#Validator)
@@ -113,6 +114,14 @@ Instantiate sequlize with an URI
 | ---- | ---- | ----------- |
 | uri | String | A full database URI  |
 | [options={}] | object | See above for possible options |
+
+======
+
+<a name="models" />
+
+#### `models` 
+
+Models are stored here under the name given to `sequelize.define`
 
 ======
 
@@ -221,14 +230,14 @@ __Returns:__ An instance of Migrator.
 
 <a name="define" />
 
-#### `define(daoName, attributes, [options])`  -> `DaoFactory` 
+#### `define(daoName, attributes, [options])`  -> `Model` 
 
 Define a new model, representing a table in the DB.
 
 The table columns are define by the hash that is given as the second argument. Each attribute of the hash represents a column. A short table definition might look like this:
 
 ```js
-sequelize.define(..., {
+sequelize.define('modelName', {
     columnA: {
         type: Sequelize.BOOLEAN,
         validate: {
@@ -239,12 +248,15 @@ sequelize.define(..., {
             msg: "Must be English or Chinese"
           }
         },
+        field: 'column_a'
         // Other attributes here
     },
     columnB: Sequelize.STRING,
     columnC: 'MY VERY OWN COLUMN TYPE'
 })
-``` 
+
+sequelize.models.modelName // The model will now be available in models under the name given to define
+```
 
 As shown above, column definitions can be either strings, a reference to one of the datatypes that are predefined on the Sequelize constructor, or an object that allows you to specify both the type of the column, and other attributes such as default values, foreign key constraints and custom setters and getters.
 
@@ -263,7 +275,7 @@ See:
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| daoName | String |  |
+| daoName | String | The name of the model. The model will be stored in `sequelize.models` under this name |
 | attributes | Object | An object, where each attribute is a column of the table. Each column can be either a DataType, a string or a type-description object, with the properties described below: |
 | attributes.column | String&#124;DataType&#124;Object | The description of a database column |
 | attributes.column.type | String&#124;DataType | A string or a data type |
@@ -271,9 +283,10 @@ See:
 | [attributes.column.defaultValue=null] | Any | A literal default value, a javascript function, or an SQL function (see `sequelize.fn`) |
 | [attributes.column.unique=false] | String&#124;Boolean | If true, the column will get a unique constraint. If a string is provided, the column will be part of a composite unique index. If multiple columns have the same string, they will be part of the same unique index |
 | [attributes.column.primaryKey=false] | Boolean |  |
+| [attributes.column.field=null] | String | If set, sequelize will map the attribute name to a different name in the database |
 | [attributes.column.autoIncrement=false] | Boolean |  |
 | [attributes.column.comment=null] | String |  |
-| [attributes.column.references] | String&#124;DAOFactory | If this column references another table, provide it here as a DAOFactory, or a string |
+| [attributes.column.references] | String&#124;Model | If this column references another table, provide it here as a Model, or a string |
 | [attributes.column.referencesKey='id'] | String | The column of the foreign table that this column references |
 | [attributes.column.onUpdate] | String | What should happen when the referenced key is updated. One of CASCADE, RESTRICT, SET DEFAULT, SET NULL or NO ACTION |
 | [attributes.column.onDelete] | String | What should happen when the referenced key is deleted. One of CASCADE, RESTRICT, SET DEFAULT, SET NULL or NO ACTION |
@@ -282,11 +295,12 @@ See:
 | [attributes.validate] | Object | An object of validations to execute for this column every time the model is saved. Can be either the name of a validation provided by validator.js, a validation function provided by extending validator.js (see the `DAOValidator` property for more details), or a custom validation function. Custom validation functions are called with the value of the field, and can possibly take a second callback argument, to signal that they are asynchronous. If the validator is sync, it should throw in the case of a failed validation, it it is async, the callback should be called with the error text. |
 | [options] | Object | These options are merged with the default define options provided to the Sequelize constructor |
 | [options.defaultScope] | Object | Define the default search scope to use for this model. Scopes have the same form as the options passed to find / findAll |
-| [options.scopes] | Object | More scopes, defined in the same way as defaultScope above. See `DAOFactory.scope` for more information about how scopes are defined, and what you can do with them |
+| [options.scopes] | Object | More scopes, defined in the same way as defaultScope above. See `Model.scope` for more information about how scopes are defined, and what you can do with them |
 | [options.omitNull] | Boolean | Don't persits null values. This means that all columns with null values will not be saved |
 | [options.timestamps=true] | Boolean | Adds createdAt and updatedAt timestamps to the model. |
 | [options.paranoid=false] | Boolean | Calling `destroy` will not delete the model, but instead set a `deletedAt` timestamp if this is true. Needs `timestamps=true` to work |
 | [options.underscored=false] | Boolean | Converts all camelCased columns to underscored if true |
+| [options.underscoredAll=false] | Boolean | Converts camelCased model names to underscored tablenames if true |
 | [options.freezeTableName=false] | Boolean | If freezeTableName is true, sequelize will not try to alter the DAO name to get the table name. Otherwise, the dao name will be pluralized |
 | [options.createdAt] | String&#124;Boolean | Override the name of the createdAt column if a string is provided, or disable it if false. Timestamps must be true |
 | [options.updatedAt] | String&#124;Boolean | Override the name of the updatedAt column if a string is provided, or disable it if false. Timestamps must be true |
@@ -295,7 +309,7 @@ See:
 | [options.getterMethods] | Object | Provide getter functions that work like those defined per column. If you provide a getter method with the same name as a column, it will be used to access the value of that column. If you provide a name that does not match a column, this function will act as a virtual getter, that can fetch multiple other values |
 | [options.setterMethods] | Object | Provide setter functions that work like those defined per column. If you provide a setter method with the same name as a column, it will be used to update the value of that column. If you provide a name that does not match a column, this function will act as a virtual setter, that can act on and set other values, but will not be persisted |
 | [options.instanceMethods] | Object | Provide functions that are added to each instance (DAO) |
-| [options.classMethods] | Object | Provide functions that are added to the model (DAOFactory) |
+| [options.classMethods] | Object | Provide functions that are added to the model (Model) |
 | [options.schema='public'] | String |  |
 | [options.engine] | String |  |
 | [options.charset] | String |  |
@@ -308,7 +322,7 @@ See:
 
 <a name="model" />
 
-#### `model(daoName)`  -> `DAOFactory` 
+#### `model(daoName)`  -> `Model` 
 
 Fetch a DAO factory which is already defined
 
@@ -334,7 +348,7 @@ Checks whether a model with the given name is defined
 
 <a name="import" />
 
-#### `import(path)`  -> `DAOFactory` 
+#### `import(path)`  -> `Model` 
 
 Imports a model defined in another file 
 
@@ -358,13 +372,13 @@ Execute a query on the DB, with the posibility to bypass all the sequelize goodn
 If you do not provide other arguments than the SQL, raw will be assumed to the true, and sequelize will not try to do any formatting to the results of the query.
 
 See:
-* [DAOFactory#build for more information about callee.](API-Reference-DAOFactory#build)
+* [Model#build for more information about callee.](API-Reference-Model#build)
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | sql | String |  |
-| [callee] | DAOFactory | If callee is provided, the selected data will be used to build an instance of the DAO represented by the factory. Equivalent to calling DAOFactory.build with the values provided by the query. |
+| [callee] | Model | If callee is provided, the selected data will be used to build an instance of the DAO represented by the factory. Equivalent to calling Model.build with the values provided by the query. |
 | [options={}] | Object | Query options. |
 | [options.raw] | Boolean | If true, sequelize will not try to format the results of the query, or build an instance of a model from the result |
 | [options.transaction=null] | Transaction | The transaction that the query should be executed under |
@@ -472,9 +486,9 @@ instance.updateAttributes({
 ```
 
 See:
-* [DAOFactory#find](API-Reference-DAOFactory#find)
-* [DAOFactory#findAll](API-Reference-DAOFactory#findAll)
-* [DAOFactory#define](API-Reference-DAOFactory#define)
+* [Model#find](API-Reference-Model#find)
+* [Model#findAll](API-Reference-Model#findAll)
+* [Model#define](API-Reference-Model#define)
 * [Sequelize#col](API-Reference-Sequelize#col)
 
 ##### Params: 
@@ -545,7 +559,7 @@ __Since:__ *v2.0.0-dev3*
 An AND query 
 
 See:
-* [DAOFactory#find](API-Reference-DAOFactory#find)
+* [Model#find](API-Reference-Model#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -563,7 +577,7 @@ __Since:__ *v2.0.0-dev3*
 An OR query 
 
 See:
-* [DAOFactory#find](API-Reference-DAOFactory#find)
+* [Model#find](API-Reference-Model#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -581,7 +595,7 @@ __Since:__ *v2.0.0-dev3*
 A way of specifying attr = condition. Mostly used internally
 
 See:
-* [DAOFactory#find](API-Reference-DAOFactory#find)
+* [Model#find](API-Reference-Model#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -630,5 +644,5 @@ See:
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon May 05 2014 10:40:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
 

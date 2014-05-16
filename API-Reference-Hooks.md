@@ -255,5 +255,5 @@ A hook that is run after updating instances in bulk
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon May 05 2014 10:40:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
 

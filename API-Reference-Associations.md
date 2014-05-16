@@ -45,7 +45,20 @@ user.getPictures({
 })
 ```
 
-In the above we specify that a user belongs to his profile picture. Conceptually, this might not make sense,
+There are several methods to update and add new assoications. Continuing with our example of users and pictures:
+```js
+user.addPicture(p) // Add a single picture
+user.setPictures([p1, p2]) // Associate user with ONLY these two picture, all other associations will be deleted
+user.addPictures([p1, p2]) // Associate user with these two pictures, but don't touch any current associations 
+``` 
+
+You don't have to pass in a complete object to the association functions, if your associated model has a single primary key:
+
+```js
+user.addPicture(req.query.pid) // Here pid is just an integer, representing the primary key of the picture
+``` 
+
+In the example above we have specified that a user belongs to his profile picture. Conceptually, this might not make sense,
 but since we want to add the foreign key to the user model this is the way to do it.
 Note how we also specified `constraints: false` for profile picture. This is because we add a foreign key from
 user to picture (profilePictureId), and from picture to user (userId). If we were to add foreign keys to both, it would 
@@ -70,17 +83,17 @@ The following methods are injected on the source:
 * set[AS] - for example setProfile(instance, options). Options are passed to `target.save`
 * create[AS] - for example createProfile(value, options). Builds and saves a new instance of the associated model. Values and options are passed on to `target.create`
 
-All methods return an event emitter.
+All methods return a promise
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| target | DAOFactory |  |
+| target | Model |  |
 | [options] | object |  |
 | [options.hooks=false] | boolean | Set to true to run before-/afterDestroy hooks when an associated model is deleted because of a cascade. For example if `User.hasOne(Profile, {onDelete: 'cascade', hooks:true})`, the before-/afterDestroy hooks for profile will be called when a user is deleted. Otherwise the profile will be deleted without invoking any hooks |
 | [options.as] | string | The alias of this model. If you create multiple associations between the same tables, you should provide an alias to be able to distinguish between them. If you provide an alias when creating the assocition, you should provide the same alias when eager loading and when getting assocated models. Defaults to the singularized version of target.name |
 | [options.foreignKey] | string | The name of the foreign key in the target table. Defaults to the name of source + primary key of source |
-| [options.onDelete='SET&nbsp;NULL'] | string |  |
+| [options.onDelete='SET | string | NULL'] |
 | [options.onUpdate='CASCADE'] | string |  |
 | [options.constraints=true] | boolean | Should on update and on delete constraints be enabled on the foreign key. |
 
@@ -100,12 +113,12 @@ The following methods are injected on the source:
 * set[AS] - for example setUser(instance, options). Options are passed to this.save
 * create[AS] - for example createUser(value, options). Builds and saves a new instance of the associated model. Values and options are passed on to target.create
 
-All methods return an event emitter.
+All methods return a promise
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| target | DAOFactory |  |
+| target | Model |  |
 | [options] | object |  |
 | [options.hooks=false] | boolean | Set to true to run before-/afterDestroy hooks when an associated model is deleted because of a cascade. For example if `User.hasOne(Profile, {onDelete: 'cascade', hooks:true})`, the before-/afterDestroy hooks for profile will be called when a user is deleted. Otherwise the profile will be deleted without invoking any hooks |
 | [options.as] | string | The alias of this model. If you create multiple associations between the same tables, you should provide an alias to be able to distinguish between them. If you provide an alias when creating the assocition, you should provide the same alias when eager loading and when getting assocated models. Defaults to the singularized version of target.name |
@@ -131,19 +144,20 @@ User.hasMany(Project)
 User.hasMany(Project)
 Project.hasMany(User)
 ```
-By default, the name of the join table will be source+target, so in this case projectsusers. This can be overridden by providing either a string or a DAOFactory as `through` in the options.
+By default, the name of the join table will be source+target, so in this case projectsusers. This can be overridden by providing either a string or a Model as `through` in the options.
 
 The following methods are injected on the source:
 
 * get[AS] - for example getPictures(). 
 * set[AS] - for example setPictures(instances, defaultAttributes|options). Update the associations. All currently associated models that are not in instances will be removed.
-* add[AS] - for example addPicture(instance, defaultAttributes|options). Add another association.
+* add[AS] - for example addPicture(instance, defaultAttributes|options). Add another associated object.
+* add[AS] [plural] - for example addPictures([instance1, instance2], defaultAttributes|options). Add some more associated objects.
 * create[AS] - for example createPicture(values, options). Build and save a new association. 
 * remove[AS] - for example removePicture(instance). Remove a single association
 * has[AS] - for example hasPicture(instance). Is source associated to this target?
 * has[AS] [plural] - for example hasPictures(instances). Is source associated to all these targets? 
 
-All methods return an event emitter.
+All methods return a promise
 
 If you use a through model with custom attributes, these attributes can be set when adding / setting new associations in two ways. Consider users and projects from before
 with a join table that stores whether the project has been started yet:
@@ -179,10 +193,10 @@ user.getProjects().success(function (projects) {
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| target | DAOFactory |  |
+| target | Model |  |
 | [options] | object |  |
 | [options.hooks=false] | boolean | Set to true to run before-/afterDestroy hooks when an associated model is deleted because of a cascade. For example if `User.hasOne(Profile, {onDelete: 'cascade', hooks:true})`, the before-/afterDestroy hooks for profile will be called when a user is deleted. Otherwise the profile will be deleted without invoking any hooks |
-| [options.through] | DAOFactory&#124;string | The name of the table that is used to join source and target in n:m associations. Can also be a sequelize model if you want to define the junction table yourself and add extra attributes to it.  |
+| [options.through] | Model&#124;string | The name of the table that is used to join source and target in n:m associations. Can also be a sequelize model if you want to define the junction table yourself and add extra attributes to it.  |
 | [options.as] | string | The alias of this model. If you create multiple associations between the same tables, you should provide an alias to be able to distinguish between them. If you provide an alias when creating the assocition, you should provide the same alias when eager loading and when getting assocated models. Defaults to the singularized version of target.name |
 | [options.foreignKey] | string | The name of the foreign key in the source table. Defaults to the name of target + primary key of target |
 | [options.onDelete='SET&nbsp;NULL|CASCADE'] | string | Cascade if this is a n:m, and set null if it is a 1:m |
@@ -193,5 +207,5 @@ user.getProjects().success(function (projects) {
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon May 05 2014 10:40:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
 
