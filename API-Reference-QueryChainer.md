@@ -1,5 +1,4 @@
 
-
 <a name="QueryChainer" />
 
 ### Class QueryChainer
@@ -63,7 +62,7 @@ chainer.runSerially().done(function (err, users, project) {
 
 #### `run()`  -> `EventEmitter` 
 
-Run the query chainer. In reality, this means, wait for all the added emtiters to finish, since the queries began executing as soon as you invoked their methods.
+Run the query chainer. In reality, this means, wait for all the added emitters to finish, since the queries began executing as soon as you invoked their methods.
 
 ======
 
