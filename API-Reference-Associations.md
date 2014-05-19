@@ -79,7 +79,7 @@ Example: `User.hasOne(Profile)`. This will add userId to the profile table.
 
 The following methods are injected on the source:
 
-* get[AS] - for example getProfile()
+* get[AS] - for example getProfile(finder). The finder object is passed to `target.find`.
 * set[AS] - for example setProfile(instance, options). Options are passed to `target.save`
 * create[AS] - for example createProfile(value, options). Builds and saves a new instance of the associated model. Values and options are passed on to `target.create`
 
@@ -109,7 +109,7 @@ Example: `Profile.belongsTo(User)`. This will add userId to the profile table.
 
 The following methods are injected on the source:
 
-* get[AS] - for example getUser()
+* get[AS] - for example getUser(finder). The finder object is passed to `target.find`.
 * set[AS] - for example setUser(instance, options). Options are passed to this.save
 * create[AS] - for example createUser(value, options). Builds and saves a new instance of the associated model. Values and options are passed on to target.create
 
@@ -148,7 +148,7 @@ By default, the name of the join table will be source+target, so in this case pr
 
 The following methods are injected on the source:
 
-* get[AS] - for example getPictures(). 
+* get[AS] - for example getPictures(finder). The finder object is passed to `target.find`.
 * set[AS] - for example setPictures(instances, defaultAttributes|options). Update the associations. All currently associated models that are not in instances will be removed.
 * add[AS] - for example addPicture(instance, defaultAttributes|options). Add another associated object.
 * add[AS] [plural] - for example addPictures([instance1, instance2], defaultAttributes|options). Add some more associated objects.
@@ -198,7 +198,7 @@ user.getProjects().success(function (projects) {
 | [options.hooks=false] | boolean | Set to true to run before-/afterDestroy hooks when an associated model is deleted because of a cascade. For example if `User.hasOne(Profile, {onDelete: 'cascade', hooks:true})`, the before-/afterDestroy hooks for profile will be called when a user is deleted. Otherwise the profile will be deleted without invoking any hooks |
 | [options.through] | Model&#124;string | The name of the table that is used to join source and target in n:m associations. Can also be a sequelize model if you want to define the junction table yourself and add extra attributes to it.  |
 | [options.as] | string | The alias of this model. If you create multiple associations between the same tables, you should provide an alias to be able to distinguish between them. If you provide an alias when creating the assocition, you should provide the same alias when eager loading and when getting assocated models. Defaults to the singularized version of target.name |
-| [options.foreignKey] | string | The name of the foreign key in the source table. Defaults to the name of target + primary key of target |
+| [options.foreignKey] | string | The name of the foreign key in the target table / join table. Defaults to the name of source + primary key of source |
 | [options.onDelete='SET&nbsp;NULL|CASCADE'] | string | Cascade if this is a n:m, and set null if it is a 1:m |
 | [options.onUpdate='CASCADE'] | string |  |
 | [options.constraints=true] | boolean | Should on update and on delete constraints be enabled on the foreign key. |
@@ -207,5 +207,5 @@ user.getProjects().success(function (projects) {
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Mon May 19 2014 15:30:27 GMT+0200 (CEST)_
 
