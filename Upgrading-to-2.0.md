@@ -1,4 +1,4 @@
-#### Promises replaces EventEmitter
+#### [Promises](https://github.com/petkaantonov/bluebird#what-are-promises-and-why-should-i-use-them) replaces EventEmitter
 1.7.0 and Sequelize originally used a custom event emitter to handle the return of results. This is where `done`, `success` and `error` comes from. We have now switched to promises internally and are returning promises from all calls. `done`, etc are deprecated but still supported for the time being.
 
 #### Backwards compatability changes between 2.0 and 1.7
