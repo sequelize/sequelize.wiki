@@ -120,7 +120,6 @@ things, I just want to explain the way I code JavaScript (including Sequelize
 style than me but it would be good to have a consistent way of coding in the whole
 project. Here are my rules of thumb:
 
-- No semi-colons. Where possible I try to avoid semi-colons. Please don't discuss this topic with me. Thanks.
 - Curly braces for single line if blocks. I always add curly braces to if blocks. Same for loops and other places.
 - Spacing. Indentation = 2 spaces. Also I add a lot of spaces where possible. See below.
 - Anonymous functions over names functions. Usually I declare a function and assign it to a variable: `var foo = function() {}`
