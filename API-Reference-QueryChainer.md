@@ -1,5 +1,4 @@
 
-
 <a name="QueryChainer" />
 
 ### Class QueryChainer
@@ -11,7 +10,7 @@ The sequelize query chainer allows you to run several queries, either in paralle
 * [run()](#run)
 * [runSerially([options])](#runSerially)
 
-**Deprecated** The query chainer is deprecated, and due for removal soon. Please use promises instead!
+**Deprecated** The query chainer is deprecated, and due for removal soon. Please use [promises](API-Reference-Promise) instead!
 
 ======
 
