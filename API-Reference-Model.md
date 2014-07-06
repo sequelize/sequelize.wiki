@@ -1,4 +1,5 @@
 
+
 <a name="Model" />
 
 ### Class Model
@@ -10,11 +11,10 @@ A Model represents a table in the database. Sometimes you might also see it refe
 * [Associations](API-Reference-Associations)
 
 ### Members:
-* [sequelize](#sequelize)
 * [sync()](#sync)
 * [drop([options])](#drop)
 * [schema(schema, [options])](#schema)
-* [getTableName()](#getTableName)
+* [getTableName(options)](#getTableName)
 * [scope(options*)](#scope)
 * [findAll([options], [queryOptions])](#findAll)
 * [find([options], [queryOptions])](#find)
@@ -33,14 +33,6 @@ A Model represents a table in the database. Sometimes you might also see it refe
 * [update(attrValueHash, where, [options])](#update)
 * [describe()](#describe)
 * [dataset()](#dataset)
-
-======
-
-<a name="sequelize" />
-
-#### `sequelize`  -> `Sequelize` 
-
-A reference to the sequelize instance
 
 ======
 
@@ -73,7 +65,7 @@ Drop the table represented by this Model
 
 #### `schema(schema, [options])`  -> `this` 
 
-Apply a schema to this model. For postgres, this will actually place the schema in front of the table name - `"schema"."tableName"`, 
+Apply a schema to this model. For postgres, this will actually place the schema in front of the table name - `"schema"."tableName"`,
 while the schema will be prepended to the table name for mysql and sqlite - `'schema.tablename'`.
 
 ##### Params: 
@@ -87,10 +79,15 @@ while the schema will be prepended to the table name for mysql and sqlite - `'sc
 
 <a name="getTableName" />
 
-#### `getTableName()`  -> `String|Object` 
+#### `getTableName(options)`  -> `String|Object` 
 
-Get the tablename of the model, taking schema into account. The method will return The name as a string if the model has no schema, 
+Get the tablename of the model, taking schema into account. The method will return The name as a string if the model has no schema,
 or an object with `tableName`, `schema` and `delimiter` properties.
+
+##### Params: 
+| Name | Type | Description |
+| ---- | ---- | ----------- |
+| options | Object | The hash of options from any query. You can use one model to access tables with matching schemas by overriding `getTableName` and using custom key/values to alter the name of the table. (eg. subscribers_1, subscribers_2) |
 
 ======
 
@@ -125,18 +122,18 @@ Now, since you defined a default scope, every time you do Model.find, the defaul
 ```js
 Model.findAll() // WHERE username = 'dan'
 Model.findAll({ where: { age: { gt: 12 } } }) // WHERE age > 12 AND username = 'dan'
-``` 
+```
 
 To invoke scope functions you can do:
 ```js
-Model.scope({ method: ['complexFunction' 'dan@sequelize.com', 42]}).findAll() 
+Model.scope({ method: ['complexFunction' 'dan@sequelize.com', 42]}).findAll()
 // WHERE email like 'dan@sequelize.com%' AND access_level >= 42
 ```
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| options* | Array&#124;Object&#124;String&#124;null | The scope(s) to apply. Scopes can either be passed as consecutive arguments, or as an array of arguments. To apply simple scopes, pass them as strings. For scope function, pass an object, with a `method` property. The value can either be a string, if the method does not take any arguments, or an array, where the first element is the name of the method, and consecutive elements are arguments to that method. Pass null to remove all scopes, including the default.  |
+| options* | Array&#124;Object&#124;String&#124;null | The scope(s) to apply. Scopes can either be passed as consecutive arguments, or as an array of arguments. To apply simple scopes, pass them as strings. For scope function, pass an object, with a `method` property. The value can either be a string, if the method does not take any arguments, or an array, where the first element is the name of the method, and consecutive elements are arguments to that method. Pass null to remove all scopes, including the default. |
 
 __Returns:__ A reference to the model, with the scope(s) applied. Calling scope again on the returned model will clear the previous scope.
 
@@ -179,12 +176,12 @@ Model.find({
       ne: 5
     }
   }
-}) 
+})
 ```
 ```sql
 WHERE attr1 > 50 AND attr2 <= 45 AND attr3 IN (1,2,3) AND attr4 != 5
 ```
-Possible options are: `gt, gte, lt, lte, ne, between/.., nbetween/notbetween/!.., in, not, like, nlike/notlike` 
+Possible options are: `gt, gte, lt, lte, ne, between/.., nbetween/notbetween/!.., in, not, like, nlike/notlike`
 
 __Queries using OR__
 ```js
@@ -197,7 +194,7 @@ Model.find({
     )
   )
 })
-``` 
+```
 ```sql
 WHERE name = 'a project' AND (id` IN (1,2,3) OR id > 10)
 ```
@@ -212,8 +209,14 @@ See:
 | ---- | ---- | ----------- |
 | [options] | Object | A hash of options to describe the scope of the search |
 | [options.where] | Object | A hash of attributes to describe your search. See above for examples. |
-| [options.attributes] | Array<String> | A list of the attributes (columns) that you want to select |
-| [options.include] | Array<Object&#124;Model> | A list of associations to eagerly load. Supported is either { include: [ Model1, Model2, ...] } or { include: [ { model: Model1, as: 'Alias' } ] }. If your association are set up with an `as` (eg. `X.hasMany(Y, { as: 'Z }`, you need to specify Z in the as attribute when eager loading Y). When using the object form, you can also specify `attributes` to specify what columns to load, `where` to limit the relations, and `include` to load further nested relations |
+| [options.attributes] | Array<String> | A list of the attributes that you want to select. To rename an attribute, you can pass an array, with two elements - the first is the name of the attribute in the DB (or some kind of expression such as `Sequelize.literal`, `Sequelize.fn` and so on), and the second is the name you want the attribute to have in the returned instance |
+| [options.include] | Array<Object&#124;Model> | A list of associations to eagerly load using a left join. Supported is either `{ include: [ Model1, Model2, ...]}` or `{ include: [{ model: Model1, as: 'Alias' }]}`. If your association are set up with an `as` (eg. `X.hasMany(Y, { as: 'Z }`, you need to specify Z in the as attribute when eager loading Y). |
+| [options.include[].model] | Model | The model you want to eagerly load |
+| [options.include[].as] | String | The alias of the relation, in case the model you want to eagerly load is aliassed. |
+| [options.include[].where] | Object | Where clauses to apply to the child models. Note that this converts the eager load to an inner join, unless you explicitly set `required: true` |
+| [options.include[].attributes] | Array<String> | A list of attributes to select from the child model |
+| [options.include[].required] | Boolean | If true, converts to an inner join, which means that the parent model will only be loaded if it has any matching children. True if `include.where` is set, false otherwise. |
+| [options.include[].include] | Array<Object&#124;Model> | Load further nested related models |
 | [options.order] | String&#124;Array&#124;Sequelize.fn | Specifies an ordering. If a string is provided, it will be esacped. Using an array, you can provide several columns / functions to order by. Each element can be further wrapped in a two-element array. The first element is the column / function to order by, the second is the direction. For example: `order: [['name', 'DESC']]`. In this way the column will be escaped, but the direction will not. |
 | [options.limit] | Number |  |
 | [options.offset] | Number |  |
@@ -255,6 +258,7 @@ Run an aggregation method on the specified field
 | aggregateFunction | String | The function to use for aggregation, e.g. sum, max etc. |
 | [options] | Object | Query options. See sequelize.query for full options |
 | [options.dataType] | DataType&#124;String | The type of the result. If `field` is a field in this Model, the default will be the type of that field, otherwise defaults to float. |
+| [options.distinct] | boolean | Applies DISTINCT to the field being aggregated over |
 
 ======
 
@@ -271,6 +275,7 @@ If you provide an `include` option, the number of matching associations will be 
 | ---- | ---- | ----------- |
 | [options] | Object |  |
 | [options.include] | Object | Include options. See `find` for details |
+| [options.distinct] | boolean | Appliy COUNT(DISTINCT(col)) |
 
 ======
 
@@ -291,7 +296,7 @@ Model.findAndCountAll({
 In the above example, `result.rows` will contain rows 13 through 24, while `result.count` will return the total number of rows that matched your query.
 
 See:
-* [Model#findAll for a specification of find and query options ](API-Reference-Model#findAll)
+* [Model#findAll for a specification of find and query options](API-Reference-Model#findAll)
 
 ##### Params: 
 | Name | Type | Description |
@@ -357,7 +362,6 @@ See:
 #### `build(values, [options])`  -> `Instance` 
 
 Builds a new model instance. Values is an object of key value pairs, must be defined but can be empty.
-    
 
 ##### Params: 
 | Name | Type | Description |
@@ -376,7 +380,6 @@ Builds a new model instance. Values is an object of key value pairs, must be def
 #### `create(values, [options])`  -> `Promise<Instance>` 
 
 Builds a new model instance and calls save on it.
-    
 
 See:
 * [Instance#build](API-Reference-Instance#build)
@@ -442,7 +445,7 @@ Create and insert multiple instances in bulk.
 
 The success handler is passed an array of instances, but please notice that these may not completely represent the state of the rows in the DB. This is because MySQL
 and SQLite do not make it easy to obtain back automatically generated IDs and other default values in a way that can be mapped to multiple records.
-To obtain Instances for the newly created values, you will need to query for them again. 
+To obtain Instances for the newly created values, you will need to query for them again.
 
 ##### Params: 
 | Name | Type | Description |
@@ -451,7 +454,8 @@ To obtain Instances for the newly created values, you will need to query for the
 | [options] | Object |  |
 | [options.fields] | Array | Fields to insert (defaults to all fields) |
 | [options.validate=false] | Boolean | Should each row be subject to validation before it is inserted. The whole insert will fail if one row fails validation |
-| [options.hooks=false] | Boolean | Run before / after create hooks for each individual Instance? BulkCreate hooks will still be run. |
+| [options.hooks=true] | Boolean | Run before / after bulk create hooks? |
+| [options.individualHooks=false] | Boolean | Run before / after create hooks for each individual Instance? BulkCreate hooks will still be run if options.hooks is true. |
 | [options.ignoreDuplicates=false] | Boolean | Ignore duplicate values for primary keys? (not supported by postgres) |
 
 ======
@@ -467,7 +471,8 @@ Delete multiple instances
 | ---- | ---- | ----------- |
 | [where] | Object | Options to describe the scope of the search. |
 | [options] | Object |  |
-| [options.hooks] | Boolean | If set to true, destroy will find all records within the where parameter and will execute before-/ after bulkDestroy hooks on each row |
+| [options.hooks=true] | Boolean | Run before / after bulk destroy hooks? |
+| [options.individualHooks=false] | Boolean | If set to true, destroy will find all records within the where parameter and will execute before / after bulkDestroy hooks on each row |
 | [options.limit] | Number | How many rows to delete |
 | [options.truncate] | Boolean | If set to true, dialects that support it will use TRUNCATE instead of DELETE FROM. If a table is truncated the where and limit options are ignored |
 
@@ -488,7 +493,9 @@ Update multiple instances that match the where options.
 | where | Object | Options to describe the scope of the search. Note that these options are not wrapped in a { where: ... } is in find / findAll calls etc. This is probably due to change in 2.0 |
 | [options] | Object |  |
 | [options.validate=true] | Boolean | Should each row be subject to validation before it is inserted. The whole insert will fail if one row fails validation |
-| [options.hooks=false] | Boolean | Run before / after bulkUpdate hooks? |
+| [options.hooks=true] | Boolean | Run before / after bulk update hooks? |
+| [options.individualHooks=false] | Boolean | Run before / after update hooks? |
+| [options.returning=false] | Boolean | Return the affected rows (only for postgres) |
 | [options.limit] | Number | How many rows to update (only for mysql and mariadb) |
 
 ======
@@ -505,7 +512,7 @@ Run a describe query on the table. The result will be return to the listener as 
 
 #### `dataset()`  -> `node-sql` 
 
-A proxy to the node-sql query builder, which allows you to build your query through a chain of method calls. 
+A proxy to the node-sql query builder, which allows you to build your query through a chain of method calls.
 The returned instance already has all the fields property populated with the field of the model.
 
 See:
@@ -517,5 +524,5 @@ __Returns:__ A node-sql instance
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Jul 06 2014 22:21:51 GMT+0200 (CEST)_
 

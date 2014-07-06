@@ -12,7 +12,7 @@ Hooks are function that are called before and after  (bulk-) creation/updating/d
 
 ```js
 // Method 1
-sequelize.define(name, { attributes }, { 
+sequelize.define(name, { attributes }, {
   hooks: {
     beforeBulkCreate: function () {
       // can be a single function
@@ -57,7 +57,7 @@ __Aliases:__ *hook*
 
 #### `beforeValidate(name, fn)` 
 
-A hook that is run before validation 
+A hook that is run before validation
 
 ##### Params: 
 | Name | Type | Description |
@@ -71,7 +71,7 @@ A hook that is run before validation
 
 #### `afterValidate(name, fn)` 
 
-A hook that is run after validation 
+A hook that is run after validation
 
 ##### Params: 
 | Name | Type | Description |
@@ -85,7 +85,7 @@ A hook that is run after validation
 
 #### `beforeCreate(name, fn)` 
 
-A hook that is run before creating a single instance 
+A hook that is run before creating a single instance
 
 ##### Params: 
 | Name | Type | Description |
@@ -99,7 +99,7 @@ A hook that is run before creating a single instance
 
 #### `afterCreate(name, fn)` 
 
-A hook that is run after creating a single instance 
+A hook that is run after creating a single instance
 
 ##### Params: 
 | Name | Type | Description |
@@ -113,7 +113,7 @@ A hook that is run after creating a single instance
 
 #### `beforeDestroy(name, fn)` 
 
-A hook that is run before destroying a single instance  
+A hook that is run before destroying a single instance
 
 ##### Params: 
 | Name | Type | Description |
@@ -145,7 +145,7 @@ __Aliases:__ *afterDelete*
 
 #### `beforeUpdate(name, fn)` 
 
-A hook that is run before updating a single instance 
+A hook that is run before updating a single instance
 
 ##### Params: 
 | Name | Type | Description |
@@ -187,7 +187,7 @@ A hook that is run before creating instances in bulk
 
 #### `afterBulkCreate(name, fn)` 
 
-A hook that is run after creating instances in bulk 
+A hook that is run after creating instances in bulk
 
 ##### Params: 
 | Name | Type | Description |
@@ -201,7 +201,7 @@ A hook that is run after creating instances in bulk
 
 #### `beforeBulkDestroy(name, fn)` 
 
-A hook that is run before destroing instances in bulk 
+A hook that is run before destroing instances in bulk
 
 ##### Params: 
 | Name | Type | Description |
@@ -215,7 +215,7 @@ A hook that is run before destroing instances in bulk
 
 #### `afterBulkDestroy(name, fn)` 
 
-A hook that is run after destroying instances in bulk 
+A hook that is run after destroying instances in bulk
 
 ##### Params: 
 | Name | Type | Description |
@@ -229,7 +229,7 @@ A hook that is run after destroying instances in bulk
 
 #### `beforeBulkUpdate(name, fn)` 
 
-A hook that is run after updating instances in bulk 
+A hook that is run after updating instances in bulk
 
 ##### Params: 
 | Name | Type | Description |
@@ -243,7 +243,7 @@ A hook that is run after updating instances in bulk
 
 #### `afterBulkUpdate(name, fn)` 
 
-A hook that is run after updating instances in bulk 
+A hook that is run after updating instances in bulk
 
 ##### Params: 
 | Name | Type | Description |
@@ -255,5 +255,5 @@ A hook that is run after updating instances in bulk
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Jul 06 2014 22:21:51 GMT+0200 (CEST)_
 

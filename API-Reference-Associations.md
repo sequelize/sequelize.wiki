@@ -33,11 +33,31 @@ User.findAll({
     { model: Picture, as: 'ProfilePicture' }, // load the profile picture. Notice that the spelling must be the exact same as the one in the association
   ]
 })
-``` 
+```
+To get full control over the foreign key column added by sequelize, you can use the `foreignKey` option. It can either be a string, that specifies the name, or and object type definition,
+equivalent to those passed to `sequelize.define`.
 
-When getting associated models, you can limit your query to only load some models. These queries are written in the same way as queries to `find`/`findAll`. To only get pictures in JPG, you can do:
+```js
+User.hasMany(Picture, { foreignKey: 'uid' })
+```
 
-```js 
+The foreign key column in Picture will now be called `uid` instead of the default `userId`.
+
+```js
+User.hasMany(Picture, {
+  foreignKey: {
+    fieldName: 'uid'
+    allowNull: false
+  }
+})
+```
+
+This specifies that the `uid` column can not be null. In most cases this will already be covered by the foreign key costraints, which sequelize creates automatically,
+but can be usefull in case where the foreign keys are disabled, e.g. due to circular references (see `constraints: false` below).
+
+When fetching associated models, you can limit your query to only load some models. These queries are written in the same way as queries to `find`/`findAll`. To only get pictures in JPG, you can do:
+
+```js
 user.getPictures({
   where: {
     format: 'jpg'
@@ -45,23 +65,23 @@ user.getPictures({
 })
 ```
 
-There are several methods to update and add new assoications. Continuing with our example of users and pictures:
+There are several ways to update and add new assoications. Continuing with our example of users and pictures:
 ```js
 user.addPicture(p) // Add a single picture
 user.setPictures([p1, p2]) // Associate user with ONLY these two picture, all other associations will be deleted
-user.addPictures([p1, p2]) // Associate user with these two pictures, but don't touch any current associations 
-``` 
+user.addPictures([p1, p2]) // Associate user with these two pictures, but don't touch any current associations
+```
 
 You don't have to pass in a complete object to the association functions, if your associated model has a single primary key:
 
 ```js
 user.addPicture(req.query.pid) // Here pid is just an integer, representing the primary key of the picture
-``` 
+```
 
 In the example above we have specified that a user belongs to his profile picture. Conceptually, this might not make sense,
 but since we want to add the foreign key to the user model this is the way to do it.
 Note how we also specified `constraints: false` for profile picture. This is because we add a foreign key from
-user to picture (profilePictureId), and from picture to user (userId). If we were to add foreign keys to both, it would 
+user to picture (profilePictureId), and from picture to user (userId). If we were to add foreign keys to both, it would
 create a cyclic dependency, and sequelize would not know which table to create first, since user depends on picture, and picture
 depends on user. These kinds of problems are detected by sequelize before the models are synced to the database, and you will
 get an error along the lines of `Error: Cyclic dependency found. 'users' is dependent of itself`. If you encounter this,
@@ -71,9 +91,9 @@ you should either disable some constraints, or rethink your associations complet
 
 <a name="hasOne" />
 
-#### `hasOne(target, [options])` 
+#### `hasOne` 
 
-Creates an association between this (the source) and the provided target. The foreign key is added on the target. 
+Creates an association between this (the source) and the provided target. The foreign key is added on the target.
 
 Example: `User.hasOne(Profile)`. This will add userId to the profile table.
 
@@ -92,8 +112,8 @@ All methods return a promise
 | [options] | object |  |
 | [options.hooks=false] | boolean | Set to true to run before-/afterDestroy hooks when an associated model is deleted because of a cascade. For example if `User.hasOne(Profile, {onDelete: 'cascade', hooks:true})`, the before-/afterDestroy hooks for profile will be called when a user is deleted. Otherwise the profile will be deleted without invoking any hooks |
 | [options.as] | string | The alias of this model. If you create multiple associations between the same tables, you should provide an alias to be able to distinguish between them. If you provide an alias when creating the assocition, you should provide the same alias when eager loading and when getting assocated models. Defaults to the singularized version of target.name |
-| [options.foreignKey] | string | The name of the foreign key in the target table. Defaults to the name of source + primary key of source |
-| [options.onDelete='SET | string | NULL'] |
+| [options.foreignKey] | string&#124;object | The name of the foreign key in the target table or an object representing the type definition for the foreign column (see `Sequelize.define` for syntax). Defaults to the name of source + primary key of source |
+| [options.onDelete='SET&nbsp;NULL'] | string |  |
 | [options.onUpdate='CASCADE'] | string |  |
 | [options.constraints=true] | boolean | Should on update and on delete constraints be enabled on the foreign key. |
 
@@ -101,9 +121,9 @@ All methods return a promise
 
 <a name="belongsTo" />
 
-#### `belongsTo(target, [options])` 
+#### `belongsTo` 
 
-Creates an association between this (the source) and the provided target. The foreign key is added on the source. 
+Creates an association between this (the source) and the provided target. The foreign key is added on the source.
 
 Example: `Profile.belongsTo(User)`. This will add userId to the profile table.
 
@@ -122,7 +142,7 @@ All methods return a promise
 | [options] | object |  |
 | [options.hooks=false] | boolean | Set to true to run before-/afterDestroy hooks when an associated model is deleted because of a cascade. For example if `User.hasOne(Profile, {onDelete: 'cascade', hooks:true})`, the before-/afterDestroy hooks for profile will be called when a user is deleted. Otherwise the profile will be deleted without invoking any hooks |
 | [options.as] | string | The alias of this model. If you create multiple associations between the same tables, you should provide an alias to be able to distinguish between them. If you provide an alias when creating the assocition, you should provide the same alias when eager loading and when getting assocated models. Defaults to the singularized version of target.name |
-| [options.foreignKey] | string | The name of the foreign key in the source table. Defaults to the name of target + primary key of target |
+| [options.foreignKey] | string&#124;object | The name of the foreign key in the source table or an object representing the type definition for the foreign column (see `Sequelize.define` for syntax). Defaults to the name of target + primary key of target |
 | [options.onDelete='SET&nbsp;NULL'] | string |  |
 | [options.onUpdate='CASCADE'] | string |  |
 | [options.constraints=true] | boolean | Should on update and on delete constraints be enabled on the foreign key. |
@@ -133,7 +153,7 @@ All methods return a promise
 
 #### `hasMany(target, [options])` 
 
-Create an association that is either 1:m or n:m. 
+Create an association that is either 1:m or n:m.
 
 ```js
 // Create a 1:m association between user and project
@@ -152,10 +172,10 @@ The following methods are injected on the source:
 * set[AS] - for example setPictures(instances, defaultAttributes|options). Update the associations. All currently associated models that are not in instances will be removed.
 * add[AS] - for example addPicture(instance, defaultAttributes|options). Add another associated object.
 * add[AS] [plural] - for example addPictures([instance1, instance2], defaultAttributes|options). Add some more associated objects.
-* create[AS] - for example createPicture(values, options). Build and save a new association. 
+* create[AS] - for example createPicture(values, options). Build and save a new association.
 * remove[AS] - for example removePicture(instance). Remove a single association
 * has[AS] - for example hasPicture(instance). Is source associated to this target?
-* has[AS] [plural] - for example hasPictures(instances). Is source associated to all these targets? 
+* has[AS] [plural] - for example hasPictures(instances). Is source associated to all these targets?
 
 All methods return a promise
 
@@ -196,9 +216,9 @@ user.getProjects().success(function (projects) {
 | target | Model |  |
 | [options] | object |  |
 | [options.hooks=false] | boolean | Set to true to run before-/afterDestroy hooks when an associated model is deleted because of a cascade. For example if `User.hasOne(Profile, {onDelete: 'cascade', hooks:true})`, the before-/afterDestroy hooks for profile will be called when a user is deleted. Otherwise the profile will be deleted without invoking any hooks |
-| [options.through] | Model&#124;string | The name of the table that is used to join source and target in n:m associations. Can also be a sequelize model if you want to define the junction table yourself and add extra attributes to it.  |
+| [options.through] | Model&#124;string | The name of the table that is used to join source and target in n:m associations. Can also be a sequelize model if you want to define the junction table yourself and add extra attributes to it. |
 | [options.as] | string | The alias of this model. If you create multiple associations between the same tables, you should provide an alias to be able to distinguish between them. If you provide an alias when creating the assocition, you should provide the same alias when eager loading and when getting assocated models. Defaults to the singularized version of target.name |
-| [options.foreignKey] | string | The name of the foreign key in the target table / join table. Defaults to the name of source + primary key of source |
+| [options.foreignKey] | string&#124;object | The name of the foreign key in the target table / join table or an object representing the type definition for the foreign column (see `Sequelize.define` for syntax). Defaults to the name of source + primary key of source |
 | [options.onDelete='SET&nbsp;NULL|CASCADE'] | string | Cascade if this is a n:m, and set null if it is a 1:m |
 | [options.onUpdate='CASCADE'] | string |  |
 | [options.constraints=true] | boolean | Should on update and on delete constraints be enabled on the foreign key. |
@@ -207,5 +227,5 @@ user.getProjects().success(function (projects) {
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Mon May 19 2014 15:30:27 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Jul 06 2014 22:21:51 GMT+0200 (CEST)_
 

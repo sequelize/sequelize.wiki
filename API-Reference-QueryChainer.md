@@ -1,4 +1,5 @@
 
+
 <a name="QueryChainer" />
 
 ### Class QueryChainer
@@ -16,16 +17,16 @@ The sequelize query chainer allows you to run several queries, either in paralle
 
 #### `add(emitterOrKlass, [method], [params], [options])`  -> `this` 
 
-Add an query to the chainer. This can be done in two ways - either by invoking the method like you would normally, and then adding the returned emitter to the chainer, or by passing the 
+Add an query to the chainer. This can be done in two ways - either by invoking the method like you would normally, and then adding the returned emitter to the chainer, or by passing the
 class that you want to call a method on, the name of the method, and its parameters to the chainer. The second form might sound a bit cumbersome, but it is used when you want to run
-queries in serial. 
+queries in serial.
 
-*Method 1:* 
+*Method 1:*
 ```js
 chainer.add(User.findAll({
   where: {
     admin: true
-  }, 
+  },
   limit: 3
 }))
 chainer.add(Project.findAll())
@@ -34,7 +35,7 @@ chainer.run().done(function (err, users, project) {
 })
 ```
 
-*Method 2:* 
+*Method 2:*
 ```js
 chainer.add(User, 'findAll', {
   where: {
@@ -62,7 +63,7 @@ chainer.runSerially().done(function (err, users, project) {
 
 #### `run()`  -> `EventEmitter` 
 
-Run the query chainer. In reality, this means, wait for all the added emitters to finish, since the queries began executing as soon as you invoked their methods.
+Run the query chainer. In reality, this means, wait for all the added emtiters to finish, since the queries began executing as soon as you invoked their methods.
 
 ======
 
@@ -82,5 +83,5 @@ Run the chainer serially, so that each query waits for the previous one to finis
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Jul 06 2014 22:21:51 GMT+0200 (CEST)_
 

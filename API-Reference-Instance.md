@@ -7,7 +7,7 @@
 This class represents an single instance, a database row. You might see it referred to as both Instance and instance. You should not
 instantiate the Instance class directly, instead you access it using the finder and creation methods on the model.
 
-Instance instances operate with the concept of a `dataValues` property, which stores the actual values represented by the instance. 
+Instance instances operate with the concept of a `dataValues` property, which stores the actual values represented by the instance.
 By default, the values from dataValues can also be accessed directly from the Instance, that is:
 ```js
 instance.field
@@ -16,7 +16,7 @@ instance.get('field')
 // is the same as
 instance.getDataValue('field')
 ```
-However, if getters and/or setters are defined for `field` they will be invoked, instead of returning the value from `dataValues`.  
+However, if getters and/or setters are defined for `field` they will be invoked, instead of returning the value from `dataValues`.
 Accessing properties directly or using `get` is preferred for regular use, `getDataValue` should only be used for custom getters.
 
 ### Members:
@@ -113,7 +113,7 @@ See:
 
 #### `primaryKeyValues`  -> `Object` 
 
-Get the values of the primary keys of this instance. 
+Get the values of the primary keys of this instance.
 
 ======
 
@@ -165,7 +165,7 @@ If key is given and a field or virtual getter is present for the key it will cal
 
 Set is used to update values on the instance (the sequelize representation of the instance that is, remember that nothing will be persisted before you actually call `save`).
 In its most basic form `set` will update a value stored in the underlying `dataValues` object. However, if a custom setter function is defined for the key, that function
-will be called instead. To bypass the setter, you can pass `raw: true` in the options object. 
+will be called instead. To bypass the setter, you can pass `raw: true` in the options object.
 
 If set is called with an object, it will loop over the object, and call set recursively for each key, value pair. If you set raw to true, the underlying dataValues will either be
 set directly to the object passed, or used to extend dataValues, if dataValues already contain values.
@@ -208,7 +208,7 @@ If changed is called without an argument, it will return an array of keys that h
 
 <a name="previous" />
 
-#### `previous(key)`  -> `Boolean` 
+#### `previous(key)`  -> `any` 
 
 Returns the previous value for key from `_previousDataValues`.
 
@@ -225,7 +225,7 @@ Returns the previous value for key from `_previousDataValues`.
 
 Validate this instance, and if the validation passes, persist it to the database.
 
-On success, the callback will be called with this instance. On validation error, the callback will be called with an instance of `Sequelize.ValidationError`. 
+On success, the callback will be called with this instance. On validation error, the callback will be called with an instance of `Sequelize.ValidationError`.
 This error will have a property for each of the fields for which validation failed, with the error message for that field.
 
 ##### Params: 
@@ -234,7 +234,7 @@ This error will have a property for each of the fields for which validation fail
 | [fields] | Array | An optional array of strings, representing database columns. If fields is provided, only those columns will be validation and saved. |
 | [options] | Object |  |
 | [options.fields] | Object | An alternative way of setting which fields should be persisted |
-| [options.silent=false] | Boolean | If true, the updatedAt timestamp will not be updated.  |
+| [options.silent=false] | Boolean | If true, the updatedAt timestamp will not be updated. |
 | [options.transaction] | Transaction |  |
 
 ======
@@ -298,7 +298,7 @@ See:
 
 #### `destroy([options={}])`  -> `Promise<undefined>` 
 
-Destroy the row corresponding to this instance. Depending on your setting for paranoid, the row will either be completely deleted, or have its deletedAt timestamp set to the current time. 
+Destroy the row corresponding to this instance. Depending on your setting for paranoid, the row will either be completely deleted, or have its deletedAt timestamp set to the current time.
 
 ##### Params: 
 | Name | Type | Description |
@@ -312,8 +312,8 @@ Destroy the row corresponding to this instance. Depending on your setting for pa
 
 #### `increment(fields, [options])`  -> `Promise` 
 
-Increment the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the Instance. The increment is done using a 
-```sql 
+Increment the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the Instance. The increment is done using a
+```sql
 SET column = column + X
 ```
 query. To get the correct value after an increment into the Instance you should do a reload.
@@ -321,9 +321,9 @@ query. To get the correct value after an increment into the Instance you should 
 ```js
 instance.increment('number') // increment number by 1
 instance.increment(['number', 'count'], { by: 2 }) // increment number and count by 2
-instance.increment({ answer: 42, tries: 1}, { by: 2 }) // increment answer by 42, and tries by 1. 
+instance.increment({ answer: 42, tries: 1}, { by: 2 }) // increment answer by 42, and tries by 1.
                                                        // `by` is ignored, since each column has its own value
-``` 
+```
 
 See:
 * [Instance#reload](API-Reference-Instance#reload)
@@ -342,8 +342,8 @@ See:
 
 #### `decrement(fields, [options])`  -> `Promise` 
 
-Decrement the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the Instance. The decrement is done using a 
-```sql 
+Decrement the value of one or more columns. This is done in the database, which means it does not use the values currently stored on the Instance. The decrement is done using a
+```sql
 SET column = column - X
 ```
 query. To get the correct value after an decrement into the Instance you should do a reload.
@@ -351,9 +351,9 @@ query. To get the correct value after an decrement into the Instance you should 
 ```js
 instance.decrement('number') // decrement number by 1
 instance.decrement(['number', 'count'], { by: 2 }) // decrement number and count by 2
-instance.decrement({ answer: 42, tries: 1}, { by: 2 }) // decrement answer by 42, and tries by 1. 
+instance.decrement({ answer: 42, tries: 1}, { by: 2 }) // decrement answer by 42, and tries by 1.
                                                        // `by` is ignored, since each column has its own value
-``` 
+```
 
 See:
 * [Instance#reload](API-Reference-Instance#reload)
@@ -407,5 +407,5 @@ See:
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Jul 06 2014 22:24:53 GMT+0200 (CEST)_
 

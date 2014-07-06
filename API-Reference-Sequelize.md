@@ -25,9 +25,9 @@ In addition to sequelize, the connection library for the dialect you want to use
 * [getDialect()](#getDialect)
 * [getQueryInterface()](#getQueryInterface)
 * [getMigrator([options={}], [force=false])](#getMigrator)
-* [define(daoName, attributes, [options])](#define)
-* [model(daoName)](#model)
-* [isDefined(daoName)](#isDefined)
+* [define(modelName, attributes, [options])](#define)
+* [model(modelName)](#model)
+* [isDefined(modelName)](#isDefined)
 * [import(path)](#import)
 * [query(sql, [callee], [options={}], [replacements])](#query)
 * [createSchema(schema)](#createSchema)
@@ -44,7 +44,7 @@ In addition to sequelize, the connection library for the dialect you want to use
 * [and(args)](#and)
 * [or(args)](#or)
 * [where(attr, condition)](#where)
-* [transaction([options={}], callback)](#transaction)
+* [transaction([options={}])](#transaction)
 
 ======
 
@@ -82,6 +82,7 @@ var sequelize = new Sequelize('mysql://localhost:3306/database', {})
 | [options={}] | Object | An object with options. |
 | [options.dialect='mysql'] | String | The dialect you of the database you are connecting to. One of mysql, postgres, sqlite and mariadb |
 | [options.dialectModulePath=null] | String | If specified, load the dialect library from this path. For example, if you want to use pg.js instead of pg when connecting to a pg database, you should specify 'pg.js' here |
+| [options.storage] | String | Only used by sqlite. Defaults to ':memory:' |
 | [options.host='localhost'] | String | The host of the relational database. |
 | [options.port=] | Integer | The port of the relational database. |
 | [options.protocol='tcp'] | String | The protocol of the relational database. |
@@ -112,7 +113,7 @@ Instantiate sequlize with an URI
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| uri | String | A full database URI  |
+| uri | String | A full database URI |
 | [options={}] | object | See above for possible options |
 
 ======
@@ -230,7 +231,7 @@ __Returns:__ An instance of Migrator.
 
 <a name="define" />
 
-#### `define(daoName, attributes, [options])`  -> `Model` 
+#### `define(modelName, attributes, [options])`  -> `Model` 
 
 Define a new model, representing a table in the DB.
 
@@ -275,7 +276,7 @@ See:
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| daoName | String | The name of the model. The model will be stored in `sequelize.models` under this name |
+| modelName | String | The name of the model. The model will be stored in `sequelize.models` under this name |
 | attributes | Object | An object, where each attribute is a column of the table. Each column can be either a DataType, a string or a type-description object, with the properties described below: |
 | attributes.column | String&#124;DataType&#124;Object | The description of a database column |
 | attributes.column.type | String&#124;DataType | A string or a data type |
@@ -302,10 +303,11 @@ See:
 | [options.underscored=false] | Boolean | Converts all camelCased columns to underscored if true |
 | [options.underscoredAll=false] | Boolean | Converts camelCased model names to underscored tablenames if true |
 | [options.freezeTableName=false] | Boolean | If freezeTableName is true, sequelize will not try to alter the DAO name to get the table name. Otherwise, the dao name will be pluralized |
+| [options.freezeAssociations=false] | Boolean | If freezeAssociations is true, sequelize will not try to alter the DAO name to get the table name of the associated tables. Otherwise, the dao name will be pluralized |
 | [options.createdAt] | String&#124;Boolean | Override the name of the createdAt column if a string is provided, or disable it if false. Timestamps must be true |
 | [options.updatedAt] | String&#124;Boolean | Override the name of the updatedAt column if a string is provided, or disable it if false. Timestamps must be true |
 | [options.deletedAt] | String&#124;Boolean | Override the name of the deletedAt column if a string is provided, or disable it if false. Timestamps must be true |
-| [options.tableName] | String | Defaults to pluralized DAO name, unless freezeTableName is true, in which case it uses DAO name verbatim |
+| [options.tableName] | String | Defaults to pluralized model name, unless freezeTableName is true, in which case it uses model name verbatim |
 | [options.getterMethods] | Object | Provide getter functions that work like those defined per column. If you provide a getter method with the same name as a column, it will be used to access the value of that column. If you provide a name that does not match a column, this function will act as a virtual getter, that can fetch multiple other values |
 | [options.setterMethods] | Object | Provide setter functions that work like those defined per column. If you provide a setter method with the same name as a column, it will be used to update the value of that column. If you provide a name that does not match a column, this function will act as a virtual setter, that can act on and set other values, but will not be persisted |
 | [options.instanceMethods] | Object | Provide functions that are added to each instance (DAO) |
@@ -322,27 +324,27 @@ See:
 
 <a name="model" />
 
-#### `model(daoName)`  -> `Model` 
+#### `model(modelName)`  -> `Model` 
 
 Fetch a DAO factory which is already defined
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| daoName | String | The name of a model defined with Sequelize.define |
+| modelName | String | The name of a model defined with Sequelize.define |
 
 ======
 
 <a name="isDefined" />
 
-#### `isDefined(daoName)`  -> `Boolean` 
+#### `isDefined(modelName)`  -> `Boolean` 
 
 Checks whether a model with the given name is defined
 
 ##### Params: 
 | Name | Type | Description |
 | ---- | ---- | ----------- |
-| daoName | String | The name of a model defined with Sequelize.define |
+| modelName | String | The name of a model defined with Sequelize.define |
 
 ======
 
@@ -350,7 +352,7 @@ Checks whether a model with the given name is defined
 
 #### `import(path)`  -> `Model` 
 
-Imports a model defined in another file 
+Imports a model defined in another file
 
 Imported models are cached, so multiple calls to import with the same path will not load the file multiple times
 
@@ -365,9 +367,9 @@ See https://github.com/sequelize/sequelize/blob/master/examples/using-multiple-m
 
 <a name="query" />
 
-#### `query(sql, [callee], [options={}], [replacements])`  -> `EventEmitter` 
+#### `query(sql, [callee], [options={}], [replacements])`  -> `Promise` 
 
-Execute a query on the DB, with the posibility to bypass all the sequelize goodness. 
+Execute a query on the DB, with the posibility to bypass all the sequelize goodness.
 
 If you do not provide other arguments than the SQL, raw will be assumed to the true, and sequelize will not try to do any formatting to the results of the query.
 
@@ -389,9 +391,15 @@ See:
 
 <a name="createSchema" />
 
-#### `createSchema(schema)`  -> `EventEmitter` 
+#### `createSchema(schema)`  -> `Promise` 
 
-Create a new database schema
+Create a new database schema.
+
+Note,that this is a schema in the [postgres sense of the word](http://www.postgresql.org/docs/9.1/static/ddl-schemas.html),
+not a database table. In mysql and sqlite, this command will do nothing.
+
+See:
+* [Model#schema](API-Reference-Model#schema)
 
 ##### Params: 
 | Name | Type | Description |
@@ -402,17 +410,23 @@ Create a new database schema
 
 <a name="showAllSchemas" />
 
-#### `showAllSchemas()`  -> `EventEmitter` 
+#### `showAllSchemas()`  -> `Promise` 
 
 Show all defined schemas
+
+Note,that this is a schema in the [postgres sense of the word](http://www.postgresql.org/docs/9.1/static/ddl-schemas.html),
+not a database table. In mysql and sqlite, this will show all tables.
 
 ======
 
 <a name="dropSchema" />
 
-#### `dropSchema(schema)`  -> `EventEmitter` 
+#### `dropSchema(schema)`  -> `Promise` 
 
 Drop a single schema
+
+Note,that this is a schema in the [postgres sense of the word](http://www.postgresql.org/docs/9.1/static/ddl-schemas.html),
+not a database table. In mysql and sqlite, this drop a table matching the schema name
 
 ##### Params: 
 | Name | Type | Description |
@@ -423,17 +437,20 @@ Drop a single schema
 
 <a name="dropAllSchemas" />
 
-#### `dropAllSchemas()`  -> `EventEmitter` 
+#### `dropAllSchemas()`  -> `Promise` 
 
 Drop all schemas
+
+Note,that this is a schema in the [postgres sense of the word](http://www.postgresql.org/docs/9.1/static/ddl-schemas.html),
+not a database table. In mysql and sqlite, this is the equivalent of drop all tables.
 
 ======
 
 <a name="sync" />
 
-#### `sync([options={}])`  -> `EventEmitter` 
+#### `sync([options={}])`  -> `Promise` 
 
-Sync all defined DAOs to the DB. 
+Sync all defined DAOs to the DB.
 
 ##### Params: 
 | Name | Type | Description |
@@ -447,12 +464,12 @@ Sync all defined DAOs to the DB.
 
 <a name="drop" />
 
-#### `drop(options)`  -> `EventEmitter` 
+#### `drop(options)`  -> `Promise` 
 
 Drop all tables defined through this sequelize instance. This is done by calling Model.drop on each model
 
 See:
-* [DAO#drop for options](API-Reference-DAO#drop)
+* [Model#drop for options](API-Reference-Model#drop)
 
 ##### Params: 
 | Name | Type | Description |
@@ -463,7 +480,7 @@ See:
 
 <a name="authenticate" />
 
-#### `authenticate()`  -> `EventEmitter` 
+#### `authenticate()`  -> `Promise` 
 
 Test the connection by trying to authenticate
 
@@ -523,7 +540,7 @@ __Since:__ *v2.0.0-dev3*
 
 #### `cast(val, type)`  -> `Sequelize.cast` 
 
-Creates a object representing a call to the cast function. 
+Creates a object representing a call to the cast function.
 
 ##### Params: 
 | Name | Type | Description |
@@ -556,7 +573,7 @@ __Since:__ *v2.0.0-dev3*
 
 #### `and(args)`  -> `Sequelize.and` 
 
-An AND query 
+An AND query
 
 See:
 * [Model#find](API-Reference-Model#find)
@@ -574,7 +591,7 @@ __Since:__ *v2.0.0-dev3*
 
 #### `or(args)`  -> `Sequelize.or` 
 
-An OR query 
+An OR query
 
 See:
 * [Model#find](API-Reference-Model#find)
@@ -611,26 +628,22 @@ __Since:__ *v2.0.0-dev3*
 
 <a name="transaction" />
 
-#### `transaction([options={}], callback)`  -> `Transaction` 
+#### `transaction([options={}])`  -> `Promise` 
 
 Start a transaction. When using transactions, you should pass the transaction in the options argument in order for the query to happen under that transaction
 
 ```js
-sequelize.transaction(function(t) {
-  User.find(..., { transaction: t}).success(function (user) {
-    user.updateAttributes(..., { transaction: t}).success(function () {
-      t.commit()
-    })
+sequelize.transaction().then(function (t) {
+  return User.find(..., { transaction: t}).then(function (user) {
+    return user.updateAttributes(..., { transaction: t});
   })
-  
-  // the commit / rollback will emit events which can be observed via:
-  t.done(function() { 
-  })
+  .then(t.commit.bind(t))
+  .catch(t.rollback.bind(t));
 })
 ```
 
 See:
-* [Transaction ](API-Reference-Transaction)
+* [Transaction](API-Reference-Transaction)
 
 ##### Params: 
 | Name | Type | Description |
@@ -638,11 +651,10 @@ See:
 | [options={}] | Object |  |
 | [options.autocommit=true] | Boolean |  |
 | [options.isolationLevel='REPEATABLE | String | READ'] See `Sequelize.Transaction.ISOLATION_LEVELS` for possible options |
-| callback | Function | Called when the transaction has been set up and is ready for use. If the callback takes two arguments it will be called with err, transaction, otherwise it will be called with transaction. |
 
 ======
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Fri May 16 2014 16:09:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Jul 06 2014 22:27:56 GMT+0200 (CEST)_
 
