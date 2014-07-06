@@ -102,6 +102,7 @@ __Note:__ This page serves as a reference. To learn step-by-step on how to use S
   - [sql(onSQL)](API-Reference-Promise#sql)
   - [proxy(promise, [options])](#proxy)
 - [Hooks](API-Reference-Hooks)
+- [Data Types](API-Reference-DataTypes)
 - [Associations](API-Reference-Associations)
 - [QueryChainer](API-Reference-QueryChainer)
   - [add(emitterOrKlass, [method], [params], [options])](API-Reference-QueryChainer#add)

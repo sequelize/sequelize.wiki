@@ -47,6 +47,8 @@ Model.find(...).then(function (dao) {
 * [spread(onFulfilled, onRejected)](#spread)
 * [catch(onRejected)](#catch)
 
+**Deprecated** The query chainer is deprecated, and due for removal soon. Please use [promises](API-Reference-Promise) instead!
+
 ======
 
 <a name="CustomEventEmitter" />
