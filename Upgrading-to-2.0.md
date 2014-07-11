@@ -69,7 +69,7 @@ User.find({ include: [Task]}).then(function (user) {
 ```
 
 #### How do i mitigate this?
-There are a couple of options. By far the easiest would by to change the name of all your models and relations to lower case - that will keep all the names the same. 
+There are a couple of options. By far the easiest would by to change the name of all your models and relations to lower case - that will keep all the names the same. If, for some reason you don't want to change the name of your models or associations, you will have to go through all the places in your app where the model is used in eager loading and make sure that the name is correct.
 
 ### Backwards compatability changes between 2.0 and 1.7
 - Sequelize now returns promises instead of its custom event emitter from most calls. This affects methods that return multiple values (like `findOrCreate` or `findOrInitialize`). If your current callbacks do not accept the 2nd success parameter you might be seeing an array as the first param. Either use `.spread()` for these methods or add another argument to your callback: `.success(instance)` -> `.success(instance, created)`.
