@@ -1,11 +1,75 @@
 ### [Promises](https://github.com/petkaantonov/bluebird#what-are-promises-and-why-should-i-use-them) replaces EventEmitter
 1.7.0 and Sequelize originally used a custom event emitter to handle the return of results. This is where `done`, `success` and `error` comes from. We have now switched to promises internally and are returning promises from all calls. `done`, etc are deprecated but still supported for the time being.
 
-##### Methods returning multiple arguments
+#### Methods returning multiple arguments
 Since we have switched to promises you will need to use `.spread()` for methods that return multiple argument, this includes, but is not limited to: `findOrCreate`, `findOrInitialize`, `update`
 
 ### [inflection](https://github.com/dreamerslab/node.inflection) replaces lingo, and changes to naming conventions
-Lingo has been abbandoned for the last ½ year, and in addition there have been several long-standing bugs about weird pluralization. As a result, we are replacing it with the more popular and well maintained node.inflection library. In addition, we are also providing users a way to override the way model names are pluralized and singularized
+Lingo has been abbandoned for the last ½ year, and in addition there have been several long-standing bugs about weird pluralization. As a result, we are replacing it with the more popular and well maintained node.inflection library. In addition, we are also providing users a way to override the way model names are pluralized and singularized.
+
+We are also changing how model names are aliasses are used in associations, making them more verbatim and, hopefully, more predictable. From now on, sequelize will only change the capitialiation of your model names in one case, and that is when creating association functions (such as `getTasks`, `addTask` etc.). We have chosen to keep this capitalization to make function names consistent with the camelcase function names used in the rest of the project.
+
+In all other cases, the model name will not be changed.
+
+##### Examples, comments show the difference between 1.7 and 2.0 behaviour:
+```js
+var User = sequelize.define('User', {}), Task = sequelize.define('Task', {});
+
+User.hasMany(Task);
+Task.belongsTo(User);
+
+User.find().then(function (user) {
+  user.getTasks() // no change
+});
+User.find({ include: [Task]}).then(function (user) {
+  user.Tasks // first letter now upper cased
+});
+```
+
+```js
+var User = sequelize.define('user', {}), Task = sequelize.define('task', {});
+
+User.hasMany(Task);
+Task.belongsTo(User);
+
+User.find().then(function (user) {
+  user.getTasks() // no change
+});
+User.find({ include: [Task]}).then(function (user) {
+  user.tasks // no change
+});
+```
+
+```js
+var User = sequelize.define('user', {}), Task = sequelize.define('task', {});
+
+User.hasMany(Task, {as: 'PROJECTS'});
+Task.belongsTo(User);
+
+User.find().then(function (user) {
+  user.getPROJECTS() // no change
+});
+User.find({ include: [Task]}).then(function (user) {
+  user.PROJECTS // first letter is no longer lower cased
+});
+```
+
+```js
+var User = sequelize.define('user', {}), Task = sequelize.define('task', {});
+
+User.hasMany(Task, {as: 'my_tasks'});
+Task.belongsTo(User);
+
+User.find().then(function (user) {
+  user.getMy_tasks() // only first letter upper cased, underscoreds no longer changed to camel case
+});
+User.find({ include: [Task]}).then(function (user) {
+  user.my_tasks // no change
+});
+```
+
+#### How do i mitigate this?
+There are a couple of options. By far the easiest would by to change the name of all your models and relations to lower case - that will keep all the names the same. 
 
 ### Backwards compatability changes between 2.0 and 1.7
 - Sequelize now returns promises instead of its custom event emitter from most calls. This affects methods that return multiple values (like `findOrCreate` or `findOrInitialize`). If your current callbacks do not accept the 2nd success parameter you might be seeing an array as the first param. Either use `.spread()` for these methods or add another argument to your callback: `.success(instance)` -> `.success(instance, created)`.
