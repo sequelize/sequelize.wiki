@@ -1,5 +1,4 @@
 
-
 <a name="Sequelize" />
 
 ### Class Sequelize
@@ -382,7 +381,8 @@ See:
 | sql | String |  |
 | [callee] | Model | If callee is provided, the selected data will be used to build an instance of the DAO represented by the factory. Equivalent to calling Model.build with the values provided by the query. |
 | [options={}] | Object | Query options. |
-| [options.raw] | Boolean | If true, sequelize will not try to format the results of the query, or build an instance of a model from the result |
+| [options.raw] | Boolean | If true, sequelize will not build an instance of a model from the result |
+| [options.nest] | Boolean | To be used in conjunction with raw, if true, sequelize will format the dot notation to nested objects |
 | [options.transaction=null] | Transaction | The transaction that the query should be executed under |
 | [options.type='SELECT'] | [String] | The type of query you are executing. The query type affects how results are formatted before they are passed back. If no type is provided sequelize will try to guess the right type based on the sql, and fall back to SELECT. The type is a string, but `Sequelize.QueryTypes` is provided is convenience shortcuts. Current options are SELECT, BULKUPDATE and BULKDELETE |
 | [replacements] | Object&#124;Array | Either an object of named parameter replacements in the format `:param` or an array of unnamed replacements to replace `?` in your SQL. |
@@ -657,4 +657,3 @@ See:
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
 _This documentation was automagically created on Sun Jul 06 2014 22:27:56 GMT+0200 (CEST)_
-
