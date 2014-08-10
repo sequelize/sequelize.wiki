@@ -221,7 +221,7 @@ Returns the previous value for key from `_previousDataValues`.
 
 <a name="save" />
 
-#### `save([fields], [options])`  -> `Promise<this>` 
+#### `save([fields], [options])`  -> `Promise<this|Errors.ValidationError>` 
 
 Validate this instance, and if the validation passes, persist it to the database.
 
@@ -259,14 +259,14 @@ See:
 
 <a name="validate" />
 
-#### `validate([options])`  -> `Promise<undefined|Error` 
+#### `validate([options])`  -> `Promise<undefined|Errors.ValidationError` 
 
 Validate the attribute of this instance according to validation rules set in the model definition.
 
 Emits null if and only if validation successful; otherwise an Error instance containing { field name : [error msgs] } entries.
 
 See:
-* [InstanceValidator](API-Reference-InstanceValidator)
+* [InstanceValidator ](API-Reference-InstanceValidator)
 
 ##### Params: 
 | Name | Type | Description |
@@ -290,7 +290,7 @@ See:
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | updates | Object | See `setAttributes` |
-| options | Object | See `save` |
+| options | Object | See `save`  |
 
 ======
 
@@ -304,7 +304,7 @@ Destroy the row corresponding to this instance. Depending on your setting for pa
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | [options={}] | Object |  |
-| [options.force=false] | Boolean | If set to true, paranoid models will actually be deleted |
+| [options.force=false] | Boolean | If set to true, paranoid models will actually be deleted  |
 
 ======
 
@@ -407,5 +407,5 @@ See:
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Sun Jul 06 2014 22:24:53 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Aug 10 2014 22:52:22 GMT+0200 (CEST)_
 

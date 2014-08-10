@@ -210,9 +210,10 @@ See:
 | [options] | Object | A hash of options to describe the scope of the search |
 | [options.where] | Object | A hash of attributes to describe your search. See above for examples. |
 | [options.attributes] | Array<String> | A list of the attributes that you want to select. To rename an attribute, you can pass an array, with two elements - the first is the name of the attribute in the DB (or some kind of expression such as `Sequelize.literal`, `Sequelize.fn` and so on), and the second is the name you want the attribute to have in the returned instance |
+| [options.paranoid=true] | Boolean | If false, will include columns which have a non-null deletedAt column. |
 | [options.include] | Array<Object&#124;Model> | A list of associations to eagerly load using a left join. Supported is either `{ include: [ Model1, Model2, ...]}` or `{ include: [{ model: Model1, as: 'Alias' }]}`. If your association are set up with an `as` (eg. `X.hasMany(Y, { as: 'Z }`, you need to specify Z in the as attribute when eager loading Y). |
 | [options.include[].model] | Model | The model you want to eagerly load |
-| [options.include[].as] | String | The alias of the relation, in case the model you want to eagerly load is aliassed. |
+| [options.include[].as] | String | The alias of the relation, in case the model you want to eagerly load is aliassed. For `hasOne` / `belongsTo`, this should be the singular name, and for `hasMany`, it should be the plural |
 | [options.include[].where] | Object | Where clauses to apply to the child models. Note that this converts the eager load to an inner join, unless you explicitly set `required: true` |
 | [options.include[].attributes] | Array<String> | A list of attributes to select from the child model |
 | [options.include[].required] | Boolean | If true, converts to an inner join, which means that the parent model will only be loaded if it has any matching children. True if `include.where` is set, false otherwise. |
@@ -222,7 +223,7 @@ See:
 | [options.offset] | Number |  |
 | [queryOptions] | Object | Set the query options, e.g. raw, specifying that you want raw data instead of built Instances. See sequelize.query for options |
 | [queryOptions.transaction] | Transaction |  |
-| [queryOptions.lock] | String | Lock the selected rows in either share or update mode. Possible options are transaction.LOCK.UPDATE and transaction.LOCK.SHARE. See [transaction.LOCK for an example](https://github.com/sequelize/sequelize/wiki/API-Reference-Transaction#LOCK) |
+| [queryOptions.lock] | String | Lock the selected rows in either share or update mode. Possible options are transaction.LOCK.UPDATE and transaction.LOCK.SHARE. See [transaction.LOCK for an example](https://github.com/sequelize/sequelize/wiki/API-Reference-Transaction#LOCK)  |
 
 __Aliases:__ *all*
 
@@ -258,7 +259,7 @@ Run an aggregation method on the specified field
 | aggregateFunction | String | The function to use for aggregation, e.g. sum, max etc. |
 | [options] | Object | Query options. See sequelize.query for full options |
 | [options.dataType] | DataType&#124;String | The type of the result. If `field` is a field in this Model, the default will be the type of that field, otherwise defaults to float. |
-| [options.distinct] | boolean | Applies DISTINCT to the field being aggregated over |
+| [options.distinct] | boolean | Applies DISTINCT to the field being aggregated over  |
 
 ======
 
@@ -275,7 +276,7 @@ If you provide an `include` option, the number of matching associations will be 
 | ---- | ---- | ----------- |
 | [options] | Object |  |
 | [options.include] | Object | Include options. See `find` for details |
-| [options.distinct] | boolean | Appliy COUNT(DISTINCT(col)) |
+| [options.distinct] | boolean | Appliy COUNT(DISTINCT(col))  |
 
 ======
 
@@ -302,7 +303,7 @@ See:
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | [findOptions] | Object | See findAll |
-| [queryOptions] | Object | See Sequelize.query |
+| [queryOptions] | Object | See Sequelize.query  |
 
 ======
 
@@ -313,7 +314,7 @@ See:
 Find the maximum value of field
 
 See:
-* [Model#aggregate for options](API-Reference-Model#aggregate)
+* [Model#aggregate for options ](API-Reference-Model#aggregate)
 
 ##### Params: 
 | Name | Type | Description |
@@ -330,7 +331,7 @@ See:
 Find the minimum value of field
 
 See:
-* [Model#aggregate for options](API-Reference-Model#aggregate)
+* [Model#aggregate for options ](API-Reference-Model#aggregate)
 
 ##### Params: 
 | Name | Type | Description |
@@ -347,7 +348,7 @@ See:
 Find the sum of field
 
 See:
-* [Model#aggregate for options](API-Reference-Model#aggregate)
+* [Model#aggregate for options ](API-Reference-Model#aggregate)
 
 ##### Params: 
 | Name | Type | Description |
@@ -371,7 +372,7 @@ Builds a new model instance. Values is an object of key value pairs, must be def
 | [options.raw=false] | Boolean | If set to true, values will ignore field and virtual setters. |
 | [options.isNewRecord=true] | Boolean |  |
 | [options.isDirty=true] | Boolean |  |
-| [options.include] | Array | an array of include options - Used to build prefetched/included model instances. See `set` |
+| [options.include] | Array | an array of include options - Used to build prefetched/included model instances. See `set`  |
 
 ======
 
@@ -383,7 +384,7 @@ Builds a new model instance and calls save on it.
 
 See:
 * [Instance#build](API-Reference-Instance#build)
-* [Instance#save](API-Reference-Instance#save)
+* [Instance#save ](API-Reference-Instance#save)
 
 ##### Params: 
 | Name | Type | Description |
@@ -406,7 +407,7 @@ See:
 Find a row that matches the query, or build (but don't save) the row if none is found.
 The successfull result of the promise will be (instance, initialized) - Make sure to use .spread()
 
-**Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API
+**Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API 
 
 ##### Params: 
 | Name | Type | Description |
@@ -426,7 +427,7 @@ __Aliases:__ *findOrBuild*
 Find a row that matches the query, or build and save the row if none is found
 The successfull result of the promise will be (instance, created) - Make sure to use .spread()
 
-**Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API
+**Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API 
 
 ##### Params: 
 | Name | Type | Description |
@@ -456,7 +457,7 @@ To obtain Instances for the newly created values, you will need to query for the
 | [options.validate=false] | Boolean | Should each row be subject to validation before it is inserted. The whole insert will fail if one row fails validation |
 | [options.hooks=true] | Boolean | Run before / after bulk create hooks? |
 | [options.individualHooks=false] | Boolean | Run before / after create hooks for each individual Instance? BulkCreate hooks will still be run if options.hooks is true. |
-| [options.ignoreDuplicates=false] | Boolean | Ignore duplicate values for primary keys? (not supported by postgres) |
+| [options.ignoreDuplicates=false] | Boolean | Ignore duplicate values for primary keys? (not supported by postgres)  |
 
 ======
 
@@ -464,7 +465,7 @@ To obtain Instances for the newly created values, you will need to query for the
 
 #### `destroy([where], [options])`  -> `Promise<undefined>` 
 
-Delete multiple instances
+Delete multiple instances, or set their deletedAt timestamp to the current time if `paranoid` is enabled.
 
 ##### Params: 
 | Name | Type | Description |
@@ -474,7 +475,9 @@ Delete multiple instances
 | [options.hooks=true] | Boolean | Run before / after bulk destroy hooks? |
 | [options.individualHooks=false] | Boolean | If set to true, destroy will find all records within the where parameter and will execute before / after bulkDestroy hooks on each row |
 | [options.limit] | Number | How many rows to delete |
-| [options.truncate] | Boolean | If set to true, dialects that support it will use TRUNCATE instead of DELETE FROM. If a table is truncated the where and limit options are ignored |
+| [options.force=false] | Boolean | Delete instead of setting deletedAt to current timestamp (only applicable if `paranoid` is enabled) |
+| [options.truncate=false] | Boolean | If set to true, dialects that support it will use TRUNCATE instead of DELETE FROM. If a table is truncated the where and limit options are ignored |
+| [options.cascade=false] | Boolean | Only used in conjuction with TRUNCATE. Truncates all tables that have foreign-key references to the named table, or to any tables added to the group due to CASCADE.  |
 
 ======
 
@@ -484,7 +487,7 @@ Delete multiple instances
 
 Update multiple instances that match the where options.
 
-**Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API
+**Deprecated** The syntax is due for change, in order to make `where` more consistent with the rest of the API 
 
 ##### Params: 
 | Name | Type | Description |
@@ -524,5 +527,5 @@ __Returns:__ A node-sql instance
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Sun Jul 06 2014 22:21:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Aug 10 2014 22:52:22 GMT+0200 (CEST)_
 

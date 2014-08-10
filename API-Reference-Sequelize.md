@@ -1,4 +1,5 @@
 
+
 <a name="Sequelize" />
 
 ### Class Sequelize
@@ -21,6 +22,7 @@ In addition to sequelize, the connection library for the dialect you want to use
 * [Transaction](#Transaction)
 * [Error](#Error)
 * [ValidationError](#ValidationError)
+* [ValidationErrorItem](#ValidationErrorItem)
 * [getDialect()](#getDialect)
 * [getQueryInterface()](#getQueryInterface)
 * [getMigrator([options={}], [force=false])](#getMigrator)
@@ -36,7 +38,7 @@ In addition to sequelize, the connection library for the dialect you want to use
 * [sync([options={}])](#sync)
 * [drop(options)](#drop)
 * [authenticate()](#authenticate)
-* [fn(fn, args)](#fn)
+* [fn (fn, args)](#fn )
 * [col(col)](#col)
 * [cast(val, type)](#cast)
 * [literal(val)](#literal)
@@ -44,6 +46,7 @@ In addition to sequelize, the connection library for the dialect you want to use
 * [or(args)](#or)
 * [where(attr, condition)](#where)
 * [transaction([options={}])](#transaction)
+* [close()](#close)
 
 ======
 
@@ -81,6 +84,7 @@ var sequelize = new Sequelize('mysql://localhost:3306/database', {})
 | [options={}] | Object | An object with options. |
 | [options.dialect='mysql'] | String | The dialect you of the database you are connecting to. One of mysql, postgres, sqlite and mariadb |
 | [options.dialectModulePath=null] | String | If specified, load the dialect library from this path. For example, if you want to use pg.js instead of pg when connecting to a pg database, you should specify 'pg.js' here |
+| [options.dialectOptions] | Object | An object of additional options, which are passed directly to the connection library |
 | [options.storage] | String | Only used by sqlite. Defaults to ':memory:' |
 | [options.host='localhost'] | String | The host of the relational database. |
 | [options.port=] | Integer | The port of the relational database. |
@@ -88,17 +92,18 @@ var sequelize = new Sequelize('mysql://localhost:3306/database', {})
 | [options.define={}] | Object | Default options for model definitions. See sequelize.define for options |
 | [options.query={}] | Object | Default options for sequelize.query |
 | [options.sync={}] | Object | Default options for sequelize.sync |
+| [options.timezone='+00:00'] | String | The timezone used when converting a date from the database into a javascript date. The timezone is also used to SET TIMEZONE when connecting to the server, to ensure that the result of NOW, CURRENT_TIMESTAMP and other time related functions have in the right timezone. For best cross platform performance use the format +/-HH:MM. |
 | [options.logging=console.log] | Function | A function that gets executed everytime Sequelize would log something. |
 | [options.omitNull=false] | Boolean | A flag that defines if null values should be passed to SQL queries or not. |
 | [options.queue=true] | Boolean | Queue queries, so that only maxConcurrentQueries number of queries are executing at once. If false, all queries will be executed immediately. |
-| [options.maxConcurrentQueries=50] | int | The maximum number of queries that should be executed at once if queue is true. |
+| [options.maxConcurrentQueries=50] | Integer | The maximum number of queries that should be executed at once if queue is true. |
 | [options.native=false] | Boolean | A flag that defines if native library shall be used or not. Currently only has an effect for postgres |
 | [options.replication=false] | Boolean | Use read / write replication. To enable replication, pass an object, with two properties, read and write. Write should be an object (a single server for handling writes), and read an array of object (several servers to handle reads). Each read/write server can have the following properties: `host`, `port`, `username`, `password`, `database` |
 | [options.pool={}] | Object | Should sequelize use a connection pool. Default is true |
-| [options.pool.maxConnections] | int |  |
-| [options.pool.minConnections] | int |  |
-| [options.pool.maxIdleTime] | int | The maximum time, in milliseconds, that a connection can be idle before being released |
-| [options.pool.validateConnection] | function | A function that validates a connection. Called with client. The default function checks that client is an object, and that its state is not disconnected |
+| [options.pool.maxConnections] | Integer |  |
+| [options.pool.minConnections] | Integer |  |
+| [options.pool.maxIdleTime] | Integer | The maximum time, in milliseconds, that a connection can be idle before being released |
+| [options.pool.validateConnection] | Function | A function that validates a connection. Called with client. The default function checks that client is an object, and that its state is not disconnected  |
 | [options.quoteIdentifiers=true] | Boolean | Set to `false` to make table names and attributes case-insensitive on Postgres and skip double quoting of them. |
 
 ======
@@ -176,6 +181,9 @@ See:
 
 A general error class
 
+See:
+* [Errors#BaseError](API-Reference-Errors#BaseError)
+
 ======
 
 <a name="ValidationError" />
@@ -183,6 +191,20 @@ A general error class
 #### `ValidationError` 
 
 Emitted when a validation fails
+
+See:
+* [Errors#ValidationError](API-Reference-Errors#ValidationError)
+
+======
+
+<a name="ValidationErrorItem" />
+
+#### `ValidationErrorItem` 
+
+Describes a validation error on an instance path
+
+See:
+* [Errors#ValidationErrorItem](API-Reference-Errors#ValidationErrorItem)
 
 ======
 
@@ -205,7 +227,7 @@ Returns an instance of QueryInterface.
 See:
 * [QueryInterface](API-Reference-QueryInterface)
 
-__Returns:__ An instance (singleton) of QueryInterface.
+__Returns:__ An instance (singleton) of QueryInterface. 
 
 ======
 
@@ -292,7 +314,7 @@ See:
 | [attributes.column.onDelete] | String | What should happen when the referenced key is deleted. One of CASCADE, RESTRICT, SET DEFAULT, SET NULL or NO ACTION |
 | [attributes.column.get] | Function | Provide a custom getter for this column. Use `this.getDataValue(String)` to manipulate the underlying values. |
 | [attributes.column.set] | Function | Provide a custom setter for this column. Use `this.setDataValue(String, Value)` to manipulate the underlying values. |
-| [attributes.validate] | Object | An object of validations to execute for this column every time the model is saved. Can be either the name of a validation provided by validator.js, a validation function provided by extending validator.js (see the `DAOValidator` property for more details), or a custom validation function. Custom validation functions are called with the value of the field, and can possibly take a second callback argument, to signal that they are asynchronous. If the validator is sync, it should throw in the case of a failed validation, it it is async, the callback should be called with the error text. |
+| [attributes.validate] | Object | An object of validations to execute for this column every time the model is saved. Can be either the name of a validation provided by validator.js, a validation function provided by extending validator.js (see the `DAOValidator` property for more details), or a custom validation function. Custom validation functions are called with the value of the field, and can possibly take a second callback argument, to signal that they are asynchronous. If the validator is sync, it should throw in the case of a failed validation, it it is async, the callback should be called with the error text.  |
 | [options] | Object | These options are merged with the default define options provided to the Sequelize constructor |
 | [options.defaultScope] | Object | Define the default search scope to use for this model. Scopes have the same form as the options passed to find / findAll |
 | [options.scopes] | Object | More scopes, defined in the same way as defaultScope above. See `Model.scope` for more information about how scopes are defined, and what you can do with them |
@@ -302,7 +324,16 @@ See:
 | [options.underscored=false] | Boolean | Converts all camelCased columns to underscored if true |
 | [options.underscoredAll=false] | Boolean | Converts camelCased model names to underscored tablenames if true |
 | [options.freezeTableName=false] | Boolean | If freezeTableName is true, sequelize will not try to alter the DAO name to get the table name. Otherwise, the dao name will be pluralized |
-| [options.freezeAssociations=false] | Boolean | If freezeAssociations is true, sequelize will not try to alter the DAO name to get the table name of the associated tables. Otherwise, the dao name will be pluralized |
+| [options.name] | Object | An object with two attributes, `singular` and `plural`, which are used when this model is associated to others. |
+| [options.name.singular=inflection.singularize(modelName)] | String |  |
+| [options.name.plural=inflection.pluralize(modelName)] | String |  |
+| [options.indexes] | Array<Object> |  |
+| [options.indexes[].name] | String | The name of the index. Defaults to model name + _ + fields concatenated |
+| [options.indexes[].type] | String | Index type. Only used by mysql. One of `UNIQUE`, `FULLTEXT` and `SPATIAL` |
+| [options.indexes[].method] | String | The method to create the index by (`USING` statement in SQL). BTREE and HASH are supported by mysql and postgres, and postgres additionally supports GIST and GIN. |
+| [options.indexes[].unique=false] | Boolean | Should the index by unique? Can also be triggered by setting type to `UNIQUE` |
+| [options.indexes[].concurrently=false] | Boolean | PostgreSQL will build the index without taking any write locks. Postgres only |
+| [options.indexes[].fields] | Array<String&#124;Object | An array of the fields to index. Each field can either be a string containing the name of the field, or an object with the following attributes: `attribute` (field name), `length` (create a prefix index of length chars), `order` (the direction the column should be sorted in), `collate` (the collation (sort order) for the column) |
 | [options.createdAt] | String&#124;Boolean | Override the name of the createdAt column if a string is provided, or disable it if false. Timestamps must be true |
 | [options.updatedAt] | String&#124;Boolean | Override the name of the updatedAt column if a string is provided, or disable it if false. Timestamps must be true |
 | [options.deletedAt] | String&#124;Boolean | Override the name of the deletedAt column if a string is provided, or disable it if false. Timestamps must be true |
@@ -317,7 +348,7 @@ See:
 | [options.comment] | String |  |
 | [options.collate] | String |  |
 | [options.hooks] | Object | An object of hook function that are called before and after certain lifecycle events. The possible hooks are: beforeValidate, afterValidate, beforeBulkCreate, beforeBulkDestroy, beforeBulkUpdate, beforeCreate, beforeDestroy, beforeUpdate, afterCreate, afterDestroy, afterUpdate, afterBulkCreate, afterBulkDestory and afterBulkUpdate. See Hooks for more information about hook functions and their signatures. Each property can either be a function, or an array of functions. |
-| [options.validate] | Object | An object of model wide validations. Validations have access to all model values via `this`. If the validator function takes an argument, it is asumed to be async, and is called with a callback that accepts an optional error. |
+| [options.validate] | Object | An object of model wide validations. Validations have access to all model values via `this`. If the validator function takes an argument, it is asumed to be async, and is called with a callback that accepts an optional error.  |
 
 ======
 
@@ -381,10 +412,10 @@ See:
 | sql | String |  |
 | [callee] | Model | If callee is provided, the selected data will be used to build an instance of the DAO represented by the factory. Equivalent to calling Model.build with the values provided by the query. |
 | [options={}] | Object | Query options. |
-| [options.raw] | Boolean | If true, sequelize will not build an instance of a model from the result |
-| [options.nest] | Boolean | To be used in conjunction with raw, if true, sequelize will format the dot notation to nested objects |
+| [options.raw] | Boolean | If true, sequelize will not try to format the results of the query, or build an instance of a model from the result |
 | [options.transaction=null] | Transaction | The transaction that the query should be executed under |
-| [options.type='SELECT'] | [String] | The type of query you are executing. The query type affects how results are formatted before they are passed back. If no type is provided sequelize will try to guess the right type based on the sql, and fall back to SELECT. The type is a string, but `Sequelize.QueryTypes` is provided is convenience shortcuts. Current options are SELECT, BULKUPDATE and BULKDELETE |
+| [options.type='SELECT'] | String | The type of query you are executing. The query type affects how results are formatted before they are passed back. If no type is provided sequelize will try to guess the right type based on the sql, and fall back to SELECT. The type is a string, but `Sequelize.QueryTypes` is provided is convenience shortcuts. Current options are SELECT, BULKUPDATE and BULKDELETE |
+| [options.nest=false] | Boolean | If true, transforms objects with `.` separated property names into nested objects using [dottie.js](https://github.com/mickhansen/dottie.js). For example { 'user.username': 'john' } becomes { user: { username: 'john' }} |
 | [replacements] | Object&#124;Array | Either an object of named parameter replacements in the format `:param` or an array of unnamed replacements to replace `?` in your SQL. |
 
 ======
@@ -469,7 +500,7 @@ Sync all defined DAOs to the DB.
 Drop all tables defined through this sequelize instance. This is done by calling Model.drop on each model
 
 See:
-* [Model#drop for options](API-Reference-Model#drop)
+* [Model#drop for options ](API-Reference-Model#drop)
 
 ##### Params: 
 | Name | Type | Description |
@@ -488,9 +519,9 @@ __Aliases:__ *validate*
 
 ======
 
-<a name="fn" />
+<a name="fn " />
 
-#### `fn(fn, args)`  -> `Sequelize.fn` 
+#### `fn (fn, args)`  -> `Sequelize.fn` 
 
 Creates a object representing a database function. This can be used in search queries, both in where and order parts, and as default values in column definitions.
 If you want to refer to columns in your function, you should use `sequelize.col`, so that the columns are properly interpreted as columns and not a strings.
@@ -512,7 +543,7 @@ See:
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | fn | String | The function you want to call |
-| args | any | All further arguments will be passed as arguments to the function |
+| args | any | All further arguments will be passed as arguments to the function  |
 
 __Since:__ *v2.0.0-dev3*
 
@@ -525,7 +556,7 @@ __Since:__ *v2.0.0-dev3*
 Creates a object representing a column in the DB. This is often useful in conjunction with `sequelize.fn`, since raw string arguments to fn will be escaped.
 
 See:
-* [Sequelize#fn](API-Reference-Sequelize#fn)
+* [Sequelize#fn ](API-Reference-Sequelize#fn)
 
 ##### Params: 
 | Name | Type | Description |
@@ -576,7 +607,7 @@ __Since:__ *v2.0.0-dev3*
 An AND query
 
 See:
-* [Model#find](API-Reference-Model#find)
+* [Model#find ](API-Reference-Model#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -594,7 +625,7 @@ __Since:__ *v2.0.0-dev3*
 An OR query
 
 See:
-* [Model#find](API-Reference-Model#find)
+* [Model#find ](API-Reference-Model#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -612,7 +643,7 @@ __Since:__ *v2.0.0-dev3*
 A way of specifying attr = condition. Mostly used internally
 
 See:
-* [Model#find](API-Reference-Model#find)
+* [Model#find ](API-Reference-Model#find)
 
 ##### Params: 
 | Name | Type | Description |
@@ -643,7 +674,7 @@ sequelize.transaction().then(function (t) {
 ```
 
 See:
-* [Transaction](API-Reference-Transaction)
+* [Transaction ](API-Reference-Transaction)
 
 ##### Params: 
 | Name | Type | Description |
@@ -654,6 +685,18 @@ See:
 
 ======
 
+<a name="close" />
+
+#### `close()` 
+
+Close all connections used by this sequelize instance, and free all references so the instance can be garbage collected.
+
+Normally this is done on process exit, so you only need to call this method if you are creating multiple instances, and want
+to garbage collect some of them.
+
+======
+
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Sun Jul 06 2014 22:27:56 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Aug 10 2014 22:52:22 GMT+0200 (CEST)_
+

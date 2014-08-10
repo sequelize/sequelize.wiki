@@ -1,4 +1,5 @@
 
+
 <a name="QueryChainer" />
 
 ### Class QueryChainer
@@ -84,5 +85,5 @@ Run the chainer serially, so that each query waits for the previous one to finis
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Sun Jul 06 2014 22:32:32 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Aug 10 2014 22:52:22 GMT+0200 (CEST)_
 

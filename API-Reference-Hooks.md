@@ -47,7 +47,7 @@ Add a hook to the model
 | ---- | ---- | ----------- |
 | hooktype | String |  |
 | [name] | String | Provide a name for the hook function. This serves no purpose, other than the ability to be able to order hooks based on some sort of priority system in the future. |
-| fn | Function | The hook function |
+| fn | Function | The hook function  |
 
 __Aliases:__ *hook*
 
@@ -119,7 +119,7 @@ A hook that is run before destroying a single instance
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | name | String |  |
-| fn | Function | A callback function that is called with instance, callback(err) |
+| fn | Function | A callback function that is called with instance, callback(err)  |
 
 __Aliases:__ *beforeDelete*
 
@@ -135,7 +135,7 @@ A hook that is run after destroying a single instance
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | name | String |  |
-| fn | Function | A callback function that is called with instance, callback(err) |
+| fn | Function | A callback function that is called with instance, callback(err)  |
 
 __Aliases:__ *afterDelete*
 
@@ -255,5 +255,5 @@ A hook that is run after updating instances in bulk
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Sun Jul 06 2014 22:21:51 GMT+0200 (CEST)_
+_This documentation was automagically created on Sun Aug 10 2014 22:55:59 GMT+0200 (CEST)_
 
