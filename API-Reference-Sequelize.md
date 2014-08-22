@@ -1,5 +1,4 @@
 
-
 <a name="Sequelize" />
 
 ### Class Sequelize
@@ -13,8 +12,8 @@ var Sequelize = require('sequelize');
 In addition to sequelize, the connection library for the dialect you want to use should also be installed in your project. You don't need to import it however, as sequelize will take care of that.
 
 ### Members:
-* [Sequelize](#Sequelize)
-* [Sequelize(uri, [options={}])](#Sequelize)
+* [Sequelize](#new-sequelize)
+* [Sequelize(uri, [options={}])](#new-sequelizeuri-options)
 * [models](#models)
 * [Utils](#Utils)
 * [Promise](#Promise)
