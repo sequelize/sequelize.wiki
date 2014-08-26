@@ -73,6 +73,7 @@ There are a couple of options. By far the easiest would by to change the name of
 
 ### findOrCreate takes two arguments instead of three
 `findOrCreate` now takes an object with a required where property, in order to make it look more like the rest of the api
+
 __Old__
 ```js
 Model.findOrCreate(where, defaults, options);
