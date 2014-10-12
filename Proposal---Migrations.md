@@ -35,7 +35,8 @@ module.exports = {
     // logic for reverting the changes
     done() // sets the migration as finished
   }
-}```
+}
+```
 
 * migration: An object which contains all the helpers methods for creating, dropping, modifying tables.
 * DataTypes: An object with the known data types.
