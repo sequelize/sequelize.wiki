@@ -82,7 +82,7 @@ module.exports = {
 };
 ```
 
-**Proposal #2***
+**Proposal #2**
 
 ```js
 var Sequelize = require('sequelize');
@@ -100,7 +100,7 @@ module.exports = {
 };
 ```
 
-**Proposal #3 (using with)**
+**Proposal #3 (using `with`)**
 
 ```js
 var Sequelize = require('sequelize');
