@@ -10,7 +10,7 @@
 * from (varchar, refers to the state before the migration run)
 * to (varchar, refers to the executed migration)
 
-### Upcoming structure
+### Proposed structure
 
 * name (varchar, primary key, not null, represents the name of the executed migration)
 
@@ -42,7 +42,7 @@ module.exports = {
 * DataTypes: An object with the known data types.
 * done:      A callback function, which needs to be called once everything is done.
 
-### Upcoming signature
+### Proposed signature
 
 * As we are migrating everything to promises I think that we can remove the callback.
 * `DataTypes` is also very questionable:
@@ -50,7 +50,7 @@ module.exports = {
   * b) If we pass the `Sequelize` package, we could also just remove it and let the migration author use `var Sequelize = require("sequelize");`
 * Question: We could eventually get remove the first argument as well and bind the methods to the function's scope.
 
-**Before**
+**Current**
 
 ```js
 module.exports = {
@@ -64,7 +64,7 @@ module.exports = {
 };
 ```
 
-**After**
+**Proposal #1**
 
 ```js
 var Sequelize = require('sequelize');
@@ -75,6 +75,41 @@ module.exports = {
       .removeColumn('nameOfTheExistingTable', 'attr')
       .then(function () {
         return this.addColumn(
+          'nameOfAnExistingTable', 'nameOfTheNewAttribute', Sequelize.STRING
+        );
+      });
+  }
+};
+```
+
+**Proposal #2***
+
+```js
+var Sequelize = require('sequelize');
+
+module.exports = {
+  up: function (migrator) {
+    return migrator
+      .removeColumn('nameOfTheExistingTable', 'attr')
+      .then(function () {
+        return migrator.addColumn(
+          'nameOfAnExistingTable', 'nameOfTheNewAttribute', Sequelize.STRING
+        );
+      });
+  }
+};
+```
+
+**Proposal #3 (using with)**
+
+```js
+var Sequelize = require('sequelize');
+
+module.exports = {
+  up: function () {
+    return removeColumn('nameOfTheExistingTable', 'attr')
+      .then(function () {
+        return addColumn(
           'nameOfAnExistingTable', 'nameOfTheNewAttribute', Sequelize.STRING
         );
       });
