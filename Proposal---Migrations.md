@@ -64,7 +64,7 @@ module.exports = {
 };
 ```
 
-** After **
+**After**
 
 ```js
 var Sequelize = require('sequelize');
