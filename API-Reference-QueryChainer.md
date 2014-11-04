@@ -51,7 +51,7 @@ chainer.runSerially().done(function (err, users, project) {
 })
 ```
 
-##### Params: 
+##### Params:
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | emitterOrKlass | EventEmitter&#124;Any |  |
@@ -75,7 +75,7 @@ Run the query chainer. In reality, this means, wait for all the added emtiters t
 
 Run the chainer serially, so that each query waits for the previous one to finish before it starts.
 
-##### Params: 
+##### Params:
 | Name | Type | Description |
 | ---- | ---- | ----------- |
 | [options] | Object |  |
@@ -85,5 +85,5 @@ Run the chainer serially, so that each query waits for the previous one to finis
 
 _This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
 
-_This documentation was automagically created on Sun Aug 10 2014 22:52:22 GMT+0200 (CEST)_
+_This documentation was automagically created on Fri Oct 10 2014 10:21:44 GMT+0200 (CEST)_
 

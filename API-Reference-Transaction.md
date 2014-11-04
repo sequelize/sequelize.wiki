@@ -1,25 +1,17 @@
 
 
-<a name="Transaction" />
-
-### Class Transaction
-
+<a name="transaction"></a>
+# Class Transaction
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/transaction.js#L12)
 The transaction object is used to identify a running transaction. It is created by calling `Sequelize.transaction()`.
 
 To run a query under a transaction, you should pass the transaction in the options object.
 
-### Members:
-* [ISOLATION_LEVELS](#ISOLATION_LEVELS)
-* [LOCK](#LOCK)
-* [commit()](#commit)
-* [rollback()](#rollback)
+***
 
-======
-
-<a name="ISOLATION_LEVELS" />
-
-#### `ISOLATION_LEVELS` 
-
+<a name="isolation_levels"></a>
+## `ISOLATION_LEVELS`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/transaction.js#L45)
 The possible isolations levels to use when starting a transaction
 
 ```js
@@ -31,12 +23,12 @@ The possible isolations levels to use when starting a transaction
 }
 ```
 
-======
 
-<a name="LOCK" />
+***
 
-#### `LOCK` 
-
+<a name="lock"></a>
+## `LOCK`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/transaction.js#L67)
 Possible options for row locking. Used in conjuction with `find` calls:
 
 ```js
@@ -50,25 +42,22 @@ Model.findAll({
 })
 ```
 
-======
+***
 
-<a name="commit" />
-
-#### `commit()`  -> `this` 
-
+<a name="commit"></a>
+## `commit()` -> `this`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/transaction.js#L77)
 Commit the transaction
 
-======
 
-<a name="rollback" />
+***
 
-#### `rollback()`  -> `this` 
-
+<a name="rollback"></a>
+## `rollback()` -> `this`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/transaction.js#L97)
 Rollback (abort) the transaction
 
-======
 
-_This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
+***
 
-_This documentation was automagically created on Sun Aug 10 2014 22:52:22 GMT+0200 (CEST)_
-
+_This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [dox](https://github.com/tj/dox)_

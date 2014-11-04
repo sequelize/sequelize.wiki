@@ -1,9 +1,7 @@
 
-
-<a name="DataTypes" />
-
-### Class DataTypes
-
+<a name="datatypes"></a>
+# Class DataTypes
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L309)
 A convenience class holding commonly used data types. The datatypes are used when definining a new model using `Sequelize.define`, like this:
 ```js
 sequelize.define('model', {
@@ -30,164 +28,136 @@ sequelize.define('model', {
 })
 ```
 
-### Members:
-* [STRING](#STRING)
-* [CHAR](#CHAR)
-* [TEXT](#TEXT)
-* [INTEGER](#INTEGER)
-* [BIGINT](#BIGINT)
-* [DATE](#DATE)
-* [BOOLEAN](#BOOLEAN)
-* [FLOAT](#FLOAT)
-* [NOW](#NOW)
-* [BLOB](#BLOB)
-* [DECIMAL](#DECIMAL)
-* [UUID](#UUID)
-* [UUIDV1](#UUIDV1)
-* [UUIDV4](#UUIDV4)
-* [HSTORE](#HSTORE)
-* [VIRTUAL](#VIRTUAL)
-* [ENUM](#ENUM)
-* [ARRAY](#ARRAY)
 
-======
+***
 
-<a name="STRING" />
-
-#### `STRING` 
-
+<a name="string"></a>
+## `STRING`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L317)
 A variable length string. Default length 255
 
 Available properties: `BINARY`
 
-======
 
-<a name="CHAR" />
+***
 
-#### `CHAR` 
-
+<a name="char"></a>
+## `CHAR`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L325)
 A fixed length string. Default length 255
 
 Available properties: `BINARY`
 
-======
 
-<a name="TEXT" />
+***
 
-#### `TEXT` 
-
+<a name="text"></a>
+## `TEXT`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L330)
 An unlimited length text column
 
-======
+***
 
-<a name="INTEGER" />
-
-#### `INTEGER` 
-
+<a name="integer"></a>
+## `INTEGER`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L338)
 A 32 bit integer.
 
 Available properties: `UNSIGNED`, `ZEROFILL`
 
-======
 
-<a name="BIGINT" />
+***
 
-#### `BIGINT` 
-
+<a name="bigint"></a>
+## `BIGINT`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L346)
 A 64 bit integer.
 
 Available properties: `UNSIGNED`, `ZEROFILL`
 
-======
 
-<a name="DATE" />
+***
 
-#### `DATE` 
-
+<a name="date"></a>
+## `DATE`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L351)
 A datetime column
 
-======
+***
 
-<a name="BOOLEAN" />
-
-#### `BOOLEAN` 
-
+<a name="boolean"></a>
+## `BOOLEAN`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L356)
 A boolean / tinyint column, depending on dialect
 
-======
+***
 
-<a name="FLOAT" />
-
-#### `FLOAT` 
-
+<a name="float"></a>
+## `FLOAT`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L364)
 Floating point number. Accepts one or two arguments for precision
 
 Available properties: `UNSIGNED`, `ZEROFILL`
 
-======
 
-<a name="NOW" />
+***
 
-#### `NOW` 
-
+<a name="now"></a>
+## `NOW`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L369)
 A default value of the current timestamp
 
-======
+***
 
-<a name="BLOB" />
-
-#### `BLOB` 
-
+<a name="blob"></a>
+## `BLOB`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L375)
 Binary storage. Available lengths: `tiny`, `medium`, `long`
 
-======
 
-<a name="DECIMAL" />
+***
 
-#### `DECIMAL` 
-
+<a name="decimal"></a>
+## `DECIMAL`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L383)
 Decimal number. Accepts one or two arguments for precision
 
 Available properties: `UNSIGNED`, `ZEROFILL`
 
-======
 
-<a name="UUID" />
+***
 
-#### `UUID` 
-
+<a name="uuid"></a>
+## `UUID`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L388)
 A column storing a unique univeral identifier. Use with `UUIDV1` or `UUIDV4` for default values.
 
-======
+***
 
-<a name="UUIDV1" />
-
-#### `UUIDV1` 
-
+<a name="uuidv1"></a>
+## `UUIDV1`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L393)
 A default unique universal identifier generated following the UUID v1 standard
 
-======
+***
 
-<a name="UUIDV4" />
-
-#### `UUIDV4` 
-
+<a name="uuidv4"></a>
+## `UUIDV4`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L398)
 A default unique universal identifier generated following the UUID v2 standard
 
-======
+***
 
-<a name="HSTORE" />
-
-#### `HSTORE` 
-
+<a name="hstore"></a>
+## `HSTORE`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L404)
 A key / value column. Only available in postgres.
 
-======
+***
 
-<a name="VIRTUAL" />
-
-#### `VIRTUAL` 
-
+<a name="virtual"></a>
+## `VIRTUAL`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L439)
 A virtual value that is not stored in the DB. This could for example be useful if you want to provide a default value in your model
 that is returned to the user but not stored in the DB.
 
@@ -212,28 +182,23 @@ sequelize.define('user', {
 })
 ```
 In the above code the password is stored plainly in the password field so it can be validated, but is never stored in the DB. 
+__Aliases:__ NONE
 
-__Aliases:__ *NONE*
+***
 
-======
-
-<a name="ENUM" />
-
-#### `ENUM` 
-
+<a name="enum"></a>
+## `ENUM`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L447)
 An enumeration. `DataTypes.ENUM('value', 'another value')`.
 
-======
 
-<a name="ARRAY" />
+***
 
-#### `ARRAY` 
-
+<a name="array"></a>
+## `ARRAY()`
+[View code](https://github.com/sequelize/sequelize/blob/c4584892582e63a5b68d0e803a04abd2bf78d24c/lib/data-types.js#L467)
 An array of `type`, e.g. `DataTypes.ARRAY(DataTypes.DECIMAL)`. Only available in postgres.
 
-======
+***
 
-_This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [markdox](https://github.com/cbou/markdox)_
-
-_This documentation was automagically created on Sun Aug 10 2014 22:52:22 GMT+0200 (CEST)_
-
+_This document is automatically generated based on source code comments. Please do not edit it directly, as your changes will be ignored. Please write on <a href="irc://irc.freenode.net/#sequelizejs">IRC</a>, open an issue or a create a pull request if you feel something can be improved. For help on how to write source code documentation see [JSDoc](http://usejsdoc.org) and [dox](https://github.com/tj/dox)_
