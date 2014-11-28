@@ -1,1 +1,1 @@
-# This page has moved to [Read the Docs](http://sequelize.readthedocs.org)
+# This page has moved to [Read the Docs](http://sequelize.readthedocs.org/en/latest)
