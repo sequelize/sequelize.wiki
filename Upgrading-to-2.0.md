@@ -84,6 +84,20 @@ __New__
 Model.findOrCreate({ where: where, defaults: defaults}, options);
 ```
 
+### Where arguments in bulk update and delete should be wrapped in an object
+
+__Old__
+```js
+Model.update({ attrName: newValue }, { id: [1,2,3,4,5] })
+Model.destroy({ id: [1,2,3,4,5] })
+```
+
+__New__
+```js
+Model.update({ attrName: newValue }, { where: { id: [1,2,3,4,5] } })
+Model.destroy({ where: { id: [1,2,3,4,5] }})
+```
+
 ### Backwards compatability changes between 2.0 and 1.7
 - Sequelize now returns promises instead of its custom event emitter from most calls. This affects methods that return multiple values (like `findOrCreate` or `findOrInitialize`). If your current callbacks do not accept the 2nd success parameter you might be seeing an array as the first param. Either use `.spread()` for these methods or add another argument to your callback: `.success(instance)` -> `.success(instance, created)`.
 - `.success()`/`.done()` and any other non promise methods are now deprecated (we will keep the codebase around for a few versions though). on('sql') persists for debugging purposes.
