@@ -63,7 +63,7 @@ Task.belongsTo(User);
 User.find().then(function (user) {
   user.getMy_tasks() // only first letter upper cased, underscoreds no longer changed to camel case
 });
-User.find({ include: [Task]}).then(function (user) {
+User.find({ include: [{model: Task, as: 'my_tasks'}]}).then(function (user) {
   user.my_tasks // no change
 });
 ```
