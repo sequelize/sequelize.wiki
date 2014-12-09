@@ -49,7 +49,7 @@ Task.belongsTo(User);
 User.find().then(function (user) {
   user.getPROJECTS() // no change
 });
-User.find({ include: [Task]}).then(function (user) {
+User.find({ include: [{model: Task, as: 'PROJECTS'}]}).then(function (user) {
   user.PROJECTS // first letter is no longer lower cased
 });
 ```
