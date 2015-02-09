@@ -98,6 +98,23 @@ Model.update({ attrName: newValue }, { where: { id: [1,2,3,4,5] } })
 Model.destroy({ where: { id: [1,2,3,4,5] }})
 ```
 
+### Changes to raw query
+Handling of raw queries has been changed to be 'more raw'. Previously sequelize would try to guess the type of query and format the results accordingly. This will no longer happen, and you will have access to all data and metadata. This means that by default a raw query will get two arguments:
+
+```js
+sequelize.query('UPDATE table WHERE something = 42 RETURNING *').spread(function (res, metadata) {
+  // Metadata contains the number of affected rows
+});
+```
+
+This means you should change all calls to `query` to either use `spread` (as opposed to `then`) _OR_ pass a query type:
+
+```js
+sequelize.query('SELECT ...', { type: Sequelize.QueryTypes.SELECT}).then(function (res) {
+  // We tell sequelize this is a select query, so we only get a single argument, no metadata
+});
+```
+
 ### Backwards compatability changes between 2.0-rc3 and 1.7
 - When eager-loading a many-to-many association, the attributes of the through table are now accessible through an attribute named after the through model rather than the through table name singularized. i.e. `Task.find({include: Worker})` where the table name for through model `TaskWorker` is `TableTaskWorkers` used to produce `{ Worker: { ..., TableTaskWorker: {...} } }`. It now produces `{ Worker: { ..., TaskWorker: {...} } }`. Does not affect models where table name is auto-defined by Sequelize, or where table name is model name pluralized.
 - When using `Model#find()` with an `order` clause, the table name is prepended to the `ORDER BY` SQL. e.g. `ORDER BY Task.id` rather than `ORDER BY id`. The change is to avoid ambiguous column names where there are eager-loaded associations with the same column names. A side effect is that code like `Task.findAll( { include: [ User ], order: [ [ 'Users.id', 'ASC' ] ] } )` will now throw an error. This should be achieved with `Task.findAll( { include: [ User ], order: [ [ User, 'id', 'ASC' ] ] } )` instead.
