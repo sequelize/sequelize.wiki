@@ -5,13 +5,13 @@
 Since we have switched to promises you will need to use `.spread()` for methods that return multiple argument, this includes, but is not limited to: `findOrCreate`, `findOrInitialize`, `update`
 
 ### [inflection](https://github.com/dreamerslab/node.inflection) replaces lingo, and changes to naming conventions
-Lingo has been abbandoned for the last ½ year, and in addition there have been several long-standing bugs about weird pluralization. As a result, we are replacing it with the more popular and well maintained node.inflection library. In addition, we are also providing users a way to override the way model names are pluralized and singularized.
+Lingo has been abandoned for the last ½ year, and in addition there have been several long-standing bugs about weird pluralization. As a result, we are replacing it with the more popular and well maintained node.inflection library. In addition, we are also providing users a way to override the way model names are pluralized and singularized.
 
-We are also changing how model names are aliasses are used in associations, making them more verbatim and, hopefully, more predictable. From now on, sequelize will only change the capitialiation of your model names in one case, and that is when creating association functions (such as `getTasks`, `addTask` etc.). We have chosen to keep this capitalization to make function names consistent with the camelcase function names used in the rest of the project.
+We are also changing how model names are aliasses are used in associations, making them more verbatim and, hopefully, more predictable. From now on, sequelize will only change the capitalization of your model names in one case, and that is when creating association functions (such as `getTasks`, `addTask` etc.). We have chosen to keep this capitalization to make function names consistent with the camelcase function names used in the rest of the project.
 
 In all other cases, the model name will not be changed.
 
-##### Examples, comments show the difference between 1.7 and 2.0 behaviour:
+##### Examples, comments show the difference between 1.7 and 2.0 behavior:
 ```js
 var User = sequelize.define('User', {}), Task = sequelize.define('Task', {});
 
@@ -61,7 +61,7 @@ User.hasMany(Task, {as: 'my_tasks'});
 Task.belongsTo(User);
 
 User.find().then(function (user) {
-  user.getMy_tasks() // only first letter upper cased, underscoreds no longer changed to camel case
+  user.getMy_tasks() // only first letter uppercased, underscores are no longer changed to camelcase
 });
 User.find({ include: [{model: Task, as: 'my_tasks'}]}).then(function (user) {
   user.my_tasks // no change
@@ -115,11 +115,11 @@ sequelize.query('SELECT ...', { type: Sequelize.QueryTypes.SELECT}).then(functio
 });
 ```
 
-### Backwards compatability changes between 2.0-rc3 and 1.7
+### Backwards compatibility changes between 2.0-rc3 and 1.7
 - When eager-loading a many-to-many association, the attributes of the through table are now accessible through an attribute named after the through model rather than the through table name singularized. i.e. `Task.find({include: Worker})` where the table name for through model `TaskWorker` is `TableTaskWorkers` used to produce `{ Worker: { ..., TableTaskWorker: {...} } }`. It now produces `{ Worker: { ..., TaskWorker: {...} } }`. Does not affect models where table name is auto-defined by Sequelize, or where table name is model name pluralized.
 - When using `Model#find()` with an `order` clause, the table name is prepended to the `ORDER BY` SQL. e.g. `ORDER BY Task.id` rather than `ORDER BY id`. The change is to avoid ambiguous column names where there are eager-loaded associations with the same column names. A side effect is that code like `Task.findAll( { include: [ User ], order: [ [ 'Users.id', 'ASC' ] ] } )` will now throw an error. This should be achieved with `Task.findAll( { include: [ User ], order: [ [ User, 'id', 'ASC' ] ] } )` instead.
 - Nested HSTORE objects are no longer supported. Use DataTypes.JSON instead.
-- In PG `where: { arr: [1, 2] }` where the `arr` column is an array will now use strict comparison (`=`) instead of the overlap operator (`&&`). To obtain the old behaviour, use `  where: { arr: { overlap: [1, 2] }}`
+- In PG `where: { arr: [1, 2] }` where the `arr` column is an array will now use strict comparison (`=`) instead of the overlap operator (`&&`). To obtain the old behavior, use `  where: { arr: { overlap: [1, 2] }}`
 - The default `fields` for `Instance#save` (when not a new record) is now an intersection of the model attributes and the changed attributes making saves more atomic while still allowing only defined attributes.
 - Syntactic sugar for query generation was removed. You will no longer be able to call Model.dataset() to generate raw sql queries
 - The `fieldName` property, used in associations with a foreign key object `(A.hasMany(B, { foreignKey: { ... }})`, has been renamed to `name` to avoid confusion with `field`. 
@@ -131,10 +131,10 @@ sequelize.query('SELECT ...', { type: Sequelize.QueryTypes.SELECT}).then(functio
 - The syntax for `Model.findOrBuild` has changed, to be more in line with the rest of the library. `Model.findOrBuild(where, defaults);` becomes `Model.findOrBuild({ where: where, defaults: defaults });`.
 - We are using a new inflection library, which should make pluralization and singularization in general more robust. However, a couple of pluralizations have changed as a result:
     + Person is now pluralized as people instead of persons
-- Accesors for models with underscored names are no longer camel cased automatically. For example, if you have a model with name `my_model`, and `my_other_model.hasMany(my_model)`, the getter will now be `instance_of_my_model.getMy_model` instead of `.getMyModel`. 
+- Accessors for models with underscored names are no longer camel cased automatically. For example, if you have a model with name `my_model`, and `my_other_model.hasMany(my_model)`, the getter will now be `instance_of_my_model.getMy_model` instead of `.getMyModel`. 
 - Removed support for setting sequelize.language. If your model names are not in english, use the name option provided by `sequelize.name` to defined singular and plural forms for your model.
 - Model names are now used more verbatim in associations. This means that if you have a model named `Task` (plural T), or an association specifying `{ as: 'Task' }`, the tasks will be returned as `relatedModel.Tasks` instead of `relatedModel.tasks`. For more information and how to mitigate this, see https://github.com/sequelize/sequelize/wiki/Upgrading-to-2.0#inflection-replaces-lingo-and-changes-to-naming-conventions
-- Removed the freezeAssociations option - use model and assocation names instead to provide the plural form yourself
+- Removed the freezeAssociations option - use model and association names instead to provide the plural form yourself
 - Removed sequelize.language option (not supported by inflection)
 - Error handling has been refactored. Code that listens for :
     + All Error classes properly inherit from Error and a common SequelizeBaseError base
@@ -148,7 +148,7 @@ sequelize.query('SELECT ...', { type: Sequelize.QueryTypes.SELECT}).then(functio
 - `.success()`/`.done()` and any other non promise methods are now deprecated (we will keep the codebase around for a few versions though). on('sql') persists for debugging purposes.
 - Model association calls (belongsTo/hasOne/hasMany) are no longer chainable. (this is to support being able to pass association references to include rather than model/as combinations)
 - `QueryInterface` no longer emits global events. This means you can no longer do things like `QueryInterface.on('showAllSchemas', function ... `
-- `sequelize.showAllSchemas` now returns an array of schemas, instead of an array containinig an array of schemas
+- `sequelize.showAllSchemas` now returns an array of schemas, instead of an array containing an array of schemas
 - `sequelize.transaction()` now returns a promise rather than a instance of Sequelize.Transaction
 - `bulkCreate`, `bulkUpdate` and `bulkDestroy` (and aliases) now take both a `hooks` and an `individualHooks` option, `hooks` defines whether or not to run the main hooks, and `individualHooks` defines whether to run hooks for each instance affected.
 - It is no longer possible to disable pooling, disable pooling will just result in a 1/1 pool.
