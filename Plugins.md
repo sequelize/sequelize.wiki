@@ -1,5 +1,5 @@
 # ACL / Whitelisting / Blacklisting
-* [ssasl-attribute-roles](https://github.com/mickhansen/ssasl-attribute-roles)
+* [ssacl-attribute-roles](https://github.com/mickhansen/ssacl-attribute-roles)
 
 # Fixtures / mock data
 * [Fixer](https://github.com/olalonde/fixer)
