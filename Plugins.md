@@ -1,3 +1,6 @@
+# ACL / Whitelisting / Blacklisting
+* [ssasl-attribute-roles](https://github.com/mickhansen/ssasl-attribute-roles)
+
 # Fixtures / mock data
 * [Fixer](https://github.com/olalonde/fixer)
 * [Sequelize-fixtures](https://github.com/domasx2/sequelize-fixtures)
