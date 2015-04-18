@@ -1,4 +1,5 @@
 # ACL / Whitelisting / Blacklisting
+- [ssacl](https://github.com/pumpupapp/ssacl)
 * [ssacl-attribute-roles](https://github.com/mickhansen/ssacl-attribute-roles)
 
 # Fixtures / mock data
