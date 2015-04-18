@@ -1,1 +1,0 @@
-[Sequelize Copenhagen Meetup #1 - *4th of February*](http://www.meetup.com/Sequelize-Copenhagen-Meetup/events/162777912/)
