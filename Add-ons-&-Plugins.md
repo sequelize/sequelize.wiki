@@ -8,4 +8,5 @@
 * [Sequelize-fixture](https://github.com/xudejian/sequelize-fixture)
 
 # Migrations
+* [umzug](https://github.com/sequelize/umzug)
 * [sequelize-migrator](https://github.com/durango/sequelize-migrator) - Migrations without SequelizeMeta and dependency management.
