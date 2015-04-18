@@ -1,4 +1,4 @@
-# ACL / Whitelisting / Blacklisting
+# ACL
 - [ssacl](https://github.com/pumpupapp/ssacl)
 * [ssacl-attribute-roles](https://github.com/mickhansen/ssacl-attribute-roles)
 
