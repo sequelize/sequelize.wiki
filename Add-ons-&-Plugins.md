@@ -10,3 +10,6 @@
 # Migrations
 * [umzug](https://github.com/sequelize/umzug)
 * [sequelize-migrator](https://github.com/durango/sequelize-migrator) - Migrations without SequelizeMeta and dependency management.
+
+# Filters
+* [sequelize-transforms](https://www.npmjs.com/package/sequelize-transforms) - Add configurable attribute transforms.
