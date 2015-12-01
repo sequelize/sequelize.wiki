@@ -2,6 +2,9 @@
 - [ssacl](https://github.com/pumpupapp/ssacl)
 * [ssacl-attribute-roles](https://github.com/mickhansen/ssacl-attribute-roles)
 
+# Auto Code Generation & Scaffolding
+* [pg-generator](http://www.pg-generator.com/builtin-templates/sequelize/) - Auto generate/scaffold Sequelize models for PostgreSQL database.
+
 # Filters
 * [sequelize-transforms](https://www.npmjs.com/package/sequelize-transforms) - Add configurable attribute transforms.
 
