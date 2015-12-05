@@ -16,6 +16,9 @@
 # Hierarchies
 * [sequelize-hierarchy](https://www.npmjs.com/package/sequelize-hierarchy) - Nested hierarchies for Sequelize.
 
+# Historical records / Time travle
+* [sequelize-temporal](https://github.com/bonaval/sequelize-temporal) - Temporal tables (aka historical records)
+
 # Migrations
 * [umzug](https://github.com/sequelize/umzug)
 * [sequelize-migrator](https://github.com/durango/sequelize-migrator) - Migrations without SequelizeMeta and dependency management.
