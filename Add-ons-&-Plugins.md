@@ -5,6 +5,9 @@
 # Auto Code Generation & Scaffolding
 * [pg-generator](http://www.pg-generator.com/builtin-templates/sequelize/) - Auto generate/scaffold Sequelize models for PostgreSQL database.
 
+# Benchmarks
+* [sequelize-benchmark](https://github.com/sushantdhiman/sequelize-benchmark)
+
 # Filters
 * [sequelize-transforms](https://www.npmjs.com/package/sequelize-transforms) - Add configurable attribute transforms.
 
