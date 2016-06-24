@@ -15,4 +15,4 @@
 * [Stack Overflow](http://stackoverflow.com/questions/tagged/sequelize.js)
 * [Slack](https://sequelize.slack.com/)
 * [IRC](http://webchat.freenode.net/?channels=sequelizejs)
-* [Google Group](http://webchat.freenode.net/?channels=sequelizejs)
+* [Google Group](https://groups.google.com/forum/#!forum/sequelize)
