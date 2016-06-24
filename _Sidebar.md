@@ -10,6 +10,11 @@
 **Resources**
 * [Add-Ons and Plugins](https://github.com/sequelize/sequelize/wiki/Add-ons-&-Plugins)
 
+**Upgrade Guides**
+* 4.0
+* 3.0
+* [2.0](https://github.com/sequelize/sequelize/wiki/Upgrading-to-2.0)
+
 **Help**
 * [Documentation](http://docs.sequelizejs.com/en/latest/)
 * [Stack Overflow](http://stackoverflow.com/questions/tagged/sequelize.js)
