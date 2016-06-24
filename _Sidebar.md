@@ -1,7 +1,14 @@
 [**Home**](https://github.com/sequelize/sequelize/wiki)
 
+**Getting Started**
+* Basic Setup
+* Express
+* Sequelize CLI
+* Pooling
+* Debugging
+* Migrations
+
 **How To**
-* Do Migration
 * [Use belongsTo](http://docs.sequelizejs.com/en/latest/docs/associations/#belongsto)
 * [Use hasOne](http://docs.sequelizejs.com/en/latest/docs/associations/#hasone)
 * [Use hasMany](http://docs.sequelizejs.com/en/latest/docs/associations/#one-to-many-associations)
