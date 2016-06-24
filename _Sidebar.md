@@ -9,6 +9,7 @@
 
 **Resources**
 * [Add-Ons and Plugins](https://github.com/sequelize/sequelize/wiki/Add-ons-&-Plugins)
+* [Blogs and Tutorials](https://github.com/sequelize/sequelize/wiki/Blogs-and-Tutorials)
 
 **Upgrade Guides**
 * 4.0
