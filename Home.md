@@ -24,9 +24,3 @@ These are a few major features
 
 Sequelize has been under development since Jul 2010. Its used by large number of users. Its under active development with new features introduced relatively often.
 
-### Resources 
-
-* [Plugin and Addons](https://github.com/sequelize/sequelize/wiki/Add-ons-&-Plugins)
-* [Documentation](http://docs.sequelizejs.com/en/latest/)
-* [Stackoverflow](http://stackoverflow.com/questions/tagged/sequelize.js)
-* [Slack](https://sequelize.slack.com)
