@@ -4,6 +4,12 @@
 * Basic Setup
 * Express
 * Sequelize CLI
+* Relationships
+   * 1:1
+   * 1:n
+   * n:m
+   * Polymorph
+* Hooks
 * Pooling
 * Debugging
 * Migrations
