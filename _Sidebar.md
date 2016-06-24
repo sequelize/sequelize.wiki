@@ -2,7 +2,7 @@
 
 **Getting Started**
 * Basic Setup
-* Express
+* With Express.JS
 * Sequelize CLI
 * Relationships
    * 1 : 1
