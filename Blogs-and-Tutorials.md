@@ -5,3 +5,4 @@
 
 ### Video
 * [Egghead.IO](https://egghead.io/lessons/node-js-sequelize-model-definition-basics)
+* [Code Cast](https://www.youtube.com/watch?v=qsDvJrGMSUY&list=PL5ze0DjYv5DYBDfl0vF_VRxEu8JdTIHlR)
