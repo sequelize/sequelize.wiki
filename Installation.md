@@ -29,14 +29,14 @@ Now you will have to install a database package. Here is the list of all databas
 
 | Dialect | Package |
 | :-------------: |:-------------:|
-| MySQL | node-mysql |
-| PostgresSQL | node-postgres |
-| SQLite | node-sqlite3 |
+| MySQL | mysql |
+| Postgres | pg |
+| SQLite | sqlite3 |
 | MSSQL | tedious |
 
-Say you want to use sequelize with a Postgres database you will have to install `node-postgres` package. 
+Say you want to use `sequelize` with a Postgres database you will have to install `node-postgres` package. 
 
 ```bash
-npm install -save node-postgres
+npm install -save pg
 ```
 You can connect to multiple databases, you just have to install the correct package as well :)
