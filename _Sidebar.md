@@ -1,6 +1,7 @@
 [**Home**](https://github.com/sequelize/sequelize/wiki)
 
 **Getting Started**
+* [Installation](https://github.com/sequelize/sequelize/wiki/Installation)
 * Basic Setup
 * With Express.JS
 * Sequelize CLI
