@@ -34,7 +34,7 @@ Now you will have to install a database package. Here is the list of all databas
 | SQLite | sqlite3 |
 | MSSQL | tedious |
 
-Say you want to use `sequelize` with a Postgres database you will have to install `node-postgres` package. 
+Say you want to use `sequelize` with a Postgres database you will have to install `pg` package. 
 
 ```bash
 npm install -save pg
