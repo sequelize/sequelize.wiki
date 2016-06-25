@@ -28,7 +28,7 @@ npm install --save sequelize
 Now you will have to install a database package. Here is the list of all database and their package you will need
 
 | Dialect | Package |
-| :-------------: |:-------------:|
+| :---: |:---:|
 | MySQL | mysql |
 | Postgres | pg |
 | SQLite | sqlite3 |
@@ -37,6 +37,6 @@ Now you will have to install a database package. Here is the list of all databas
 Say you want to use `sequelize` with a Postgres database you will have to install `pg` package. 
 
 ```bash
-npm install -save pg
+npm install --save pg
 ```
 You can connect to multiple databases, you just have to install the correct package as well :)
