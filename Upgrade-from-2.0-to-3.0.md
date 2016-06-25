@@ -7,7 +7,7 @@ Sequelize 3.0 was a major change in library. Most of changes introduced are brea
 * `findById` / `findByPrimary` added. They accept single argument which can be used to find a record based on a primary key value. They also accept `options` as second argument.
 * `findOne` / `findAll` / `findAndCount` / `findOrCreate` they all now accept single `options` argument.
 * `create` / `bulkCreate` / `save` no longer takes an array of fields as its second argument, use `options.fields` instead.
-* `findAllJoin` has been removed
+* (REMOVED)`findAllJoin`
 * `findOne` will accept `options` argument and will no longer take `string` / `integer` / `binary` as argument
 * `increment` / `decrement` no longer take number in second argument
 
