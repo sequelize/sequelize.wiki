@@ -4,7 +4,7 @@ We assume you already have `node` and `npm` installed into your system. Not sure
 
 ```bash
 node -v
-# outputs like v6.2.0 , otherwise it will be error
+# outputs like v6.2.0 , otherwise it will be an error
 
 npm -v
 # outputs like 3.8.9 , otherwise it will be an error
