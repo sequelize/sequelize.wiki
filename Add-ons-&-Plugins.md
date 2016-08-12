@@ -24,7 +24,6 @@
 
 # Migrations
 * [umzug](https://github.com/sequelize/umzug)
-* [sequelize-migrator](https://github.com/durango/sequelize-migrator) - Migrations without SequelizeMeta and dependency management.
 
 # Slugification
 * [sequelize-slugify](https://www.npmjs.com/package/sequelize-slugify) - Add slugs to sequelize models
