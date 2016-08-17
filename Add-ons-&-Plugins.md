@@ -1,5 +1,5 @@
 # ACL
-- [ssacl](https://github.com/pumpupapp/ssacl)
+* [ssacl](https://github.com/pumpupapp/ssacl)
 * [ssacl-attribute-roles](https://github.com/mickhansen/ssacl-attribute-roles)
 
 # Auto Code Generation & Scaffolding
@@ -33,3 +33,5 @@
 
 # Miscellaneous
 * [sequelize-deep-update](https://www.npmjs.com/package/sequelize-deep-update) - Update a sequelize instance and its included associated instances with new properties.
+
+* [sequelize-noupdate-attributes](https://www.npmjs.com/package/sequelize-noupdate-attributes) - Adds no update/readonly attributes support to models.
