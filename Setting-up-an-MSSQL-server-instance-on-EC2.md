@@ -50,7 +50,9 @@
     10.3. SQL Server authentication --> Set password  
     10.4. Disable "Enforce password policy"  
 11. Prepare databases  
+    11.0. Get [mssql-server-creation.sql](http://io.depold.com/3J1R3f2n3R0q)  
     11.1. `cat mssql-server-creation.sql|pbcopy`  
     11.2. Paste snippet into a query on the server  
     11.3. Run script  
     11.4. It will take a bit and create 101 databases  
+
