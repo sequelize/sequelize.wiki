@@ -2,13 +2,13 @@
   <img src="http://docs.sequelizejs.com/en/latest/images/logo-small.png"/>
 </p>
 
-### What is Sequelize ?
+### What is Sequelize?
 
-When you start building web applications and APIs you often need something that interacts with database for you. Maintaining relationships between tables, fetching related records, managing transactions gets very repetitive overtime with just raw queries. Sequelize abstract away these tasks for you and provide you a database layer.
+When you start building web applications and APIs you often need something that interacts with databases for you. Maintaining relationships between tables, fetching related records and managing transactions gets very repetitive over time when using just raw queries. Sequelize abstracts these tasks away for you and provides you with a database layer.
 
-Sequelize is an ORM which is designed to work with Node.JS and IO.JS. Its written in pure JavaScript. It supports many major database engines like MySQL, Postgres, SQLite and MSSQL.
+Sequelize is an ORM which is designed to work with Node.JS and IO.JS. It's written in pure JavaScript and supports many major database engines like MySQL, Postgres, SQLite and MSSQL.
 
-### Why Sequelize ?
+### Why Sequelize?
 
 These are a few major features
 * [Schema Definition](http://docs.sequelizejs.com/en/latest/docs/models-definition/)
@@ -22,5 +22,5 @@ These are a few major features
 * [Migrations](http://docs.sequelizejs.com/en/latest/docs/migrations/)
 * [CLI](https://github.com/sequelize/cli)
 
-Sequelize has been under development since Jul 2010. Its used by large number of users. Its under active development with new features introduced relatively often.
+Sequelize has been under development since July 2010 and is used by a large number of users. It's under active development with new features introduced relatively often.
 
