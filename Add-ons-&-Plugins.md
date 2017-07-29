@@ -10,6 +10,9 @@
 # Benchmarks
 * [sequelize-benchmark](https://github.com/sushantdhiman/sequelize-benchmark)
 
+# Caching
+* [sequelize-transparent-cache](https://github.com/DanielHreben/sequelize-transparent-cache)
+
 # Filters
 * [sequelize-transforms](https://www.npmjs.com/package/sequelize-transforms) - Add configurable attribute transforms.
 
