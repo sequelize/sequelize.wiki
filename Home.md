@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="http://docs.sequelizejs.com/en/latest/images/logo-small.png"/>
+  <img src="http://docs.sequelizejs.com/manual/asset/logo-small.png"/>
 </p>
 
 ### What is Sequelize?
