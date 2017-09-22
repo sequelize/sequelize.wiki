@@ -1,6 +1,6 @@
 ### Introduction
 
-Sequelize 3.0 was a major change in library. Most of changes introduced are breaking changes. Here is list of major changes that you should care about
+Sequelize 3.0 was a major change in library. Most of the changes introduced are breaking changes. Here is a list of major changes that you should care about
 
 ### Methods
 
@@ -13,7 +13,7 @@ Sequelize 3.0 was a major change in library. Most of changes introduced are brea
 
 ### Associations
 
-* `belongsToMany` now required `through` option. This mean use of junction table with `belongsToMany` is now required. For other cases you can use `hasMany` for 1:N relations
+* `belongsToMany` now required `through` option. This means use of junction table with `belongsToMany` is now required. For other cases you can use `hasMany` for 1:N relations
 * `belongsToMany` accessor methods will be based on `as` parameter or target model name.
 * `N:M` relation can't be represented by `2x hasMany`, you should use `belongsToMany` now.
 
